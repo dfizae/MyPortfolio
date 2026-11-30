@@ -20,7 +20,7 @@ paths:
 - `react-router.config.ts`의 `prerender`는 매개변수 없는 경로(`getStaticPaths()`)와 배포할 글 주소를 합친다. 매개변수가 있는 경로를 새로 만들면 미리 만들 주소 목록을 직접 넣어야 HTML이 생긴다.
 - loader가 있는 라우트가 미리 만드는 주소에 하나도 걸리지 않으면 `ssr: false` 빌드가 멈춘다. 글 상세 경로를 글이 있을 때만 등록하는 이유다(`src/routes.ts` 주석). 같은 조건이 생기는 경로는 같은 방식으로 막는다.
 - 없는 주소나 없는 글은 loader에서 `throw data(null, { status: 404 })`로 끝낸다.
-- 새 경로를 만들면 빌드 결과에 `build/client/<경로>/index.html`이 생기는지 확인한다. 로컬 `npm run preview`의 끝 `/` 차이는 `CLAUDE.md` "명령"을 따른다.
+- 새 경로를 만들면 빌드 결과에 `build/client/<경로>/index.html`이 생기는지 확인한다. 로컬 `pnpm run preview`의 끝 `/` 차이는 `CLAUDE.md` "명령"을 따른다.
 
 ## 빌드 때만 도는 코드
 

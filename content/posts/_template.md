@@ -9,7 +9,7 @@ category: retrospect
 summary: 한두 문장 요약
 # true면 홈의 대표 글 (최근 날짜 순으로 3편까지)
 pinned: false
-# true면 npm run dev에서만 보이고 배포(빌드)에는 빠진다
+# true면 pnpm run dev에서만 보이고 배포(빌드)에는 빠진다
 draft: true
 ---
 

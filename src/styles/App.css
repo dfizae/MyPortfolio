@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* 하네스 문서(규칙·스킬과 그 미러)에 적힌 클래스 문자열로 쓰지 않는 유틸리티가 빌드 CSS에 생기지 않게 스캔에서 뺀다.
+   docs/ 는 아직 빼지 않았다 (DESIGN.md §10). */
+@source not "../../.agents";
+@source not "../../.claude";
+
 /* 디자인 토큰 — 단일 소스는 docs/DESIGN.md §2.1 (2026-11-26 팔레트 교체), §3.3 (블로그 글 본문, 2026-11-23).
    여기 값은 그 표를 그대로 옮긴 것. 새 색이 필요하면 DESIGN.md에 먼저 추가한다.
    밝은 면: bg-canvas · bg-surface · text-ink · text-ink-muted · bg-brand · bg-brand-hover · text-brand-ink · border-line · text-success

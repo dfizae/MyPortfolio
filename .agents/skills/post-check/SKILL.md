@@ -25,10 +25,10 @@ metadata:
    - 이미지 경로가 `public/` 아래에 실제로 있고, 대체 텍스트가 있다.
    - 외부 링크는 주소 형식만 확인한다. 열어서 확인하지 못했으면 `TBD`로 적는다.
 5. **공개 사이트 개인정보**: 생년월일, 거주지, 가리지 않은 연락처 번호가 없다(DESIGN.md §9 2026-10-12). 토큰, 키, 내부 주소가 코드 블록에 남아 있지 않다.
-6. **빌드 결과** — `npm run build` 뒤 확인한다. `draft: true`인 글은 빌드에 없는 것이 정상이다.
+6. **빌드 결과** — `pnpm run build` 뒤 확인한다. `draft: true`인 글은 빌드에 없는 것이 정상이다.
 
 ```bash
-npm run build
+pnpm run build
 ls build/client/posts/<파일 이름>/index.html
 grep -o '<title>[^<]*</title>' build/client/posts/<파일 이름>/index.html
 grep -o '<meta name="description" content="[^"]*"' build/client/posts/<파일 이름>/index.html

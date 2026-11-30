@@ -13,6 +13,7 @@
     "test:ui": "vitest --ui",
     "typecheck": "react-router typegen && tsc -b",
     "tokens:check": "node scripts/check-tokens.cjs",
+    "design:check": "node scripts/check-design.cjs",
     "harness:sync": "node scripts/sync-harness.cjs",
     "harness:check": "node scripts/check-harness.cjs"
   },
@@ -50,6 +51,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.22",
     "globals": "^16.4.0",
+    "impeccable": "4.12.0",
     "jsdom": "^27.2.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.17",

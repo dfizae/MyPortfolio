@@ -1,15 +1,17 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run lint)",
-      "Bash(npm run typecheck)",
-      "Bash(npm run build)",
-      "Bash(npx vitest run)",
-      "Bash(npx vitest run *)",
-      "Bash(npm run tokens:check)",
-      "Bash(npm run harness:check)",
-      "Bash(npm run harness:check -- --verbose)",
-      "Bash(npm run harness:sync)",
+      "Bash(pnpm run lint)",
+      "Bash(pnpm run typecheck)",
+      "Bash(pnpm run build)",
+      "Bash(pnpm exec vitest run)",
+      "Bash(pnpm exec vitest run *)",
+      "Bash(pnpm run tokens:check)",
+      "Bash(pnpm run design:check)",
+      "Bash(pnpm run design:check --verbose)",
+      "Bash(pnpm run harness:check)",
+      "Bash(pnpm run harness:check --verbose)",
+      "Bash(pnpm run harness:sync)",
       "mcp__ide__getDiagnostics"
     ]
   },

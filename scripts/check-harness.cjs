@@ -68,7 +68,7 @@ for (const d of ["rules", "skills"]) {
   const problems = diffDirs(`.agents/${d}`, `.claude/${d}`);
   if (problems.length === 0) log("  OK");
   else {
-    fail("  FAIL: 미러 불일치 (npm run harness:sync)");
+    fail("  FAIL: 미러 불일치 (pnpm run harness:sync)");
     for (const p of problems.slice(0, 20)) log(`  ${p}`);
     if (problems.length > 20) log(`  … 외 ${problems.length - 20}건`);
   }

@@ -9,15 +9,15 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 
 ## 명령
 
-- `npm run dev` · `npm run build` (react-router typegen && tsc -b && react-router build → `build/client`) · `npm run preview` · `npm run lint` · `npx vitest run`
-- 스타일·문구 변경 후 최소 `npm run lint && npx vitest run`. 레이아웃·의존성 변경은 `npm run build`까지.
-- 하네스: `npm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`) · `npm run harness:check` · `npm run harness:sync`. 언제 돌리는지는 `AGENTS.md` "완료와 보고".
-- 로컬 `npm run preview`는 끝에 `/`가 없는 주소(`/posts/x`)에 미리 만든 HTML 대신 홈 HTML을 돌려준다. 로컬에서 글 페이지를 확인할 때는 `/posts/x/`처럼 `/`를 붙인다. Vercel은 `/`가 없어도 미리 만든 HTML을 준다 (2026-11-23 미리보기 배포의 `/retrospect` 소스로 확인).
+- `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client`) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run`
+- 스타일·문구 변경 후 최소 `pnpm run lint && pnpm exec vitest run`. 레이아웃·의존성 변경은 `pnpm run build`까지.
+- 하네스: `pnpm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`) · `pnpm run design:check`(빌드된 페이지의 디자인 안티패턴, `pnpm run build` 뒤에) · `pnpm run harness:check` · `pnpm run harness:sync`. 언제 돌리는지는 `AGENTS.md` "완료와 보고".
+- 로컬 `pnpm run preview`는 끝에 `/`가 없는 주소(`/posts/x`)에 미리 만든 HTML 대신 홈 HTML을 돌려준다. 로컬에서 글 페이지를 확인할 때는 `/posts/x/`처럼 `/`를 붙인다. Vercel은 `/`가 없어도 미리 만든 HTML을 준다 (2026-11-23 미리보기 배포의 `/retrospect` 소스로 확인).
 
 ## 구조
 
 - `src/root.tsx`(html 뼈대) · `src/routes.ts`(경로 목록) · `src/routes/`(라우트 모듈, `meta`) — React Router 프레임워크 모드. `react-router.config.ts`의 `prerender`에 넣은 경로만 빌드 때 HTML이 만들어진다. Vercel은 `vercel.json`의 `build/client`를 배포한다.
-- `content/posts/<slug>.md` — 블로그 글. 형식은 `_template.md`(frontmatter: title, date, category, summary, pinned, draft). `draft: true`는 `npm run dev`에서만 보인다. 읽는 코드는 `src/utils/posts.server.ts`(빌드 때만 실행, 브라우저 번들에 안 들어감), 분류와 홈 섹션 개수는 `src/constants/Posts.ts`
+- `content/posts/<slug>.md` — 블로그 글. 형식은 `_template.md`(frontmatter: title, date, category, summary, pinned, draft). `draft: true`는 `pnpm run dev`에서만 보인다. 읽는 코드는 `src/utils/posts.server.ts`(빌드 때만 실행, 브라우저 번들에 안 들어감), 분류와 홈 섹션 개수는 `src/constants/Posts.ts`
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Skills · Projects · Posts · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
 - `src/components/common/` — 공용 (Gnb, Quickmenu, SideText, ScrollFadeIn, AnimatedLetters, ScrollPinAnimation, LottieIcon)
@@ -25,8 +25,8 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `src/styles/App.css` — 전역 CSS, 폰트(@font-face), `@theme` 토큰
 - `src/tests/` — vitest + React Testing Library (jsdom, IntersectionObserver 모킹은 `setup.ts`)
 - `tailwind.config.js` — v3 잔재. Tailwind v4에선 읽지 않음. 토큰은 `@theme`에만 둔다.
-- `.agents/` — 하네스 정본(`rules/` 00~60, `skills/` 3종). `.claude/`는 그 미러와 `settings.json`(권한, 편집 직후 훅)이다. `.claude/`의 rules·skills는 직접 고치지 않는다.
-- `scripts/` — 토큰·하네스 검사(`check-tokens.cjs`, `token-allowlist.json`, `check-harness.cjs`, `sync-harness.cjs`, `hooks/post-edit-check.cjs`)
+- `.agents/` — 하네스 정본(`rules/` 00~60, `skills/` 4종). `.claude/`는 그 미러와 `settings.json`(권한, 편집 직후 훅)이다. `.claude/`의 rules·skills는 직접 고치지 않는다.
+- `scripts/` — 토큰·디자인·하네스 검사(`check-tokens.cjs`, `token-allowlist.json`, `check-design.cjs`, `design-baseline.json`, `check-harness.cjs`, `sync-harness.cjs`, `hooks/post-edit-check.cjs`)
 
 ## 디자인 규칙 — 상세·단일 소스는 `docs/DESIGN.md`
 
@@ -54,7 +54,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 
 Claude Code의 대화 기록·메모리는 PC별이라 따라오지 않는다. git에 없는 세 가지를 맞춘 뒤, **이 파일 → `docs/DESIGN.md` §2.2 진행 현황** 순으로 읽고 시작한다.
 
-1. 환경: `git clone https://github.com/dfizae/MyPortfolio.git && npm ci` (Node 24 기준). 레포 로컬 author 설정: `git config user.name dfizae` (email `gaza1268@naver.com`).
+1. 환경: `git clone https://github.com/dfizae/MyPortfolio.git && pnpm install --frozen-lockfile` (Node 24, pnpm 11 기준. 2026-11-30 npm에서 pnpm으로 바꿨다). 레포 로컬 author 설정: `git config user.name dfizae` (email `gaza1268@naver.com`).
 2. 레퍼런스 레포 clone — `docs/DESIGN.md` §1이 `C:\Users\SSAFY\refs\…` 절대경로를 가리키므로 경로가 다르면 §1을 갱신:
    - `git clone https://github.com/uxjoseph/supanova-design-skill.git`
    - `git clone https://github.com/Leonxlnx/taste-skill.git`

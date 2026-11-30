@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "$description": "스킬의 출처 기록. project 출처는 이 저장소에서 작성한 스킬이다. 스킬을 더하거나 지우면 여기도 고친다(npm run harness:check가 누락을 잡는다).",
+  "$description": "스킬의 출처 기록. project 출처는 이 저장소에서 작성한 스킬이다. 스킬을 더하거나 지우면 여기도 고친다(pnpm run harness:check가 누락을 잡는다).",
   "skills": {
     "new-page-route": {
       "source": "project",
@@ -16,6 +16,17 @@
       "source": "project",
       "sourceType": "local",
       "skillPath": ".agents/skills/post-check/SKILL.md"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/web-interface-guidelines",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/web-design-guidelines/SKILL.md",
+      "$note": "규칙 원문(references/command.md)만 가져왔다. SKILL.md는 이 저장소에서 쓴 적용 지침이다.",
+      "upstreamFile": "command.md",
+      "upstreamCommit": "4ecfb9fb8d1d3b7009674869b3aaee2f904042e1",
+      "upstreamDate": "2026-10-05",
+      "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+      "license": "MIT"
     }
   }
 }

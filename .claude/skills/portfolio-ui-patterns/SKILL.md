@@ -27,7 +27,7 @@ metadata:
 완성으로 보고하기 전에 모두 확인한다.
 
 - [ ] 문구는 전부 `Text.ts`의 `MESSAGE`. 새 문구의 톤, 한영 혼용, 이모지 여부는 DESIGN.md §6
-- [ ] 색·글자·간격은 토큰만. `npm run tokens:check` 통과
+- [ ] 색·글자·간격은 토큰만. `pnpm run tokens:check` 통과
 - [ ] 면의 깊이는 canvas → surface → canvas 순서로 번갈아 쌓고, 카드에 테두리를 두르지 않는다(§9 2026-08-25)
 - [ ] 브랜드색은 §2.3의 허용 면적(버튼, pill, 언더라인, 링크 hover, 포커스 링)에서만
 - [ ] 링크는 값이 있는 것만 그린다. 새 탭 외부 링크는 `rel="noopener noreferrer"`
@@ -73,5 +73,6 @@ metadata:
 
 - 참조한 DESIGN.md 절(예: §7 카드, §9 2026-08-25)
 - 확인한 화면 너비와 확인 방법(개발 서버, 빌드 뒤 미리보기, 미확인이면 `TBD`)
-- `npm run tokens:check`, `npm run lint`, `npx vitest run` 결과
+- `pnpm run tokens:check`, `pnpm run lint`, `pnpm exec vitest run` 결과. 마크업이나 레이아웃을 바꿨으면 `pnpm run build` 뒤 `pnpm run design:check` 결과
+- `web-design-guidelines` 스킬로 점검한 결과(결정 필요 항목 포함)
 - 정하지 않고 남긴 빈칸이 있으면 그 목록
