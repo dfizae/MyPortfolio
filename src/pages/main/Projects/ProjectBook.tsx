@@ -114,7 +114,9 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
   // 모서리에서 접는 선까지의 거리(px). 0이면 붙어 있고, 책의 대각선 길이면 다 벗겨진 것이다.
   const distance = useMotionValue(0);
   const polygonsAt = (value: number) => getPeelPolygons(bookSize.current.width, bookSize.current.height, peelCorner.current, value);
-  const keptClip = useTransform(distance, (value) => toClipPath(polygonsAt(value).kept));
+  // 벗기지 않을 때는 자르지 않는다. 책의 크기는 모서리를 건드릴 때 처음 재므로, 그 전에 다각형으로 자르면
+  // 크기 0짜리 다각형이 되어 펼침이 통째로 안 보인다.
+  const keptClip = useTransform(distance, (value) => (value <= 0 ? "none" : toClipPath(polygonsAt(value).kept)));
   const flapClip = useTransform(distance, (value) => toClipPath(polygonsAt(value).flap));
 
   const publishingHalf = Math.ceil(publishingProjects.length / 2);

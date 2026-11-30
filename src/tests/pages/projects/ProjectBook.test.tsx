@@ -32,6 +32,15 @@ describe('ProjectBook 컴포넌트 테스트', () => {
     expect(screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_NEXT })).toBeInTheDocument();
   });
 
+  it('모서리를 건드리기 전에는 펼침을 잘라 내지 않아야 한다.', () => {
+    // Given, When
+    const { container } = render(<ProjectBook mainProjects={mainProjects} publishingProjects={publishingProjects} />);
+
+    // Then: 책의 크기를 재기 전에 다각형으로 자르면 펼침이 통째로 안 보인다
+    const clipped = [...container.querySelectorAll<HTMLElement>('*')].filter((element) => element.style.clipPath.includes('polygon'));
+    expect(clipped).toHaveLength(0);
+  });
+
   it('다음 장 모서리와 좌우 화살표 키로 한 장씩 넘어가고, 마지막 펼침에서는 다음 장 모서리가 없어야 한다.', () => {
     // Given
     render(<ProjectBook mainProjects={mainProjects} publishingProjects={publishingProjects} />);
