@@ -18,8 +18,8 @@ export default function Projects() {
       <section className="w-full flex flex-col gap-8 lg:gap-6 justify-center items-center p-4 md:py-24 lg:min-h-screen lg:pt-6 lg:pb-22 bg-canvas">
         {/* 섹션 제목 */}
         <ScrollFadeIn direction='down' className="flex gap-4 justify-center items-center">
-          <LottieIcon animationData={skillsAnimationData} className="w-20 h-20 md:w-24 md:h-24 lg:w-16 lg:h-16"/>
-          <AnimatedLetters text="Projects" className="text-4xl lg:text-6xl font-bold text-ink text-center" />
+          <LottieIcon animationData={skillsAnimationData} className="w-20 h-20 md:w-24 md:h-24 lg:w-12 lg:h-12"/>
+          <AnimatedLetters text="Projects" className="text-4xl lg:text-5xl font-bold text-ink text-center" />
         </ScrollFadeIn>
         {/* lg 이상: 넘겨 보는 책 */}
         <ScrollFadeIn direction='down' className="hidden w-full justify-center px-8 lg:flex">

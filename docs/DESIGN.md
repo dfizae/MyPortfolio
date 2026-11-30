@@ -182,7 +182,8 @@
 - 글자 단위 stagger(`AnimatedLetters`): 0.03s 간격, 0.3s 딜레이 → 유지 / 변경: ___
 - 계속 움직이는 두 가지 (2026-11-30, §1): 로고 원의 점선 테두리 `--animate-ring` = `ring-turn 24s linear infinite`(글자는 돌지 않는다), 첫 화면 아래 띠 `--animate-marquee` = `marquee-slide 28s linear infinite`(같은 묶음 둘을 이어 붙이고 절반만 옮긴다). 로고 글자의 깜빡임 `--animate-flicker` = `neon-flicker 5s linear infinite`(제목) · `--animate-flicker-alt` = `neon-flicker 7s linear infinite`(윗줄): 대부분 켜져 있다가 한 주기에 세 번 0.1초쯤 어두워진다(불투명도 0.35~0.6까지). 1초 안에 두 번까지만 어두워지게 두어 번쩍임 기준(1초에 3번)을 넘지 않는다. 부제목 글자의 반짝임 `--animate-glint` = `letter-glint 3s linear infinite`: 3초마다 글자가 왼쪽부터 0.03초 간격으로 `night-ink`로 밝아져 1초쯤 머물다 원래 색으로 돌아온다. 강조 낱말은 밝아지지 않고 `accent` 그대로다. `AnimatedLetters`의 `glint`로 켠다. 모두 `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 멈춘다
 - 첫 화면 점 격자(`TitleDotGrid`, 2026-11-30): 평소에는 멈춰 있고 마우스 커서가 움직일 때만 다시 그린다. 커서에서 120px 안의 점이 가까울수록 커지고(반지름 1.5px → 최대 4.5px) 밝아진다. 터치 입력과 `prefers-reduced-motion`에서는 반응하지 않는다
-- 책장 넘김(`ProjectBook`, 2026-11-30): 버튼이나 좌우 화살표 키를 누를 때만 한 장이 책등을 축으로 0.7초 동안 `easeOut`으로 넘어간다(`rotateY` 0 → -180). 원근은 `perspective-distant`. `prefers-reduced-motion`에서는 돌지 않고 바로 바뀐다
+- 책장 넘김(`ProjectBook`, 2026-11-30): 접힌 모서리를 누르거나 좌우 화살표 키를 누를 때만 한 장이 책등을 축으로 0.7초 동안 `easeOut`으로 넘어간다(`rotateY` 0 → -180). 원근은 `perspective-distant`. `prefers-reduced-motion`에서는 돌지 않고 바로 바뀐다
+- 책의 접힌 모서리(2026-11-30): 넘길 수 있는 쪽 아래 모서리가 `--animate-peel` = `corner-peel 1.2s ease-in-out 2`로 두 번 들렸다 내려가고 멈춘다(계속 움직이는 것에 넣지 않는다). 장을 넘길 때마다 다시 두 번 한다. 커서를 올리면 `scale-125`로 들린다. `motion-safe:`로만 건다
 - `prefers-reduced-motion`: ___ (현재 미대응. 대응 시 Lenis 비활성 + framer 등장 생략)
 - 하지 않을 것: ___
 
@@ -235,7 +236,7 @@
 | 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
 | 특징 띠 | `main/Title.tsx` | `bg-ink border-t border-night-muted/30 py-1.5` · 글자 `text-sm lg:text-base font-extrabold uppercase text-night-ink`(2026-11-30 사용자 요청으로 띠 높이를 절반으로 줄임) · 구분 별표 `text-accent` | — | — | `motion-safe:animate-marquee`. 문구는 `Text.ts`의 `TITLE_TRAITS`. 흐르는 되풀이는 `aria-hidden`, 읽는 내용은 `sr-only`로 한 번 (2026-11-30) |
 | 첫 화면 버튼 | `main/Title.tsx` | 버튼(primary)과 같은 `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-night` | Projects 섹션(`#project`)으로 가는 링크 (2026-11-30) |
-| 프로젝트 책 | `Projects/ProjectBook.tsx` | lg 이상에서만. 섹션은 `lg:min-h-screen`에 가운데 정렬, 책 `h-116 max-w-5xl perspective-distant`(세로 731px 창에서 제목, 책, 버튼이 한 화면에 들어오는 높이) · 장 `bg-surface text-ink p-8 shadow-lg`, 왼쪽 장 `rounded-l-2xl`, 오른쪽 장 `rounded-r-2xl`, 책등 선 `w-px bg-line` · 넘기는 버튼 `bg-surface text-ink rounded-lg font-bold py-2.5 px-6 shadow-lg`, 막힌 버튼 `opacity-60` | 버튼 `bg-brand text-brand-ink` | 버튼 `focus-visible:ring-2 ring-brand ring-offset-2 ring-offset-canvas` | 펼침 하나에 프로젝트 하나(왼쪽: 이름·기간·소개·기술·링크, 오른쪽: 문제 해결 사례), 마지막 펼침은 퍼블리싱 4종. 첫 프로젝트가 펼쳐진 채로 시작한다. 보이지 않는 장은 `inert`. lg 미만은 기존 세로 카드 목록 그대로 (2026-11-30) |
+| 프로젝트 책 | `Projects/ProjectBook.tsx` | lg 이상에서만. 섹션은 `lg:min-h-screen`에 가운데 정렬, 책 `h-108 max-w-5xl perspective-distant`. 섹션 제목은 lg에서 `text-5xl`, 아이콘 `size-12`로 줄이고 제목과 책 사이는 24px(`lg:gap-6`) — 세로 684px 이상인 창에서 제목, 책, 버튼이 한 화면에 들어온다 · 장 `bg-surface text-ink p-6 shadow-lg`, 왼쪽 장 `rounded-l-2xl`, 오른쪽 장 `rounded-r-2xl`, 책등 선 `w-px bg-line` · 접힌 모서리 `size-9`(들춰진 자리 `fill-canvas`, 접힌 면 `fill-line`, `drop-shadow-md`) · 쪽수 `text-ink-muted`(책 오른쪽 위, 섹션 제목과 같은 줄) | 모서리 `scale-125` | 모서리 `focus-visible:ring-2 ring-brand` | 펼침 하나에 프로젝트 하나(왼쪽: 이름·기간·소개·기술·링크, 오른쪽: 문제 해결 사례), 마지막 펼침은 퍼블리싱 4종. 첫 프로젝트가 펼쳐진 채로 시작한다. 보이지 않는 장은 `inert`. lg 미만은 기존 세로 카드 목록 그대로 (2026-11-30) |
 | 섹션 제목 | 각 `pages/main/*/index.tsx` | `text-ink font-bold` (전 섹션 교체 완료, 크기는 §3.2에서) | — | — | |
 
 ---
@@ -288,6 +289,7 @@
 - [2026-11-30] 첫 화면 부제목은 `text-night-muted`로 두고, 3초마다 글자가 왼쪽부터 차례로 밝아졌다(`night-ink`) 돌아오게 한다. 강조 낱말은 빨강을 유지한다(사용자 결정) — 점 격자 위에서 `night-muted`가 흐리게 읽힌다는 지적에 대한 답으로, 색을 통째로 밝히는 안 대신 이쪽을 골랐다. 계속 움직이는 것이 네 가지가 됐다(§1)
 - [2026-11-30] Projects는 lg 이상에서 넘겨 보는 책으로 보여 준다(사용자 결정, scrolltide의 Quarto를 참고해 직접 만듦). 표지 없이 첫 프로젝트가 펼쳐진 채로 시작하고 지금 몇 장째인지 보여 준다 — 넘기지 않으면 첫 프로젝트만 보고 지나갈 수 있어서다. lg 미만은 세로 카드 목록을 그대로 둔다 — 펼친 책이 좁은 화면에 들어가지 않는다. 순서는 2026-10-12 규칙대로 앱·웹 프로젝트가 먼저, 퍼블리싱 4종이 마지막 펼침이다
 - [2026-11-30] 프로젝트의 기술 칩에는 기술 아이콘을 붙이고, 칩 바탕은 기술마다 바꾸지 않고 `bg-canvas` 그대로 둔다(사용자 결정) — 기술의 색은 아이콘 안에 이미 있다. 바탕까지 기술별로 칠하면 팔레트 밖 색이 열 가지 넘게 늘고 빨간 "문제 해결 사례"가 묻힌다. Kakao Map은 카카오 아이콘(Simple Icons의 KakaoTalk 그림), WebRTC는 모니터 그림을 쓴다. 아이콘이 없는 Skia, React Navigation, Axios는 기술 목록에서 뺐다(사용자 결정)
+- [2026-11-30] 프로젝트 책의 "이전 장", "다음 장" 버튼을 없애고 넘길 수 있는 쪽의 아래 모서리를 접어 둔다(사용자 결정). 접힌 모서리가 살짝 들렸다 내려가며 넘길 수 있다는 것을 알리고, 누르면 넘어간다. 넘길 수 없는 쪽에는 모서리가 없다. 쪽수는 책 오른쪽 위, 섹션 제목과 같은 줄로 옮겼다. 좌우 화살표 키는 그대로다
 -
 
 ---

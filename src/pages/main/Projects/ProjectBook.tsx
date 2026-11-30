@@ -8,11 +8,10 @@ import ProjectMeta from "./ProjectMeta";
 // 한 장을 넘기는 데 걸리는 시간(초) (DESIGN.md §5 책장 넘김).
 const TURN_SECONDS = 0.7;
 
-const PAGE_CLASS = "absolute inset-0 flex flex-col gap-4 bg-surface p-8 text-ink shadow-lg backface-hidden";
+const PAGE_CLASS = "absolute inset-0 flex flex-col gap-4 bg-surface p-6 text-ink shadow-lg backface-hidden";
 const LEFT_PAGE_CLASS = `${PAGE_CLASS} rounded-l-2xl`;
 const RIGHT_PAGE_CLASS = `${PAGE_CLASS} rounded-r-2xl`;
-const BUTTON_CLASS =
-  "rounded-lg bg-surface px-6 py-2.5 font-bold text-ink shadow-lg transition-colors duration-200 hover:bg-brand hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-surface disabled:hover:text-ink";
+const CORNER_POINTS = { revealed: "36,0 36,36 0,36", flap: "36,0 0,36 0,0" };
 
 // 책등 선. 왼쪽 장의 오른쪽 가장자리에 그린다. 둥근 장에 한쪽 테두리를 두르지 않으려고 따로 둔다.
 function Spine() {
@@ -86,11 +85,36 @@ function PublishingPage({ projects, withHeading = false }: { projects: Project[]
   );
 }
 
+type PageCornerProps = { side: "left" | "right"; label: string; isHidden: boolean; onTurn: () => void };
+
+// 넘길 수 있는 쪽의 아래 모서리. 접힌 모서리가 살짝 들렸다 내려가며 넘길 수 있다는 것을 알리고, 누르면 그쪽으로 넘어간다.
+// 그림은 오른쪽 아래 모서리 기준이고 왼쪽은 좌우로 뒤집어 쓴다. 장이 넘어가는 동안에는 숨긴다.
+function PageCorner({ side, label, isHidden, onTurn }: PageCornerProps) {
+  const sideClass = side === "left" ? "left-0 -scale-x-100" : "right-0";
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onTurn}
+      className={`absolute bottom-0 z-10 size-9 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${sideClass} ${isHidden ? "pointer-events-none opacity-0" : ""}`}
+    >
+      <svg
+        viewBox="0 0 36 36"
+        aria-hidden="true"
+        className={`size-full origin-bottom-right drop-shadow-md transition-transform duration-200 hover:scale-125 ${isHidden ? "" : "motion-safe:animate-peel"}`}
+      >
+        <polygon points={CORNER_POINTS.revealed} className="fill-canvas" />
+        <polygon points={CORNER_POINTS.flap} className="fill-line" />
+      </svg>
+    </button>
+  );
+}
+
 type Spread = { key: string; left: ReactNode; right: ReactNode };
 type ProjectBookProps = { mainProjects: Project[]; publishingProjects: Project[] };
 
 // 프로젝트를 책처럼 넘겨 보는 묶음 (lg 이상). 펼침 하나에 프로젝트 하나, 마지막 펼침에 퍼블리싱 작업을 둔다.
-// 첫 프로젝트가 펼쳐진 채로 시작하고, 버튼이나 좌우 화살표 키로 한 장씩 넘긴다 (DESIGN.md §7 프로젝트 책, §9 2026-11-30).
+// 첫 프로젝트가 펼쳐진 채로 시작하고, 접힌 아래 모서리를 누르거나 좌우 화살표 키로 한 장씩 넘긴다 (DESIGN.md §7 프로젝트 책, §9 2026-11-30).
 export default function ProjectBook({ mainProjects, publishingProjects }: ProjectBookProps) {
   const [spreadIndex, setSpreadIndex] = useState(0);
   // 지금 넘어가는 장. 넘어가는 동안 다른 장 위에 보이도록 맨 위로 올린다.
@@ -129,9 +153,13 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
       role="region"
       aria-label={MESSAGE.PROJECT_BOOK_LABEL}
       onKeyDown={handleKeyDown}
-      className="flex w-full max-w-5xl flex-col items-center gap-6"
+      className="relative w-full max-w-5xl"
     >
-      <div className="relative h-116 w-full perspective-distant">
+      {/* 지금 위치. 책의 오른쪽 위, 섹션 제목과 같은 줄에 둔다 (제목과 책 사이 24px + 제목 줄 48px의 가운데). */}
+      <p aria-live="polite" className="absolute bottom-full right-0 mb-9 text-ink-muted">
+        {spreadIndex + 1} / {spreads.length}
+      </p>
+      <div className="relative h-108 w-full perspective-distant">
         {/* 맨 아래에 깔린 두 장: 첫 펼침의 왼쪽, 마지막 펼침의 오른쪽 */}
         <div inert={spreadIndex !== 0} className="absolute inset-y-0 left-0 w-1/2">
           <div className={LEFT_PAGE_CLASS}>
@@ -167,19 +195,14 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
             </motion.div>
           );
         })}
-      </div>
 
-      {/* 넘기는 버튼과 지금 위치 */}
-      <div className="flex items-center gap-6">
-        <button type="button" onClick={() => turnTo(spreadIndex - 1)} disabled={spreadIndex === 0} className={BUTTON_CLASS}>
-          {MESSAGE.PROJECT_BOOK_PREV}
-        </button>
-        <p aria-live="polite" className="text-ink-muted">
-          {spreadIndex + 1} / {spreads.length}
-        </p>
-        <button type="button" onClick={() => turnTo(spreadIndex + 1)} disabled={spreadIndex === lastIndex} className={BUTTON_CLASS}>
-          {MESSAGE.PROJECT_BOOK_NEXT}
-        </button>
+        {/* 넘길 수 있는 쪽의 접힌 모서리 */}
+        {spreadIndex > 0 && (
+          <PageCorner side="left" label={MESSAGE.PROJECT_BOOK_PREV} isHidden={turningLeaf !== null} onTurn={() => turnTo(spreadIndex - 1)} />
+        )}
+        {spreadIndex < lastIndex && (
+          <PageCorner side="right" label={MESSAGE.PROJECT_BOOK_NEXT} isHidden={turningLeaf !== null} onTurn={() => turnTo(spreadIndex + 1)} />
+        )}
       </div>
     </div>
   );

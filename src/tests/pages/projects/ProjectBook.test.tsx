@@ -18,7 +18,7 @@ const isOpen = (text: string) => screen.getByText(text).closest('[inert]') === n
 
 describe('ProjectBook 컴포넌트 테스트', () => {
 
-  it('첫 프로젝트가 펼쳐진 채로 시작하고, 이전 장 버튼은 막혀 있어야 한다.', () => {
+  it('첫 프로젝트가 펼쳐진 채로 시작하고, 이전 장으로 가는 모서리는 없어야 한다.', () => {
     // Given, When
     render(<ProjectBook mainProjects={mainProjects} publishingProjects={publishingProjects} />);
 
@@ -27,13 +27,14 @@ describe('ProjectBook 컴포넌트 테스트', () => {
     expect(isOpen('Alpha')).toBe(true);
     expect(isOpen('알파 해결')).toBe(true);
     expect(isOpen('Beta')).toBe(false);
-    expect(screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_PREV })).toBeDisabled();
-    expect(screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_NEXT })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: MESSAGE.PROJECT_BOOK_PREV })).toBeNull();
+    expect(screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_NEXT })).toBeInTheDocument();
   });
 
-  it('다음 장 버튼과 오른쪽 화살표 키로 한 장씩 넘어가고, 마지막 펼침에서는 다음 장 버튼이 막혀야 한다.', () => {
+  it('다음 장 모서리와 좌우 화살표 키로 한 장씩 넘어가고, 마지막 펼침에서는 다음 장 모서리가 없어야 한다.', () => {
     // Given
     render(<ProjectBook mainProjects={mainProjects} publishingProjects={publishingProjects} />);
+    const book = screen.getByRole('region', { name: MESSAGE.PROJECT_BOOK_LABEL });
     const nextButton = screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_NEXT });
 
     // When
@@ -44,18 +45,19 @@ describe('ProjectBook 컴포넌트 테스트', () => {
     expect(isOpen('Beta')).toBe(true);
     expect(isOpen('베타 해결')).toBe(true);
     expect(isOpen('Alpha')).toBe(false);
+    expect(screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_PREV })).toBeInTheDocument();
 
     // When
-    fireEvent.keyDown(nextButton, { key: 'ArrowRight' });
+    fireEvent.keyDown(book, { key: 'ArrowRight' });
 
     // Then
     expect(screen.getByText('3 / 3')).toBeInTheDocument();
     expect(isOpen('Gamma')).toBe(true);
     expect(isOpen('Delta')).toBe(true);
-    expect(nextButton).toBeDisabled();
+    expect(screen.queryByRole('button', { name: MESSAGE.PROJECT_BOOK_NEXT })).toBeNull();
 
     // When
-    fireEvent.keyDown(nextButton, { key: 'ArrowLeft' });
+    fireEvent.keyDown(book, { key: 'ArrowLeft' });
 
     // Then
     expect(screen.getByText('2 / 3')).toBeInTheDocument();
