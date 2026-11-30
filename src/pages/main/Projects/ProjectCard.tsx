@@ -1,20 +1,11 @@
-import type { Project, ProjectLinks } from "../../../constants/Projects";
+import type { Project } from "../../../constants/Projects";
 import { MESSAGE } from "../../../constants/Text";
-import { IMAGE_INFO } from "../../../constants/ImageInfo";
-
-// 링크 아이콘 순서. 값이 있는 링크만 그린다 (DESIGN.md §9 2026-10-12).
-const LINK_ICONS: { key: keyof ProjectLinks; icon: string; alt: string }[] = [
-  { key: "github", icon: "/images/icons/github-mark.svg", alt: IMAGE_INFO.PROJECT_GITHUB_ALT },
-  { key: "figma", icon: "/images/icons/skills/Figma.svg", alt: IMAGE_INFO.PROJECT_FIGMA_ALT },
-  { key: "web", icon: "/images/icons/website-mark.svg", alt: IMAGE_INFO.PROJECT_WEB_ALT },
-  { key: "blog", icon: "/images/icons/Naver-mark.svg", alt: IMAGE_INFO.PROJECT_BLOG_ALT },
-];
+import ProjectMeta from "./ProjectMeta";
 
 // 프로젝트 한 건의 카드. 퍼블리싱 카드는 작업 포인트(descriptions)를, 앱·웹 카드는 문제 해결 사례(cases)를 보여 준다.
 export default function ProjectCard({ project }: { project: Project }) {
   const descriptions = project.descriptions ?? [];
   const cases = project.cases ?? [];
-  const links = LINK_ICONS.filter(({ key }) => project.links[key]);
 
   return (
     <div className="bg-surface flex flex-col p-6 md:p-8 rounded-2xl shadow-lg w-full md:max-w-md text-ink">
@@ -64,25 +55,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       {/* 기술 칩, 링크 아이콘 */}
       <div className="flex flex-col gap-4 mt-auto pt-4 border-t border-line">
-        <ul className="flex flex-wrap gap-2" aria-label={MESSAGE.PROJECT_STACK}>
-          {project.skill.map((skill) => (
-            <li key={skill} className="bg-canvas text-ink rounded-lg text-sm px-3 py-1">
-              {skill}
-            </li>
-          ))}
-        </ul>
-
-        {links.length > 0 && (
-          <ul className="flex gap-5 justify-end items-center">
-            {links.map(({ key, icon, alt }) => (
-              <li key={key}>
-                <a href={project.links[key]} target="_blank" rel="noopener noreferrer">
-                  <img src={icon} alt={alt} className="w-5 h-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ProjectMeta project={project} />
       </div>
     </div>
   );

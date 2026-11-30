@@ -1,0 +1,63 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import ProjectBook from '../../../pages/main/Projects/ProjectBook';
+import { type Project } from '../../../constants/Projects';
+import { MESSAGE } from '../../../constants/Text';
+
+const mainProjects: Project[] = [
+  { name: 'Alpha', period: '2026.01', mainTitle: '알파 소개', cases: [{ problem: '알파 문제', solution: '알파 해결' }], skill: ['React'], links: {} },
+  { name: 'Beta', period: '2026.02', mainTitle: '베타 소개', cases: [{ problem: '베타 문제', solution: '베타 해결' }], skill: ['Vue 3'], links: {} },
+];
+const publishingProjects: Project[] = [
+  { name: 'Gamma', period: '2025.01', mainTitle: '감마 소개', descriptions: ['감마 작업'], skill: ['HTML'], links: {} },
+  { name: 'Delta', period: '2025.02', mainTitle: '델타 소개', descriptions: ['델타 작업'], skill: ['CSS'], links: {} },
+];
+
+// 보이지 않는 장은 inert로 막아 둔다. 글자가 든 장이 지금 펼쳐져 있는지 본다.
+const isOpen = (text: string) => screen.getByText(text).closest('[inert]') === null;
+
+describe('ProjectBook 컴포넌트 테스트', () => {
+
+  it('첫 프로젝트가 펼쳐진 채로 시작하고, 이전 장 버튼은 막혀 있어야 한다.', () => {
+    // Given, When
+    render(<ProjectBook mainProjects={mainProjects} publishingProjects={publishingProjects} />);
+
+    // Then
+    expect(screen.getByText('1 / 3')).toBeInTheDocument();
+    expect(isOpen('Alpha')).toBe(true);
+    expect(isOpen('알파 해결')).toBe(true);
+    expect(isOpen('Beta')).toBe(false);
+    expect(screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_PREV })).toBeDisabled();
+    expect(screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_NEXT })).toBeEnabled();
+  });
+
+  it('다음 장 버튼과 오른쪽 화살표 키로 한 장씩 넘어가고, 마지막 펼침에서는 다음 장 버튼이 막혀야 한다.', () => {
+    // Given
+    render(<ProjectBook mainProjects={mainProjects} publishingProjects={publishingProjects} />);
+    const nextButton = screen.getByRole('button', { name: MESSAGE.PROJECT_BOOK_NEXT });
+
+    // When
+    fireEvent.click(nextButton);
+
+    // Then
+    expect(screen.getByText('2 / 3')).toBeInTheDocument();
+    expect(isOpen('Beta')).toBe(true);
+    expect(isOpen('베타 해결')).toBe(true);
+    expect(isOpen('Alpha')).toBe(false);
+
+    // When
+    fireEvent.keyDown(nextButton, { key: 'ArrowRight' });
+
+    // Then
+    expect(screen.getByText('3 / 3')).toBeInTheDocument();
+    expect(isOpen('Gamma')).toBe(true);
+    expect(isOpen('Delta')).toBe(true);
+    expect(nextButton).toBeDisabled();
+
+    // When
+    fireEvent.keyDown(nextButton, { key: 'ArrowLeft' });
+
+    // Then
+    expect(screen.getByText('2 / 3')).toBeInTheDocument();
+  });
+});

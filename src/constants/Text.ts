@@ -59,6 +59,9 @@ export const MESSAGE = Object.freeze({
     PROJECT_CASES_TITLE: "문제 해결 사례",
     PROJECT_PUBLISHING_TITLE: "웹 퍼블리싱 작업",
     PROJECT_PUBLISHING_DESC: "HTML · CSS · JavaScript로 만든 리뉴얼 사이트 (2024.10 - 2025.05)",
+    PROJECT_BOOK_LABEL: "프로젝트 책",
+    PROJECT_BOOK_PREV: "이전 장",
+    PROJECT_BOOK_NEXT: "다음 장",
     PROJECT_LINK_WEB: "웹사이트",
     PROJECT_LINK_GITHUB: "깃허브",
 });

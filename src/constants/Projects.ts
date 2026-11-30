@@ -22,6 +22,29 @@ export type Project = {
   links: ProjectLinks;     // 값이 있는 링크만 아이콘으로 그린다 (DESIGN.md §9 2026-10-12)
 };
 
+// 기술 칩 앞에 붙이는 아이콘. 키는 아래 skill에 적은 이름 그대로다. 아이콘이 없는 기술은 글자만 보인다.
+// React Native는 React, NativeWind는 Tailwind 아이콘을 같이 쓴다. WebRTC는 모니터 그림으로 대신한다 (DESIGN.md §9 2026-11-30).
+const SKILL_ICON_DIR = '/images/icons/skills';
+export const SKILL_ICONS: Record<string, string> = {
+  'React': `${SKILL_ICON_DIR}/React.svg`,
+  'React Native': `${SKILL_ICON_DIR}/React.svg`,
+  'TypeScript': `${SKILL_ICON_DIR}/TS-icon.png`,
+  'JavaScript': `${SKILL_ICON_DIR}/JS-icon.png`,
+  'HTML': `${SKILL_ICON_DIR}/Html-icon.png`,
+  'CSS': `${SKILL_ICON_DIR}/Css-icon.png`,
+  'Expo SDK 57': `${SKILL_ICON_DIR}/Expo.svg`,
+  'Expo SDK 51': `${SKILL_ICON_DIR}/Expo.svg`,
+  'Vue 3': `${SKILL_ICON_DIR}/Vue.svg`,
+  'Pinia': `${SKILL_ICON_DIR}/Pinia.svg`,
+  'Tailwind': `${SKILL_ICON_DIR}/Tailwind.svg`,
+  'NativeWind': `${SKILL_ICON_DIR}/Tailwind.svg`,
+  'TanStack Query': `${SKILL_ICON_DIR}/TanStackQuery.svg`,
+  'Zustand': `${SKILL_ICON_DIR}/Zustand.svg`,
+  'Swiper': `${SKILL_ICON_DIR}/Swiper-logo.svg`,
+  'Kakao Map': `${SKILL_ICON_DIR}/Kakao.svg`,
+  'WebRTC': `${SKILL_ICON_DIR}/Monitor.svg`,
+};
+
 // 앱·웹 프로젝트 — 제출 PDF(2026-10-06) 2쪽과 같은 문장. 방방봐는 PDF 밖이라 git 기록(본인 커밋)으로 확인한 내용만
 export const mainProjects: Project[] = [
   {
@@ -36,7 +59,7 @@ export const mainProjects: Project[] = [
       { problem: "AI가 지킬 기준이 강제되지 않는 문제", solution: "규칙, 명세 문서, 편집 직후 검사로 구성" },
       { problem: "방이 하나씩 늦게 그려지고, 웹에서 흐리게 보이는 문제", solution: "스프라이트 미리 읽기, 대기 화면 추가" },
     ],
-    skill: ['React Native', 'TypeScript', 'Expo SDK 57', 'NativeWind', 'TanStack Query', 'Zustand', 'Skia'],
+    skill: ['React Native', 'TypeScript', 'Expo SDK 57', 'NativeWind', 'TanStack Query', 'Zustand'],
     links: { github: 'https://github.com/dfizae/KeyFin', figma: 'https://www.figma.com/design/xa7rWgfvEwCLKPlvV6eFQf/KeyFin?node-id=21-5' }
   },
   {
@@ -50,7 +73,7 @@ export const mainProjects: Project[] = [
       { problem: "앱에서 AI 추천 응답을 못 읽는 문제", solution: "스트림 읽기를 res.text() 파싱으로 교체" },
       { problem: "소셜 로그인 뒤 앱 복귀 경로가 없는 문제", solution: "app_redirect와 허용 스킴 검사를 추가" },
     ],
-    skill: ['Vue 3', 'Pinia', 'React Native', 'Expo SDK 51', 'React Navigation', 'Zustand', 'Axios'],
+    skill: ['Vue 3', 'Pinia', 'React Native', 'Expo SDK 51', 'Zustand'],
     links: { github: 'https://github.com/dfizae/naengkeum' }
   },
   {

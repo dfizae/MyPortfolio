@@ -49,11 +49,11 @@ function TraitMarquee() {
     const traits = Array.from({ length: TRAIT_REPEAT }, () => MESSAGE.TITLE_TRAITS).flat();
 
     return (
-        <div className="overflow-hidden border-t border-night-muted/30 bg-ink py-4 lg:py-5">
+        <div className="overflow-hidden border-t border-night-muted/30 bg-ink py-1.5">
             <p className="sr-only">{MESSAGE.TITLE_TRAITS.join(", ")}</p>
             <div aria-hidden="true" className="flex w-max motion-safe:animate-marquee">
                 {[0, 1].map((half) => (
-                    <ul key={half} className="flex shrink-0 text-lg font-extrabold uppercase text-night-ink lg:text-2xl">
+                    <ul key={half} className="flex shrink-0 text-sm font-extrabold uppercase text-night-ink lg:text-base">
                         {traits.map((trait, index) => (
                             <li key={index} className="flex items-center whitespace-nowrap">
                                 {trait}
