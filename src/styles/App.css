@@ -31,7 +31,6 @@
   --animate-marquee: marquee-slide 28s linear infinite;  /* 첫 화면 아래 띠 → animate-marquee */
   --animate-flicker: neon-flicker 5s linear infinite;      /* 로고 원의 제목 글자 깜빡임 → animate-flicker */
   --animate-glint: letter-glint 3s linear infinite;        /* 첫 화면 부제목 글자가 차례로 밝아졌다 돌아온다 → animate-glint */
-  --animate-peel: corner-peel 1.2s ease-in-out 2;          /* 프로젝트 책의 접힌 모서리가 두 번 들렸다 내려간다 → animate-peel */
   --animate-flicker-alt: neon-flicker 7s linear infinite;  /* 로고 원의 윗줄 깜빡임 (주기를 달리해 따로 깜빡인다) → animate-flicker-alt */
 
   --leading-article: 1.8;      /* 블로그 글 본문 줄 간격 → leading-article */
@@ -44,10 +43,6 @@
 }
 @keyframes marquee-slide {
   to { transform: translateX(-50%); }
-}
-/* 접힌 모서리가 들렸다 내려간다. 두 번만 하고 멈춘다(계속 도는 애니메이션이 아니다). */
-@keyframes corner-peel {
-  50% { transform: scale(1.4); }
 }
 /* 글자 반짝임: 밝은 글자색으로 올라가 1초쯤 머물다 원래 색으로 돌아온다. 원래 색은 바깥 요소에서 물려받는다. 강조한 낱말에는 걸지 않는다. */
 @keyframes letter-glint {

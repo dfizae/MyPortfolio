@@ -15,7 +15,7 @@ export default function Projects() {
   return (
     <>
       {/* lg 이상에서는 제목, 책, 버튼이 한 화면 가운데에 들어오게 한다. 아래 여백을 헤더 높이만큼 더 줘서 헤더 밑 영역의 가운데에 맞춘다. */}
-      <section className="w-full flex flex-col gap-8 lg:gap-6 justify-center items-center p-4 md:py-24 lg:min-h-screen lg:pt-6 lg:pb-22 bg-canvas">
+      <section className="w-full flex flex-col gap-8 lg:gap-10 justify-center items-center p-4 md:py-24 lg:min-h-screen lg:pt-6 lg:pb-22 bg-canvas">
         {/* 섹션 제목 */}
         <ScrollFadeIn direction='down' className="flex gap-4 justify-center items-center">
           <LottieIcon animationData={skillsAnimationData} className="w-20 h-20 md:w-24 md:h-24 lg:w-12 lg:h-12"/>

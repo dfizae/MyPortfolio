@@ -1,22 +1,19 @@
-import { useState } from "react";
-import type { KeyboardEvent, ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import type { Project } from "../../../constants/Projects";
 import { MESSAGE } from "../../../constants/Text";
+import { getPeelPolygons, toClipPath } from "../../../utils/peel";
+import type { PeelCorner } from "../../../utils/peel";
 import ProjectMeta from "./ProjectMeta";
 
-// 한 장을 넘기는 데 걸리는 시간(초) (DESIGN.md §5 책장 넘김).
-const TURN_SECONDS = 0.7;
+// 한 장을 다 벗겨 내는 시간, 모서리를 살짝 들었다 놓는 시간(초), 커서를 올렸을 때 들리는 길이(px) (DESIGN.md §5 책장 벗기기).
+const PEEL_SECONDS = 0.7;
+const HINT_SECONDS = 0.2;
+const HINT_DISTANCE = 56;
 
-const PAGE_CLASS = "absolute inset-0 flex flex-col gap-4 bg-surface p-6 text-ink shadow-lg backface-hidden";
-const LEFT_PAGE_CLASS = `${PAGE_CLASS} rounded-l-2xl`;
-const RIGHT_PAGE_CLASS = `${PAGE_CLASS} rounded-r-2xl`;
-const CORNER_POINTS = { revealed: "36,0 36,36 0,36", flap: "36,0 0,36 0,0" };
-
-// 책등 선. 왼쪽 장의 오른쪽 가장자리에 그린다. 둥근 장에 한쪽 테두리를 두르지 않으려고 따로 둔다.
-function Spine() {
-  return <span aria-hidden="true" className="absolute inset-y-0 right-0 w-px bg-line" />;
-}
+const PAGE_CLASS = "flex w-1/2 flex-col gap-4 bg-surface p-6 text-ink";
 
 // 왼쪽 장: 프로젝트 이름, 기간, 한 줄 소개, 맡은 일, 기술과 링크.
 function InfoPage({ project }: { project: Project }) {
@@ -56,26 +53,26 @@ function CasesPage({ project }: { project: Project }) {
   );
 }
 
-// 마지막 펼침: 퍼블리싱 작업을 한 장에 두 건씩. 묶음 제목은 왼쪽 장에만 둔다.
+// 마지막 펼침: 퍼블리싱 작업을 한 장에 두 건씩.
+// 묶음 제목은 왼쪽 장에만 보인다. 오른쪽 장에는 같은 제목을 보이지 않게 둬서 자리만 차지하게 하고,
+// 두 건이 남은 높이를 똑같이 나눠 갖게 해서 양쪽 장의 프로젝트가 같은 줄에 놓이게 한다.
 function PublishingPage({ projects, withHeading = false }: { projects: Project[]; withHeading?: boolean }) {
   return (
     <>
-      {withHeading && (
-        <div>
-          <h3 className="text-xl font-bold">{MESSAGE.PROJECT_PUBLISHING_TITLE}</h3>
-          <p className="text-sm text-ink-muted">{MESSAGE.PROJECT_PUBLISHING_DESC}</p>
-        </div>
-      )}
-      <ul className="flex flex-col">
+      <div aria-hidden={!withHeading} className={withHeading ? undefined : "invisible"}>
+        <h3 className="text-xl font-bold">{MESSAGE.PROJECT_PUBLISHING_TITLE}</h3>
+        <p className="text-sm text-ink-muted">{MESSAGE.PROJECT_PUBLISHING_DESC}</p>
+      </div>
+      <ul className="flex flex-1 flex-col">
         {projects.map((project) => (
-          <li key={project.name} className="flex flex-col gap-1.5 border-t border-line py-3 first:border-t-0">
+          <li key={project.name} className="flex flex-1 flex-col gap-1.5 border-t border-line py-3">
             <div className="flex items-baseline justify-between gap-4">
               <span className="text-lg font-bold">{project.name}</span>
               <span className="text-sm text-ink-muted">{project.period}</span>
             </div>
             <p className="font-semibold">{project.mainTitle}</p>
             <p className="text-sm text-ink-muted">{(project.descriptions ?? []).join(", ")}</p>
-            <div className="flex items-center justify-between gap-4">
+            <div className="mt-auto flex items-center justify-between gap-4">
               <ProjectMeta project={project} />
             </div>
           </li>
@@ -85,41 +82,40 @@ function PublishingPage({ projects, withHeading = false }: { projects: Project[]
   );
 }
 
-type PageCornerProps = { side: "left" | "right"; label: string; isHidden: boolean; onTurn: () => void };
+type Spread = { key: string; left: ReactNode; right: ReactNode };
 
-// 넘길 수 있는 쪽의 아래 모서리. 접힌 모서리가 살짝 들렸다 내려가며 넘길 수 있다는 것을 알리고, 누르면 그쪽으로 넘어간다.
-// 그림은 오른쪽 아래 모서리 기준이고 왼쪽은 좌우로 뒤집어 쓴다. 장이 넘어가는 동안에는 숨긴다.
-function PageCorner({ side, label, isHidden, onTurn }: PageCornerProps) {
-  const sideClass = side === "left" ? "left-0 -scale-x-100" : "right-0";
+// 펼침 한 장: 왼쪽 장, 오른쪽 장, 가운데 책등 선.
+function SpreadSheet({ spread }: { spread: Spread }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onTurn}
-      className={`absolute bottom-0 z-10 size-9 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${sideClass} ${isHidden ? "pointer-events-none opacity-0" : ""}`}
-    >
-      <svg
-        viewBox="0 0 36 36"
-        aria-hidden="true"
-        className={`size-full origin-bottom-right drop-shadow-md transition-transform duration-200 hover:scale-125 ${isHidden ? "" : "motion-safe:animate-peel"}`}
-      >
-        <polygon points={CORNER_POINTS.revealed} className="fill-canvas" />
-        <polygon points={CORNER_POINTS.flap} className="fill-line" />
-      </svg>
-    </button>
+    <div className="absolute inset-0 flex">
+      <div className={PAGE_CLASS}>{spread.left}</div>
+      <div className={PAGE_CLASS}>{spread.right}</div>
+      <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-line" />
+    </div>
   );
 }
 
-type Spread = { key: string; left: ReactNode; right: ReactNode };
+// 지금 벗기고 있는 모서리와, 그 아래에서 드러날 펼침.
+type Peel = { corner: PeelCorner; target: number };
 type ProjectBookProps = { mainProjects: Project[]; publishingProjects: Project[] };
 
 // 프로젝트를 책처럼 넘겨 보는 묶음 (lg 이상). 펼침 하나에 프로젝트 하나, 마지막 펼침에 퍼블리싱 작업을 둔다.
-// 첫 프로젝트가 펼쳐진 채로 시작하고, 접힌 아래 모서리를 누르거나 좌우 화살표 키로 한 장씩 넘긴다 (DESIGN.md §7 프로젝트 책, §9 2026-11-30).
+// 첫 프로젝트가 펼쳐진 채로 시작한다. 아래 모서리에 커서를 올리면 장이 살짝 벗겨지고, 누르면 대각선으로 다 벗겨지며
+// 그 아래의 펼침이 드러난다. 좌우 화살표 키로도 넘긴다 (DESIGN.md §7 프로젝트 책, §9 2026-11-30).
 export default function ProjectBook({ mainProjects, publishingProjects }: ProjectBookProps) {
   const [spreadIndex, setSpreadIndex] = useState(0);
-  // 지금 넘어가는 장. 넘어가는 동안 다른 장 위에 보이도록 맨 위로 올린다.
-  const [turningLeaf, setTurningLeaf] = useState<number | null>(null);
+  const [peel, setPeel] = useState<Peel | null>(null);
+  const bookRef = useRef<HTMLDivElement>(null);
+  const bookSize = useRef({ width: 0, height: 0 });
+  const peelCorner = useRef<PeelCorner>("right");
+  const isTurning = useRef(false);
   const reducesMotion = useReducedMotion();
+
+  // 모서리에서 접는 선까지의 거리(px). 0이면 붙어 있고, 책의 대각선 길이면 다 벗겨진 것이다.
+  const distance = useMotionValue(0);
+  const polygonsAt = (value: number) => getPeelPolygons(bookSize.current.width, bookSize.current.height, peelCorner.current, value);
+  const keptClip = useTransform(distance, (value) => toClipPath(polygonsAt(value).kept));
+  const flapClip = useTransform(distance, (value) => toClipPath(polygonsAt(value).flap));
 
   const publishingHalf = Math.ceil(publishingProjects.length / 2);
   const spreads: Spread[] = [
@@ -135,18 +131,66 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
     },
   ];
   const lastIndex = spreads.length - 1;
+  const targetOf = (corner: PeelCorner) => spreadIndex + (corner === "right" ? 1 : -1);
 
-  const turnTo = (nextIndex: number) => {
-    if (nextIndex < 0 || nextIndex > lastIndex || nextIndex === spreadIndex) return;
-    // 장 k는 펼침 k와 k+1 사이에 있다. 앞으로든 뒤로든 움직이는 장은 두 펼침 중 작은 쪽 번호다.
-    setTurningLeaf(Math.min(nextIndex, spreadIndex));
-    setSpreadIndex(nextIndex);
+  // 책의 크기를 재고 대각선 길이를 돌려준다. 벗겨지는 모양은 이 크기로 계산한다.
+  const measureDiagonal = () => {
+    const box = bookRef.current?.getBoundingClientRect();
+    bookSize.current = { width: box?.width ?? 0, height: box?.height ?? 0 };
+    return Math.hypot(bookSize.current.width, bookSize.current.height);
+  };
+
+  const liftCorner = (corner: PeelCorner) => {
+    if (reducesMotion || isTurning.current) return;
+    measureDiagonal();
+    peelCorner.current = corner;
+    setPeel({ corner, target: targetOf(corner) });
+    animate(distance, HINT_DISTANCE, { duration: HINT_SECONDS, ease: "easeOut" });
+  };
+
+  const dropCorner = () => {
+    if (isTurning.current) return;
+    animate(distance, 0, {
+      duration: HINT_SECONDS,
+      ease: "easeOut",
+      onComplete: () => {
+        if (!isTurning.current) setPeel(null);
+      },
+    });
+  };
+
+  const turn = (corner: PeelCorner) => {
+    const target = targetOf(corner);
+    if (target < 0 || target > lastIndex || isTurning.current) return;
+    const diagonal = measureDiagonal();
+    const showTarget = () => {
+      // 펼침을 바꾼 화면이 그려진 뒤에 거리를 되돌린다. 순서가 바뀌면 벗겨진 장이 한 순간 다시 보인다.
+      flushSync(() => {
+        setSpreadIndex(target);
+        setPeel(null);
+      });
+      distance.jump(0);
+      isTurning.current = false;
+    };
+    if (reducesMotion || diagonal === 0) {
+      showTarget();
+      return;
+    }
+    isTurning.current = true;
+    peelCorner.current = corner;
+    setPeel({ corner, target });
+    animate(distance, diagonal, { duration: PEEL_SECONDS, ease: "easeInOut", onComplete: showTarget });
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowRight") turnTo(spreadIndex + 1);
-    if (event.key === "ArrowLeft") turnTo(spreadIndex - 1);
+    if (event.key === "ArrowRight") turn("right");
+    if (event.key === "ArrowLeft") turn("left");
   };
+
+  const corners: { corner: PeelCorner; label: string; sideClass: string }[] = [
+    { corner: "left", label: MESSAGE.PROJECT_BOOK_PREV, sideClass: "left-0 rounded-bl-2xl" },
+    { corner: "right", label: MESSAGE.PROJECT_BOOK_NEXT, sideClass: "right-0 rounded-br-2xl" },
+  ];
 
   return (
     <div
@@ -155,54 +199,49 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
       onKeyDown={handleKeyDown}
       className="relative w-full max-w-5xl"
     >
-      {/* 지금 위치. 책의 오른쪽 위, 섹션 제목과 같은 줄에 둔다 (제목과 책 사이 24px + 제목 줄 48px의 가운데). */}
-      <p aria-live="polite" className="absolute bottom-full right-0 mb-9 text-ink-muted">
+      {/* 지금 위치. 책의 오른쪽 위, 섹션 제목과 같은 줄에 둔다 (제목과 책 사이 40px + 제목 줄 48px의 가운데). */}
+      <p aria-live="polite" className="absolute bottom-full right-0 mb-13 text-ink-muted">
         {spreadIndex + 1} / {spreads.length}
       </p>
-      <div className="relative h-108 w-full perspective-distant">
-        {/* 맨 아래에 깔린 두 장: 첫 펼침의 왼쪽, 마지막 펼침의 오른쪽 */}
-        <div inert={spreadIndex !== 0} className="absolute inset-y-0 left-0 w-1/2">
-          <div className={LEFT_PAGE_CLASS}>
-            {spreads[0].left}
-            <Spine />
+
+      <div ref={bookRef} className="relative h-116 w-full overflow-hidden rounded-2xl shadow-lg">
+        {/* 벗겨지는 동안에만 아래에 깔리는 펼침 */}
+        {peel && (
+          <div inert aria-hidden="true">
+            <SpreadSheet spread={spreads[peel.target]} />
           </div>
-        </div>
-        <div inert={spreadIndex !== lastIndex} className="absolute inset-y-0 right-0 w-1/2">
-          <div className={RIGHT_PAGE_CLASS}>{spreads[lastIndex].right}</div>
-        </div>
-
-        {/* 넘기는 장: 앞면은 이 펼침의 오른쪽, 뒷면은 다음 펼침의 왼쪽. 책등(왼쪽 가장자리)을 축으로 돈다. */}
-        {spreads.slice(0, -1).map((spread, leaf) => {
-          const isTurned = leaf < spreadIndex;
-          const restingOrder = isTurned ? leaf : lastIndex - leaf;
-          return (
-            <motion.div
-              key={spread.key}
-              initial={false}
-              animate={{ rotateY: isTurned ? -180 : 0 }}
-              transition={{ duration: reducesMotion ? 0 : TURN_SECONDS, ease: "easeOut" }}
-              onAnimationComplete={() => setTurningLeaf((current) => (current === leaf ? null : current))}
-              style={{ zIndex: turningLeaf === leaf ? spreads.length + 1 : restingOrder + 1 }}
-              className="absolute inset-y-0 right-0 w-1/2 origin-left transform-3d"
-            >
-              <div inert={spreadIndex !== leaf} className={RIGHT_PAGE_CLASS}>
-                {spread.right}
-              </div>
-              <div inert={spreadIndex !== leaf + 1} className={`${LEFT_PAGE_CLASS} rotate-y-180`}>
-                {spreads[leaf + 1].left}
-                <Spine />
-              </div>
-            </motion.div>
-          );
-        })}
-
-        {/* 넘길 수 있는 쪽의 접힌 모서리 */}
-        {spreadIndex > 0 && (
-          <PageCorner side="left" label={MESSAGE.PROJECT_BOOK_PREV} isHidden={turningLeaf !== null} onTurn={() => turnTo(spreadIndex - 1)} />
         )}
-        {spreadIndex < lastIndex && (
-          <PageCorner side="right" label={MESSAGE.PROJECT_BOOK_NEXT} isHidden={turningLeaf !== null} onTurn={() => turnTo(spreadIndex + 1)} />
+
+        {/* 지금 펼침. 벗겨진 만큼 잘려 보인다. */}
+        <motion.div style={{ clipPath: keptClip }} className="absolute inset-0">
+          <SpreadSheet spread={spreads[spreadIndex]} />
+        </motion.div>
+
+        {/* 접혀 넘어온 장의 뒷면 */}
+        {peel && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 drop-shadow-lg">
+            <motion.div style={{ clipPath: flapClip }} className="absolute inset-0 bg-canvas" />
+          </div>
         )}
+
+        {/* 넘길 수 있는 쪽의 아래 모서리. 평소에는 보이지 않고, 커서를 올리거나 포커스가 가면 장이 살짝 벗겨진다. */}
+        {corners
+          .filter(({ corner }) => targetOf(corner) >= 0 && targetOf(corner) <= lastIndex)
+          .map(({ corner, label, sideClass }) => (
+            <button
+              key={corner}
+              type="button"
+              aria-label={label}
+              onClick={() => turn(corner)}
+              onPointerEnter={(event: PointerEvent<HTMLButtonElement>) => {
+                if (event.pointerType === "mouse") liftCorner(corner);
+              }}
+              onPointerLeave={dropCorner}
+              onFocus={() => liftCorner(corner)}
+              onBlur={dropCorner}
+              className={`absolute bottom-0 z-10 size-16 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${sideClass}`}
+            />
+          ))}
       </div>
     </div>
   );

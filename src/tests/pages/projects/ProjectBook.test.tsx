@@ -13,8 +13,9 @@ const publishingProjects: Project[] = [
   { name: 'Delta', period: '2025.02', mainTitle: '델타 소개', descriptions: ['델타 작업'], skill: ['CSS'], links: {} },
 ];
 
-// 보이지 않는 장은 inert로 막아 둔다. 글자가 든 장이 지금 펼쳐져 있는지 본다.
-const isOpen = (text: string) => screen.getByText(text).closest('[inert]') === null;
+// 책에는 지금 펼침만 그려진다. 글자가 화면에 있는지로 펼쳐져 있는지 본다.
+// (테스트 환경에서는 책의 크기가 0이라 벗겨지는 동작 없이 바로 바뀐다.)
+const isOpen = (text: string) => screen.queryByText(text) !== null;
 
 describe('ProjectBook 컴포넌트 테스트', () => {
 
