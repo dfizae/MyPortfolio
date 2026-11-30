@@ -1,44 +1,63 @@
-import { motion } from "framer-motion";
 import { MESSAGE } from "../../constants/Text";
-import { LOGO_PIXEL_TITLE } from "../../constants/Logo";
+import { LOGO_PIXEL_TAGLINE, LOGO_PIXEL_TITLE } from "../../constants/Logo";
 import AnimatedLetters from "../../components/common/AnimatedLetters";
-import { usePointerLens } from "../../hooks/usePointerLens";
-// 렌즈 안에 비치는 코드는 이 파일의 소스 그대로다.
-import titleSource from "./Title.tsx?raw";
+import TitleDotGrid from "./TitleDotGrid";
 
 const SUBTITLE_CLASS = "font-medium text-center text-night-muted leading-normal";
+// 띠가 넓은 화면에서도 끊기지 않도록 한 묶음 안에서 특징을 여러 번 되풀이한다.
+const TRAIT_REPEAT = 3;
 
-// 첫 화면 (어두운 면): 제목과 부제목, 그 위에 커서를 따라 움직이는 렌즈.
-// 렌즈 안에서는 제목이 로고의 픽셀 글자로, 바탕이 코드로 보인다 (DESIGN.md §7 첫 화면 렌즈, §9 2026-11-30).
-export default function Title() {
-    const lens = usePointerLens();
+// 로고(MainLogo.svg)와 같은 모양: 어두운 원 안의 픽셀 글자. 점선 테두리만 천천히 돌고 글자는 돌지 않는다.
+function LogoMark() {
+    return (
+        <div className="relative flex size-70 items-center justify-center rounded-full bg-ink lg:size-90">
+            <span aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-dashed border-code-line motion-safe:animate-ring" />
+            <div className="relative flex w-2/3 flex-col items-center gap-3 lg:gap-5">
+                <svg viewBox={LOGO_PIXEL_TAGLINE.viewBox} aria-hidden="true" className="w-5/6 fill-code/70">
+                    <path d={LOGO_PIXEL_TAGLINE.path} />
+                </svg>
+                <h1 className="w-full">
+                    <svg viewBox={LOGO_PIXEL_TITLE.viewBox} role="img" aria-label={MESSAGE.TITLE} className="w-full fill-code">
+                        <path d={LOGO_PIXEL_TITLE.path} />
+                    </svg>
+                </h1>
+            </div>
+        </div>
+    );
+}
+
+// 특징을 적은 띠. 같은 묶음 둘을 이어 붙여 왼쪽으로 흘린다. 읽는 내용은 한 번만 따로 둔다.
+function TraitMarquee() {
+    const traits = Array.from({ length: TRAIT_REPEAT }, () => MESSAGE.TITLE_TRAITS).flat();
 
     return (
-        <header
-            ref={lens.areaRef}
-            onPointerMove={lens.handlePointerMove}
-            onPointerLeave={lens.handlePointerLeave}
-            className="relative flex w-full min-h-screen items-center justify-center overflow-hidden bg-night"
-        >
-            {/* 제목과 부제목 */}
-            <div className="flex flex-col items-center gap-3 px-4 lg:gap-5">
-                {/* 픽셀 제목을 제목과 같은 칸에 겹치고 글자 밑선에 맞춘다. 렌즈보다 위에 그리고 렌즈 모양으로 잘라 낸다. */}
-                <div className="grid items-baseline">
-                    <AnimatedLetters
-                        text={MESSAGE.TITLE}
-                        className="col-start-1 row-start-1 font-extrabold leading-none text-night-ink text-display-sm lg:text-display"
-                    />
-                    <motion.svg
-                        ref={lens.anchorRef}
-                        style={{ clipPath: lens.clipPath }}
-                        viewBox={LOGO_PIXEL_TITLE.viewBox}
-                        aria-hidden="true"
-                        className="relative z-20 col-start-1 row-start-1 w-full fill-code"
-                    >
-                        <path d={LOGO_PIXEL_TITLE.path} />
-                    </motion.svg>
-                </div>
-                <div className="block lg:hidden">
+        <div className="overflow-hidden border-t border-night-muted/30 bg-ink py-4 lg:py-5">
+            <p className="sr-only">{MESSAGE.TITLE_TRAITS.join(", ")}</p>
+            <div aria-hidden="true" className="flex w-max motion-safe:animate-marquee">
+                {[0, 1].map((half) => (
+                    <ul key={half} className="flex shrink-0 text-lg font-extrabold uppercase text-night-ink lg:text-2xl">
+                        {traits.map((trait, index) => (
+                            <li key={index} className="flex items-center whitespace-nowrap">
+                                {trait}
+                                <span className="px-6 text-accent lg:px-10">*</span>
+                            </li>
+                        ))}
+                    </ul>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+// 첫 화면 (어두운 면): 점 격자 위에 로고 원, 부제목, 프로젝트 버튼. 맨 아래에 특징 띠.
+// 위에 고정된 헤더 높이만큼 끌어올려 헤더와 합쳐 한 화면을 채운다 (DESIGN.md §7, §9 2026-11-30).
+export default function Title() {
+    return (
+        <section className="relative -mt-16 flex min-h-screen w-full flex-col overflow-hidden bg-night pt-16">
+            <div className="relative flex flex-1 flex-col items-center justify-center gap-6 px-4 py-8 lg:gap-7">
+                <TitleDotGrid />
+                <LogoMark />
+                <div className="relative block lg:hidden">
                     <AnimatedLetters
                         text={MESSAGE.TITLE_SUB_MOBILE}
                         highlights={MESSAGE.TITLE_HIGHLIGHTS}
@@ -46,7 +65,7 @@ export default function Title() {
                         className={`${SUBTITLE_CLASS} text-lg`}
                     />
                 </div>
-                <div className="hidden lg:block">
+                <div className="relative hidden lg:block">
                     <AnimatedLetters
                         text={MESSAGE.TITLE_SUB_DESKTOP}
                         highlights={MESSAGE.TITLE_HIGHLIGHTS}
@@ -54,24 +73,14 @@ export default function Title() {
                         className={`${SUBTITLE_CLASS} text-2xl`}
                     />
                 </div>
-            </div>
-
-            {/* 렌즈 */}
-            <motion.div
-                aria-hidden="true"
-                style={{ x: lens.x, y: lens.y, opacity: lens.opacity }}
-                className="pointer-events-none absolute left-0 top-0 z-10"
-            >
-                <div
-                    ref={lens.ringRef}
-                    className="absolute size-35 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-dashed border-code-line bg-ink lg:size-75"
+                <a
+                    href="#project"
+                    className="relative rounded-lg bg-brand px-6 py-3 font-bold text-brand-ink transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-night"
                 >
-                    {/* 코드는 줄 앞쪽이 보이도록 왼쪽에 붙이고, 세로로만 가운데에 둔다. */}
-                    <pre className="absolute left-4 top-1/2 -translate-y-1/2 font-mono text-xs text-night-muted lg:left-8">
-                        {titleSource}
-                    </pre>
-                </div>
-            </motion.div>
-        </header>
+                    {MESSAGE.TITLE_CTA} <span aria-hidden="true">→</span>
+                </a>
+            </div>
+            <TraitMarquee />
+        </section>
     );
 }

@@ -11,8 +11,8 @@ export default function BlogLayout({ children, width = 'wide' }: { children: Rea
   const categories = useNavCategories()
   return (
     <>
-      {/* 데스크톱 위쪽 메뉴: 홈과 같은 메뉴, 섹션 메뉴는 홈의 해당 위치로 (DESIGN.md §7) */}
-      <Gnb menus={[...MESSAGE.MENUS]} anchorPrefix="/" categories={categories} />
+      {/* 홈과 같은 헤더. 섹션 메뉴는 홈의 해당 위치로 간다 (DESIGN.md §7) */}
+      <Gnb menus={MESSAGE.MENUS} anchorPrefix="/" categories={categories} />
       <main className="w-full min-h-screen flex flex-col items-center bg-canvas p-4 md:py-24">
         <div className={isArticle ? 'w-full md:px-8' : 'w-full max-w-6xl md:px-8'}>
           <div className={isArticle ? 'mx-auto max-w-article text-base md:text-lg flex flex-col gap-8' : 'flex flex-col gap-8'}>

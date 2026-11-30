@@ -25,11 +25,15 @@ export const MESSAGE = Object.freeze({
     TITLE_SUB_MOBILE: "사용자가 불편한 곳을 꼼꼼히 찾는\n신입 프론트엔드 개발자 김재영",
     // 부제목에서 accent 색으로 강조할 낱말. 두 문구에 모두 들어 있어야 한다 (DESIGN.md §9 2026-11-30)
     TITLE_HIGHLIGHTS: ["프론트엔드", "개발자"],
+    TITLE_CTA: "프로젝트 보기",
+    // 첫 화면 아래 띠에 흐르는 특징. 화면에는 대문자로 보인다
+    TITLE_TRAITS: ["Build design pipeline", "React, TS, Tailwind", "Smooth UX"],
 
-    // 화면에 고정된 메뉴와 모서리 문구
+    // 위에 고정된 헤더
     MENUS: ['Profile', 'Skill', 'Project', 'Contact'],
-    MY_PORTFOLIO: "My Portfolio",
-    DFIZAE: "Dfizae",
+    NAV_LABEL: "주 메뉴",
+    MENU_OPEN: "메뉴 열기",
+    MENU_CLOSE: "메뉴 닫기",
     
     // Profile 카드
     NAME: "이름: 김재영",

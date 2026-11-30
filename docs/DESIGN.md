@@ -23,7 +23,7 @@
   - C:\Users\SSAFY\refs\supanova-design-skill
   - C:\Users\SSAFY\refs\taste-skill
 - 절대 하지 않을 것:
-  - 무한 반복 애니메이션(마키·펄스·파티클·배경 영상) 금지 — "뚜렷한"과 충돌, 번들도 이미 818KB
+  - 계속 움직이는 것은 첫 화면의 두 가지만 둔다: 로고 원의 점선 테두리(천천히 돈다)와 아래 띠(옆으로 흐른다). 그 밖의 무한 반복 애니메이션(펄스·파티클·배경 영상)은 금지 — 움직이는 것이 늘면 이름과 직무가 묻힌다. `prefers-reduced-motion`에서는 둘 다 멈춘다 (2026-11-30 사용자 결정으로 "마키 금지"를 고침, §9)
   - 글로우·네온 그림자·그라데이션으로 강조 금지 — 강조는 브랜드색 1개 + 글자 굵기로만 ("밝은"은 색 면적이 아니라 대비로 만든다)
   - 섹션마다 다른 등장 방향 금지 — 현재 up/left/down 혼용. 방향은 한 가지, 리듬은 stagger로
   - 사용자에게 환경을 요구하는 안내 문구 금지 — 예: "데스크탑: 전체 화면으로 봐주세요:)"(2026-10-12 삭제). 레이아웃이 적응해야지 사용자가 맞추면 안 됨
@@ -61,8 +61,8 @@
 | 어두운 면 글자 | `--color-night-ink` | `#f5f3f4` | night · ink 배경 위 제목·본문 |
 | 어두운 면 보조 글자 | `--color-night-muted` | `#b1a7a6` | night · ink 배경 위 라벨, 기간. 테두리는 `/40`, 구분선은 `/30` |
 | 강조 | `--color-accent` | `#e5383b` | night 바닥 위 강조 글자(첫 화면 부제목의 낱말), 어두운 면의 포커스 링 |
-| 렌즈 글자 | `--color-code` | `#89e4a7` | 첫 화면 렌즈 안의 픽셀 제목. 로고(`MainLogo.svg`)의 글자색 (2026-11-30) |
-| 렌즈 테두리 | `--color-code-line` | `#399b59` | 첫 화면 렌즈의 점선 테두리. 로고의 점선색 (2026-11-30) |
+| 로고 글자 | `--color-code` | `#89e4a7` | 첫 화면 로고 원 안의 픽셀 글자. 로고(`MainLogo.svg`)의 글자색. 윗줄은 `/70` (2026-11-30) |
+| 로고 테두리 | `--color-code-line` | `#399b59` | 첫 화면 로고 원의 점선 테두리. 로고의 점선색 (2026-11-30) |
 
 - 어두운 면의 카드는 새 토큰 없이 `bg-ink`(`#161a1d`)를 쓴다 — night 바닥 위에 한 단계 밝은 면.
 - 팔레트의 `#660708`은 아직 쓰는 곳이 없어 토큰으로 두지 않았다.
@@ -94,7 +94,7 @@
 - 위 토큰 외의 색 사용 금지 — Tailwind 팔레트 직접 사용(`slate-*`, `indigo-*`, `gray-*`), 임의 hex 모두 포함.
 - 브랜드색 면적: **버튼 · pill · 선택된 탭 · 작은 강조 글자(분류 라벨, 사례 제목)만.** 섹션·카드 같은 큰 면의 배경으로 쓰지 않는다 (2026-08-21 확정, 2026-11-26 빨강으로 바뀐 뒤에도 유지 — 빨강은 면적이 커지면 경고색으로 읽힌다)
 - `accent`는 night 바닥 위의 강조 글자와 어두운 면의 포커스 링에만 쓴다. 배경으로 쓰지 않는다 (2026-11-26)
-- `code` · `code-line`(초록)은 첫 화면 렌즈 안에서만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
+- `code` · `code-line`(초록)은 첫 화면 로고 원에서만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
 - 어두운 면은 정해진 자리에만: Title · Contact 섹션, Profile 뒷면 경험 카드, 글 본문의 코드 블록. 바닥 `night` → 카드 `ink` 순서로 쌓고 글자는 `night-ink`, 보조는 `night-muted` (2026-11-26)
 - 다크모드: **지원 안 함** (2026-08-21 확정). 어두운 섹션은 사용자 설정에 따라 바뀌는 다크모드가 아니라 고정된 배치다 (2026-11-26)
 
@@ -108,14 +108,13 @@
 - 결정: 유지 / 교체 → ___
 - 로드할 웨이트만 남기기: 현재 실제 사용은 bold(700) ×15, normal(400) ×3, medium(500) ×3, semibold(600) ×1, extrabold(800) ×1 → 9개 중 ___개만 로드
 - 영문 / 숫자 폰트 별도 지정: ___ (안 함이면 비워둘 것)
-- 첫 화면 렌즈 안의 코드는 시스템 고정폭 글꼴(`font-mono`)로 그린다. 웹폰트를 더하지 않는다 (2026-11-30)
 - 폰트를 다시 정할 때 써 볼 도구: fontinlogo.com (브랜드 로고에 쓰인 폰트 조회). 2026-11-30 사용자 메모, 아직 써 보지 않았다
 
 ### 3.2 스케일 (현재 11단계 → 5단계로 수렴)
 
 | 단계 | 토큰 | 모바일 | 데스크톱(md+) | weight | line-height | 용도 / 현재 |
 |---|---|---|---|---|---|---|
-| display | `--text-display` · `--text-display-sm` | 100px (`--text-display-sm`, lg 미만) | 220px (`--text-display`, lg 이상) | extrabold | 1 | Title 히어로의 제목 "Dfizae" (2026-11-30, Figma 시안의 px 값을 그대로 써 보는 중. 부제목은 `text-lg` / `lg:text-2xl`, medium) |
+| display | `--text-display` | ___ | ___ | ___ | ___ | Title 히어로. 2026-11-30부터 제목은 로고 원 안의 픽셀 글자(SVG, 원 너비의 2/3)라 글자 크기 토큰을 쓰지 않는다. 부제목은 `text-lg` / `lg:text-2xl`, medium |
 | h1 | `--text-h1` | ___ | ___ | ___ | ___ | 섹션 제목 (현재 4xl ~ 6xl 혼용) |
 | h2 | `--text-h2` | ___ | ___ | ___ | ___ | 카드 제목 (현재 2xl ×8) |
 | body | `--text-body` | ___ | ___ | ___ | ___ | 본문 (현재 base / lg 혼용) |
@@ -181,7 +180,8 @@
 - 스크롤 등장 `ScrollFadeIn` 기본값: direction `up`, distance 20px, triggerOnce, **threshold 0.15 + rootMargin `0px 0px -10% 0px`** (2026-08-21 `19bf5d9`로 0.5에서 변경, 이유는 §9) → duration·distance·방향은 유지 / 변경: ___
   - 섹션별 현재: Title up · Skills left · Projects down(100px) · Contact down → 방향 통일 여부: ___
 - 글자 단위 stagger(`AnimatedLetters`): 0.03s 간격, 0.3s 딜레이 → 유지 / 변경: ___
-- 첫 화면 렌즈(`usePointerLens`, 2026-11-30): 커서를 spring(damping 20, stiffness 200)으로 따라간다. 커서가 첫 화면을 벗어나면 같은 spring으로 쉬는 자리(제목 상자의 가로 70%, 세로 30%)로 돌아간다. 터치 입력과 `prefers-reduced-motion`에서는 따라가지 않고 쉬는 자리에 머문다
+- 계속 움직이는 두 가지 (2026-11-30, §1): 로고 원의 점선 테두리 `--animate-ring` = `ring-turn 24s linear infinite`(글자는 돌지 않는다), 첫 화면 아래 띠 `--animate-marquee` = `marquee-slide 28s linear infinite`(같은 묶음 둘을 이어 붙이고 절반만 옮긴다). 둘 다 `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 멈춘다
+- 첫 화면 점 격자(`TitleDotGrid`, 2026-11-30): 평소에는 멈춰 있고 마우스 커서가 움직일 때만 다시 그린다. 커서에서 120px 안의 점이 가까울수록 커지고(반지름 1.5px → 최대 4.5px) 밝아진다. 터치 입력과 `prefers-reduced-motion`에서는 반응하지 않는다
 - `prefers-reduced-motion`: ___ (현재 미대응. 대응 시 Lenis 비활성 + framer 등장 생략)
 - 하지 않을 것: ___
 
@@ -216,20 +216,24 @@
 
 | 컴포넌트 | 위치 | 기본 | hover | focus-visible | 비고 |
 |---|---|---|---|---|---|
-| 내비 링크 | `common/Gnb.tsx` | `text-surface` + 메뉴 전체에 `mix-blend-difference`(아래 바탕이 어두우면 밝게, 밝으면 어둡게 보인다), 언더라인 0 | bold + `before:bg-surface` 언더라인 | ___ (현재 없음) | hover 시 bold로 폭이 변함 → 흔들림 확인 (`5822462` 색만 교체). 2026-11-23: 섹션 메뉴 뒤 세로 구분선(`w-px bg-surface/40`) 다음에 글 분류 링크(`NavLink`, 현재 페이지에 `aria-current`). 홈 밖에서는 섹션 메뉴가 `/#id` |
+| 헤더 | `common/Gnb.tsx` | `sticky top-0 bg-night border-b border-night-muted/30`, 높이 `h-16`. 왼쪽 로고 글자(`text-xl font-extrabold text-night-ink`, 홈으로), 가운데 메뉴, 오른쪽 외부 링크. lg 미만은 메뉴 버튼으로 `bg-ink` 펼침 메뉴(`text-xl font-bold`)를 연다 | — | 버튼 · 로고 `focus-visible:ring-2 ring-accent` | 홈, 글 상세, 분류 목록이 같은 헤더를 쓴다. 홈 섹션에는 헤더 높이만큼 `scroll-mt-16` (2026-11-30. 그 전의 오른쪽 위 메뉴 + `mix-blend-difference`를 대신한다) |
+| 내비 링크 | `common/Gnb.tsx` | `text-night-ink`, 언더라인 0 | `before:bg-night-ink` 언더라인이 늘어난다(굵기는 바꾸지 않는다 — 옆 메뉴가 밀린다) | `focus-visible:ring-2 ring-accent` | 섹션 메뉴 뒤 구분선(`bg-night-muted/40`) 다음에 글 분류 링크(`NavLink`, 현재 페이지에 `aria-current`). 홈 밖에서는 섹션 메뉴가 `/#id` (2026-11-30 헤더로 옮김) |
 | 버튼(primary) | `Contact/ContactForm.tsx` | `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-ink` | disabled `opacity-60 cursor-not-allowed` (`103f90b`). 2026-11-26 어두운 폼 카드 위로 옮기며 hover·링 색 변경 |
 | 텍스트 인풋 | `Contact/ContactForm.tsx` | `bg-night border border-night-muted/40 text-night-ink rounded py-3 px-4` | — | `focus-visible:ring-2 ring-accent` | 라벨 `text-night-muted text-sm font-bold`, 입력 오류 문구 `text-night-ink text-sm` (`FIELD_CLASS`/`LABEL_CLASS` 상수). 2026-11-26 어두운 면으로 |
 | 카드 | `Projects/ProjectCard.tsx`, `blog/PostListItem.tsx` | `bg-surface rounded-2xl shadow-lg text-ink` | ___ (현재 없음) | — | 구분선 `border-line`, 보조 텍스트 `text-ink-muted` (`103f90b`). 글 항목의 분류 이름은 `font-medium text-brand` (2026-11-26) |
 | 문의 폼 카드 (어두운 면) | `Contact/ContactForm.tsx` | `bg-ink rounded-2xl shadow-lg` | — | — | night 섹션 위의 카드. 전송 완료 문구는 `bg-surface` 카드에 `text-success` 제목 + `text-ink-muted` 본문 (2026-11-26) |
 | 기술 칩 | `Projects/ProjectCard.tsx` | 칩 하나에 기술 하나: `bg-canvas text-ink rounded-lg text-sm px-3 py-1` | — | — | 2026-10-12 brand pill 한 개(기술을 공백으로 이어 붙임) → 칩 여러 개. surface 카드 안이라 canvas (§9 면 깊이 규칙), brand 면은 쓰지 않음 |
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
-| 퀵메뉴 버튼 | `common/Quickmenu.tsx` | `bg-surface rounded-full w-12 h-12` | `bg-brand/10 border-2 border-brand` | ___ (현재 없음) | `5822462` |
+| 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
 | 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg` · 제목 pill `bg-brand text-brand-ink rounded-full` · 기간 `text-night-muted border-b-2 border-night-muted/30` | — | ___ (링크 아이콘) | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로 |
 | 프로필 카드 앞/뒤 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`) |
 | 배지 | `Skills/SkillBadge.tsx` | `bg-canvas text-ink rounded-lg shadow-lg` | — (현재 없음) | — | `bg-surface` 카드 **안**에 놓이므로 canvas로 한 단계 낮춰 구분 (2026-08-25) |
 | 탭 (카테고리) | `Skills/SkillCategory.tsx` | 컨테이너 `bg-surface rounded-full shadow-lg` · 활성 `bg-brand text-brand-ink` · 비활성 `bg-surface text-ink` | 비활성만 `bg-brand text-brand-ink` (200ms) | ___ (현재 없음. `li` + onClick이라 키보드 접근 자체가 안 됨 → §10) | 브랜드 면적 규칙(§2.3) 안 — pill 크기 (2026-08-25) |
 | 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
-| 첫 화면 렌즈 | `main/Title.tsx` | 원 `size-35 lg:size-75 rounded-full bg-ink border-2 border-dashed border-code-line` · 안의 코드 `font-mono text-xs text-night-muted` · 픽셀 제목 `fill-code` | 마우스 커서를 따라 움직인다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 원 안에서는 제목이 로고의 픽셀 글자로, 바탕이 이 화면의 소스 코드로 보인다. 시안은 Figma "히어로 시안 2026-11 (렌즈)" (2026-11-30) |
+| 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 윗줄 `fill-code/70` · 제목 `fill-code` (h1) | — | — | 로고(`MainLogo.svg`)와 같은 모양. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다 (2026-11-30) |
+| 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
+| 특징 띠 | `main/Title.tsx` | `bg-ink border-t border-night-muted/30` · 글자 `text-lg lg:text-2xl font-extrabold uppercase text-night-ink` · 구분 별표 `text-accent` | — | — | `motion-safe:animate-marquee`. 문구는 `Text.ts`의 `TITLE_TRAITS`. 흐르는 되풀이는 `aria-hidden`, 읽는 내용은 `sr-only`로 한 번 (2026-11-30) |
+| 첫 화면 버튼 | `main/Title.tsx` | 버튼(primary)과 같은 `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-night` | Projects 섹션(`#project`)으로 가는 링크 (2026-11-30) |
 | 섹션 제목 | 각 `pages/main/*/index.tsx` | `text-ink font-bold` (전 섹션 교체 완료, 크기는 §3.2에서) | — | — | |
 
 ---
@@ -273,7 +277,10 @@
 - [2026-11-30] 첫 화면은 제목 "Dfizae"와 부제목 한 문장으로 둔다. 강조 낱말(`TITLE_HIGHLIGHTS`)은 부제목에 건다 — 인사말 5줄을 대신한다(사용자 결정). 이력서의 이름과 이어지도록 부제목 끝에 이름을 두고, 직무는 "FE" 대신 "프론트엔드"로 풀어 쓴다. 2026-10-12의 제목 크기 규칙과 2026-11-26의 제목 강조 규칙을 대체한다
 - [2026-11-30] 커서에 반응할 때만 움직이는 효과는 허용한다(첫 화면 렌즈). 커서가 멈추면 같이 멈춰야 하고, 효과가 없어도 화면이 완성돼 있어야 한다 — §1의 무한 반복 금지는 그대로다(사용자 결정). 모바일처럼 커서가 없는 화면에서는 렌즈를 정해진 자리에 고정한다(사용자 결정). `prefers-reduced-motion`에서도 고정하는 것은 구현하며 정했다(확인 필요)
 - [2026-11-30] 초록(`code` · `code-line`)은 첫 화면 렌즈 안에서만 쓴다 — 로고(`MainLogo.svg`)의 색이다(사용자 결정). 팔레트(검정 · 빨강 · 무채색) 밖이라 다른 곳에 퍼지면 강조색이 둘이 된다. 로고 글자의 빛 번짐은 §1 글로우 금지에 따라 옮기지 않는다
+- [2026-11-30] 첫 화면을 다시 바꾼다(사용자 결정): 렌즈는 없앤다 — 너무 크고 어수선하다. 제목 "Dfizae"는 로고처럼 점선 원 안에 두고, 점선 테두리만 천천히 돌린다(글자는 돌리지 않는다). 바탕은 커서가 지나갈 때만 반응하는 점 격자, 아래에는 특징을 적은 띠가 흐른다. 헤더는 로고 · 메뉴 · 링크(GitHub, velog, Naver 블로그) 순서로 위에 고정하고 왼쪽 아래 링크 버튼(Quickmenu)과 오른쪽 아래 글자(SideText)는 없앤다. 구조는 okojins.com을 참고하되 색 · 글꼴 · 문구는 가져오지 않는다. 같은 날의 렌즈 관련 내용(§2.1 · §5 · §7 · 아래 항목들)은 시안 확인 뒤 코드와 함께 고친다
 - [2026-11-30] 제목 크기는 `text-display-sm`(100px, lg 미만) · `text-display`(220px, lg 이상)로 일단 둔다 — Figma 시안의 px 값을 그대로 써 보기로 했다(사용자 결정). md 구간은 220px 제목이 화면 너비를 거의 다 써서 100px을 쓴다
+- [2026-11-30] 위의 "첫 화면을 다시 바꾼다"를 코드에 반영했다. 렌즈(`usePointerLens`)와 제목 크기 토큰(`text-display` · `text-display-sm`)은 지웠다 — 같은 날의 렌즈 규칙과 제목 크기 규칙은 더 이상 쓰지 않는다. 초록(`code` · `code-line`)은 로고 원에서만 쓴다. 커서에 반응할 때만 움직이는 효과는 점 격자에 적용한다
+- [2026-11-30] 헤더는 스크롤해도 어두운 면 그대로 둔다(`mix-blend-difference`를 쓰지 않는다) — 바탕이 고정이라 hover와 포커스에 색을 쓸 수 있다. 2026-11-26의 고정 메뉴 규칙을 대체한다
 -
 
 ---
@@ -288,5 +295,5 @@
 - `prefers-reduced-motion` 미대응 (§5). 등장 애니메이션을 래퍼 단위에서 카드 단위로 바꿀 때 같이.
 - Tailwind v4 자동 소스 스캔이 `docs/*.md`·`README.md`의 클래스 문자열까지 읽어 `bg-slate-900/600`, `text-slate-100/300` 같은 **쓰이지 않는 유틸리티를 빌드 CSS에 생성**(2026-08-21 발견). 해롭진 않지만 "토큰 외 색 금지" 감사 때 노이즈 → `App.css`에 `@source not "../../docs"` 추가 검토. **선행 조건(Skills 배치 완료 + `src/**` raw 색 클래스 0)은 2026-08-25에 충족** — 이제 넣기만 하면 됨. 단 테스트 파일(`src/tests/**`)에도 클래스 문자열이 남아 있으므로 감사 스크립트를 만든다면 그쪽도 제외 대상.
 - `Skills/SkillCategory.tsx`의 탭이 `<li onClick>` — 키보드 포커스·엔터가 안 되고 role도 없음. 색 교체(2026-08-25) 때 발견했으나 마크업 변경이라 §8 키보드 항목을 정할 때 `<button>`(또는 `role="tab"` + `tabIndex`)로 함께 처리.
-- 1024px 미만에는 위쪽 메뉴가 없다(Gnb, Quickmenu, SideText 모두 `hidden lg:`). 모바일에서 글 분류 목록으로 가는 길은 홈 글 섹션과 글 페이지의 분류 이름 링크뿐 — 모바일 메뉴를 둘지, 둔다면 모양(위쪽 고정 줄, 햄버거)과 동작 (2026-11-23 사용자 결정으로 보류)
+- ~~1024px 미만에는 위쪽 메뉴가 없다~~ — **닫힘 (2026-11-30)**: 헤더를 위에 고정하고 lg 미만에서는 메뉴 버튼으로 펼치는 메뉴를 뒀다 (§7 헤더).
 -

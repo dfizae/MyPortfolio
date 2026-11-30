@@ -2,16 +2,6 @@
   "$description": "scripts/check-design.cjs가 통과시키는 기존 발견. 검사기(impeccable)를 들인 2026-11-30에 build/client에서 이미 나오던 것만 담는다. 새 발견을 여기에 넣어 통과시키지 않는다. 더 이상 나오지 않는 항목은 검사가 지우라고 알린다.",
   "known": [
     {
-      "rule": "low-contrast",
-      "snippet": "1.1:1 (need 4.5:1) — text #ffffff on #f5f3f4",
-      "why": "위쪽 메뉴(Gnb) 링크 4개. 흰 글자 + mix-blend-difference라 실제 색은 아래 바탕에 따라 뒤집힌다(DESIGN.md §9 2026-11-26). 검사기는 blend를 계산하지 않는다"
-    },
-    {
-      "rule": "low-contrast",
-      "snippet": "1.1:1 (need 4.5:1) — text #fcfbfc on #f5f3f4",
-      "why": "오탐. 모서리 문구(SideText) 2개. 흰 글자 70% + mix-blend-difference라 실제 색은 아래 바탕에 따라 뒤집힌다(DESIGN.md §9 2026-11-26). 검사기는 blend를 계산하지 않는다"
-    },
-    {
       "rule": "border-accent-on-rounded",
       "snippet": "border-b-2",
       "why": "오탐. 한 줄로 압축된 빌드 js·css에서 정규식이 border-b-2와 rounded를 한 요소로 본 것이다. src를 직접 훑으면 나오지 않는다. 실제로는 제목 아래 2px 구분선 3곳(ProfileBackInfo, ProjectCard, PostArticle)이고 둥근 요소에 붙은 것은 없다(2026-11-30 확인)"
@@ -60,6 +50,16 @@
       "rule": "nested-cards",
       "snippet": "Card inside card (div)",
       "why": "실제 구조이고 의도한 배치다. Profile 뒷면 카드 안의 경험 카드 3개(DESIGN.md §7), Skills 카드 안의 기술 배지(§7, §9 2026-08-25 면 깊이 규칙)"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<section> \"relative\": children flush against bg on bottom (no inset)",
+      "why": "오탐. 첫 화면 섹션(Title)의 맨 아래 자식이 특징 띠인데, 검사기가 띠의 padding-block(py-4 lg:py-5)을 읽지 못해 글자가 섹션 바닥에 붙었다고 본다. 띠의 여백을 pt-·pb-로 바꿔 빌드하면 이 발견이 사라졌다(2026-11-30 확인, 코드는 py-*로 되돌림)"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<div> \"overflow-hidden\": children flush against border-top+bg on all sides (no inset)",
+      "why": "위아래는 오탐, 좌우는 의도한 모습. 첫 화면 특징 띠(Title의 TraitMarquee). 위아래는 검사기가 padding-block(py-4 lg:py-5)을 읽지 못해서다 — pt-·pb-로 바꿔 빌드하면 right/left만 남았다(2026-11-30 확인). 좌우는 글자가 화면 끝을 지나 흐르는 띠라서 붙어 있다 (DESIGN.md §7 특징 띠)"
     }
   ]
 }
