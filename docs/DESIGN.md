@@ -23,8 +23,8 @@
   - C:\Users\SSAFY\refs\supanova-design-skill
   - C:\Users\SSAFY\refs\taste-skill
 - 절대 하지 않을 것:
-  - 계속 움직이는 것은 첫 화면의 두 가지만 둔다: 로고 원의 점선 테두리(천천히 돈다)와 아래 띠(옆으로 흐른다). 그 밖의 무한 반복 애니메이션(펄스·파티클·배경 영상)은 금지 — 움직이는 것이 늘면 이름과 직무가 묻힌다. `prefers-reduced-motion`에서는 둘 다 멈춘다 (2026-11-30 사용자 결정으로 "마키 금지"를 고침, §9)
-  - 글로우·네온 그림자·그라데이션으로 강조 금지 — 강조는 브랜드색 1개 + 글자 굵기로만 ("밝은"은 색 면적이 아니라 대비로 만든다)
+  - 계속 움직이는 것은 첫 화면의 네 가지만 둔다: 로고 원의 점선 테두리(천천히 돈다), 로고 글자의 깜빡임(가끔 짧게), 부제목 글자의 반짝임(3초마다), 아래 띠(옆으로 흐른다). 그 밖의 무한 반복 애니메이션(펄스·파티클·배경 영상)은 금지 — 움직이는 것이 늘면 이름과 직무가 묻힌다. `prefers-reduced-motion`에서는 모두 멈춘다 (2026-11-30 사용자 결정으로 "마키 금지"를 고침, §9)
+  - 글로우·네온 그림자·그라데이션으로 강조 금지 — 강조는 브랜드색 1개 + 글자 굵기로만 ("밝은"은 색 면적이 아니라 대비로 만든다) 예외: 첫 화면 로고 원 안의 글자는 로고 그대로 빛 번짐을 둔다 (§9 2026-11-30)
   - 섹션마다 다른 등장 방향 금지 — 현재 up/left/down 혼용. 방향은 한 가지, 리듬은 stagger로
   - 사용자에게 환경을 요구하는 안내 문구 금지 — 예: "데스크탑: 전체 화면으로 봐주세요:)"(2026-10-12 삭제). 레이아웃이 적응해야지 사용자가 맞추면 안 됨
   - "열정적인 / 최선을 다하는 / 끊임없이" 금지 — 사실(숫자·프로젝트명)로 대체
@@ -180,7 +180,7 @@
 - 스크롤 등장 `ScrollFadeIn` 기본값: direction `up`, distance 20px, triggerOnce, **threshold 0.15 + rootMargin `0px 0px -10% 0px`** (2026-08-21 `19bf5d9`로 0.5에서 변경, 이유는 §9) → duration·distance·방향은 유지 / 변경: ___
   - 섹션별 현재: Title up · Skills left · Projects down(100px) · Contact down → 방향 통일 여부: ___
 - 글자 단위 stagger(`AnimatedLetters`): 0.03s 간격, 0.3s 딜레이 → 유지 / 변경: ___
-- 계속 움직이는 두 가지 (2026-11-30, §1): 로고 원의 점선 테두리 `--animate-ring` = `ring-turn 24s linear infinite`(글자는 돌지 않는다), 첫 화면 아래 띠 `--animate-marquee` = `marquee-slide 28s linear infinite`(같은 묶음 둘을 이어 붙이고 절반만 옮긴다). 둘 다 `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 멈춘다
+- 계속 움직이는 두 가지 (2026-11-30, §1): 로고 원의 점선 테두리 `--animate-ring` = `ring-turn 24s linear infinite`(글자는 돌지 않는다), 첫 화면 아래 띠 `--animate-marquee` = `marquee-slide 28s linear infinite`(같은 묶음 둘을 이어 붙이고 절반만 옮긴다). 로고 글자의 깜빡임 `--animate-flicker` = `neon-flicker 5s linear infinite`(제목) · `--animate-flicker-alt` = `neon-flicker 7s linear infinite`(윗줄): 대부분 켜져 있다가 한 주기에 세 번 0.1초쯤 어두워진다(불투명도 0.35~0.6까지). 1초 안에 두 번까지만 어두워지게 두어 번쩍임 기준(1초에 3번)을 넘지 않는다. 부제목 글자의 반짝임 `--animate-glint` = `letter-glint 3s linear infinite`: 3초마다 글자가 왼쪽부터 0.03초 간격으로 `night-ink`로 밝아져 1초쯤 머물다 원래 색으로 돌아온다. 강조 낱말은 밝아지지 않고 `accent` 그대로다. `AnimatedLetters`의 `glint`로 켠다. 모두 `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 멈춘다
 - 첫 화면 점 격자(`TitleDotGrid`, 2026-11-30): 평소에는 멈춰 있고 마우스 커서가 움직일 때만 다시 그린다. 커서에서 120px 안의 점이 가까울수록 커지고(반지름 1.5px → 최대 4.5px) 밝아진다. 터치 입력과 `prefers-reduced-motion`에서는 반응하지 않는다
 - `prefers-reduced-motion`: ___ (현재 미대응. 대응 시 Lenis 비활성 + framer 등장 생략)
 - 하지 않을 것: ___
@@ -206,7 +206,7 @@
   - Projects: ___
   - Contact: ___
 - 금지 표현 / 피할 상투어: ___ (예: "열정적인", "최선을 다하는")
-- 메타 (2026-10-12 결정. 처음엔 React 밖이라 `index.html`에 뒀고, 2026-11-23부터 `src/routes/home.tsx`의 `meta`와 `src/root.tsx`에 둔다. 문구는 `Text.ts`의 `META_*`, 주소는 `HyperLink.ts`의 `LINK_SITE`): `<title>` "김재영 | 프론트엔드 개발자" · `lang` "ko" · 파비콘 `public/favicon.svg` (brand 바탕 + 흰 "김". Noto Sans KR Bold 윤곽선을 path로 옮겨 글꼴에 의존하지 않음) · OG `og:type` · `og:title`(= `<title>`) · `og:url` · `og:locale` · OG 설명(`description` · `og:description`) = 제출 PDF 소개 첫 문장 "웹에서는 되던 기능이 React Native 앱에서는 동작하지 않는 부분을 찾습니다." (2026-10-12 결정) · OG 이미지 ___
+- 메타 (2026-10-12 결정. 처음엔 React 밖이라 `index.html`에 뒀고, 2026-11-23부터 `src/routes/home.tsx`의 `meta`와 `src/root.tsx`에 둔다. 문구는 `Text.ts`의 `META_*`, 주소는 `HyperLink.ts`의 `LINK_SITE`): `<title>` "김재영 | 프론트엔드 개발자" · `lang` "ko" · 파비콘 `public/favicon.png`(96px) · `public/apple-touch-icon.png`(180px) — 로고(`MainLogo.svg`)를 그대로 그린 것. 원본 SVG는 코드 화면이 박혀 있어 350KB라 PNG로 줄여 쓴다 (2026-11-30, 그 전의 brand 바탕 + 흰 "김"을 대신한다) · OG `og:type` · `og:title`(= `<title>`) · `og:url` · `og:locale` · OG 설명(`description` · `og:description`) = 제출 PDF 소개 첫 문장 "웹에서는 되던 기능이 React Native 앱에서는 동작하지 않는 부분을 찾습니다." (2026-10-12 결정) · OG 이미지 ___
 
 ---
 
@@ -230,7 +230,7 @@
 | 배지 | `Skills/SkillBadge.tsx` | `bg-canvas text-ink rounded-lg shadow-lg` | — (현재 없음) | — | `bg-surface` 카드 **안**에 놓이므로 canvas로 한 단계 낮춰 구분 (2026-08-25) |
 | 탭 (카테고리) | `Skills/SkillCategory.tsx` | 컨테이너 `bg-surface rounded-full shadow-lg` · 활성 `bg-brand text-brand-ink` · 비활성 `bg-surface text-ink` | 비활성만 `bg-brand text-brand-ink` (200ms) | ___ (현재 없음. `li` + onClick이라 키보드 접근 자체가 안 됨 → §10) | 브랜드 면적 규칙(§2.3) 안 — pill 크기 (2026-08-25) |
 | 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
-| 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 윗줄 `fill-code/70` · 제목 `fill-code` (h1) | — | — | 로고(`MainLogo.svg`)와 같은 모양. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다 (2026-11-30) |
+| 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink overflow-hidden` · 배경 `public/images/pics/logo-code.webp`(로고의 코드 화면) `opacity-30` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 글자 `fill-code` (h1, 로고의 좌표 그대로) | 원에 커서를 올리면 배경이 `opacity-100` (200ms) | — | 로고(`MainLogo.svg`)를 그대로 옮긴 것. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다. 글자의 빛 번짐은 로고 그대로 SVG 필터로 둔다. 글자는 네온 사인처럼 가끔 깜빡인다(`motion-safe:animate-flicker`, 윗줄은 `-alt`) (2026-11-30) |
 | 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
 | 특징 띠 | `main/Title.tsx` | `bg-ink border-t border-night-muted/30` · 글자 `text-lg lg:text-2xl font-extrabold uppercase text-night-ink` · 구분 별표 `text-accent` | — | — | `motion-safe:animate-marquee`. 문구는 `Text.ts`의 `TITLE_TRAITS`. 흐르는 되풀이는 `aria-hidden`, 읽는 내용은 `sr-only`로 한 번 (2026-11-30) |
 | 첫 화면 버튼 | `main/Title.tsx` | 버튼(primary)과 같은 `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-night` | Projects 섹션(`#project`)으로 가는 링크 (2026-11-30) |
@@ -281,6 +281,9 @@
 - [2026-11-30] 제목 크기는 `text-display-sm`(100px, lg 미만) · `text-display`(220px, lg 이상)로 일단 둔다 — Figma 시안의 px 값을 그대로 써 보기로 했다(사용자 결정). md 구간은 220px 제목이 화면 너비를 거의 다 써서 100px을 쓴다
 - [2026-11-30] 위의 "첫 화면을 다시 바꾼다"를 코드에 반영했다. 렌즈(`usePointerLens`)와 제목 크기 토큰(`text-display` · `text-display-sm`)은 지웠다 — 같은 날의 렌즈 규칙과 제목 크기 규칙은 더 이상 쓰지 않는다. 초록(`code` · `code-line`)은 로고 원에서만 쓴다. 커서에 반응할 때만 움직이는 효과는 점 격자에 적용한다
 - [2026-11-30] 헤더는 스크롤해도 어두운 면 그대로 둔다(`mix-blend-difference`를 쓰지 않는다) — 바탕이 고정이라 hover와 포커스에 색을 쓸 수 있다. 2026-11-26의 고정 메뉴 규칙을 대체한다
+- [2026-11-30] 로고 원 안은 로고(`MainLogo.svg`)를 그대로 옮긴다: 코드 화면 배경, 별표가 붙은 글자, 글자의 빛 번짐까지 (사용자 요청 — 글자만 있으니 비어 보였다). 배경은 평소에 흐리게 두고 원에 커서를 올리면 또렷해진다. 같은 날의 "로고 글자의 빛 번짐은 옮기지 않는다"를 대체한다. 빛 번짐은 로고 원 안에서만 쓴다
+- [2026-11-30] 로고 글자는 네온 사인처럼 가끔 깜빡인다(사용자 요청). 계속 움직이는 것이 세 가지가 됐다(§1). 깜빡임은 짧고 드물게, 완전히 꺼지지는 않게 둔다 — 자주 번쩍이면 읽기를 방해하고 광과민 기준에도 걸린다
+- [2026-11-30] 첫 화면 부제목은 `text-night-muted`로 두고, 3초마다 글자가 왼쪽부터 차례로 밝아졌다(`night-ink`) 돌아오게 한다. 강조 낱말은 빨강을 유지한다(사용자 결정) — 점 격자 위에서 `night-muted`가 흐리게 읽힌다는 지적에 대한 답으로, 색을 통째로 밝히는 안 대신 이쪽을 골랐다. 계속 움직이는 것이 네 가지가 됐다(§1)
 -
 
 ---

@@ -34,6 +34,22 @@ describe('Title 컴포넌트 테스트', () => {
     }
   });
 
+  it('부제목 글자는 왼쪽부터 차례로 밝아지도록 뒤로 갈수록 늦게 시작해야 한다.', () => {
+    // Given, When
+    render(<Title />);
+
+    // Then
+    const subtitle = screen.getByLabelText(MESSAGE.TITLE_SUB_DESKTOP, { collapseWhitespace: false });
+    const delays = [...subtitle.querySelectorAll<HTMLElement>('span > span')].map((letter) => parseFloat(letter.style.animationDelay));
+    expect(delays.length).toBeGreaterThan(1);
+    expect(delays).toEqual([...delays].sort((a, b) => a - b));
+    expect(new Set(delays).size).toBe(delays.length);
+    // 강조 낱말은 반짝이지 않고 강조색을 유지한다
+    const highlightedLetters = subtitle.querySelectorAll('.text-accent');
+    expect(highlightedLetters.length).toBeGreaterThan(0);
+    highlightedLetters.forEach((letter) => expect(letter.querySelector('span')).toBeNull());
+  });
+
   it('프로젝트 버튼은 Projects 섹션으로 가는 링크여야 한다.', () => {
     // Given, When
     render(<Title />);

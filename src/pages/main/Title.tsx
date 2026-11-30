@@ -1,27 +1,45 @@
 import { MESSAGE } from "../../constants/Text";
-import { LOGO_PIXEL_TAGLINE, LOGO_PIXEL_TITLE } from "../../constants/Logo";
+import { LOGO_MARK } from "../../constants/Logo";
 import AnimatedLetters from "../../components/common/AnimatedLetters";
 import TitleDotGrid from "./TitleDotGrid";
 
+// 부제목은 보조 글자색으로 두고, 3초마다 글자가 왼쪽부터 차례로 밝아졌다 돌아온다 (DESIGN.md §9 2026-11-30).
 const SUBTITLE_CLASS = "font-medium text-center text-night-muted leading-normal";
 // 띠가 넓은 화면에서도 끊기지 않도록 한 묶음 안에서 특징을 여러 번 되풀이한다.
 const TRAIT_REPEAT = 3;
 
-// 로고(MainLogo.svg)와 같은 모양: 어두운 원 안의 픽셀 글자. 점선 테두리만 천천히 돌고 글자는 돌지 않는다.
+// 로고(MainLogo.svg)를 그대로 옮긴 원: 코드 화면 배경 위의 픽셀 글자. 점선 테두리만 천천히 돌고 글자는 돌지 않는다.
+// 글자는 네온 사인처럼 가끔 깜빡인다.
 function LogoMark() {
     return (
-        <div className="relative flex size-70 items-center justify-center rounded-full bg-ink lg:size-90">
+        <div className="group relative size-70 overflow-hidden rounded-full bg-ink lg:size-90">
+            {/* 로고의 코드 화면. 평소에는 흐리고, 원에 커서를 올리면 또렷해진다. */}
+            <img
+                src="/images/pics/logo-code.webp"
+                alt=""
+                width={720}
+                height={720}
+                className="absolute inset-0 size-full opacity-30 transition-opacity duration-200 group-hover:opacity-100"
+            />
             <span aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-dashed border-code-line motion-safe:animate-ring" />
-            <div className="relative flex w-2/3 flex-col items-center gap-3 lg:gap-5">
-                <svg viewBox={LOGO_PIXEL_TAGLINE.viewBox} aria-hidden="true" className="w-5/6 fill-code/70">
-                    <path d={LOGO_PIXEL_TAGLINE.path} />
+            <h1 className="absolute inset-0">
+                <svg viewBox={LOGO_MARK.viewBox} role="img" aria-label={MESSAGE.TITLE} className="size-full fill-code">
+                    {/* 로고의 글자 빛 번짐. 코드 화면 위에서 글자가 묻히지 않게 로고 그대로 둔다 (DESIGN.md §9 2026-11-30). */}
+                    <filter id="logo-glow">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="7.5" />
+                        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 1  0 0 0 0 0.333  0 0 0 1 0" result="glow" />
+                        <feMerge>
+                            <feMergeNode in="glow" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                    <g filter="url(#logo-glow)">
+                        {/* 네온 사인처럼 가끔 짧게 깜빡인다. 두 줄의 주기를 달리해 따로 깜빡이게 한다 (DESIGN.md §5). */}
+                        <path d={LOGO_MARK.tagline} className="motion-safe:animate-flicker-alt" />
+                        <path d={LOGO_MARK.title} className="motion-safe:animate-flicker" />
+                    </g>
                 </svg>
-                <h1 className="w-full">
-                    <svg viewBox={LOGO_PIXEL_TITLE.viewBox} role="img" aria-label={MESSAGE.TITLE} className="w-full fill-code">
-                        <path d={LOGO_PIXEL_TITLE.path} />
-                    </svg>
-                </h1>
-            </div>
+            </h1>
         </div>
     );
 }
@@ -62,6 +80,7 @@ export default function Title() {
                         text={MESSAGE.TITLE_SUB_MOBILE}
                         highlights={MESSAGE.TITLE_HIGHLIGHTS}
                         highlightClassName="text-accent"
+                        glint
                         className={`${SUBTITLE_CLASS} text-lg`}
                     />
                 </div>
@@ -70,6 +89,7 @@ export default function Title() {
                         text={MESSAGE.TITLE_SUB_DESKTOP}
                         highlights={MESSAGE.TITLE_HIGHLIGHTS}
                         highlightClassName="text-accent"
+                        glint
                         className={`${SUBTITLE_CLASS} text-2xl`}
                     />
                 </div>
