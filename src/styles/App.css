@@ -136,6 +136,14 @@
     font-display: swap;
 }
 
+/* lg 이상에서는 기준 글자 크기를 줄여 화면 전체를 90% 비율로 그린다. 크기와 간격이 모두 rem이라 같이 작아진다.
+   lg 미만은 본문이 16px 아래로 내려가지 않게 그대로 둔다 (DESIGN.md §4, §9 2026-12-01). */
+html {
+  @variant lg {
+    font-size: 90%;
+  }
+}
+
 /* 공통 클래스 */
 body {
   font-family: 'Paperozi', sans-serif; /* 1. 기본 폰트를 body에 적용 */
