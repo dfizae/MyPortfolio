@@ -1,4 +1,4 @@
-import { SKILL_ICONS } from "../../../constants/Projects";
+import { SKILL_BADGES } from "../../../constants/Projects";
 import type { Project, ProjectLinks } from "../../../constants/Projects";
 import { MESSAGE } from "../../../constants/Text";
 import { IMAGE_INFO } from "../../../constants/ImageInfo";
@@ -18,13 +18,16 @@ export default function ProjectMeta({ project }: { project: Project }) {
   return (
     <>
       <ul className="flex flex-wrap gap-2" aria-label={MESSAGE.PROJECT_STACK}>
-        {project.skill.map((skill) => (
-          <li key={skill} className="flex items-center gap-1.5 bg-canvas text-ink rounded-lg text-sm px-3 py-1">
-            {/* 기술 이름이 바로 옆에 있어 아이콘은 장식으로 둔다. */}
-            {SKILL_ICONS[skill] && <img src={SKILL_ICONS[skill]} alt="" className="size-4" />}
-            {skill}
-          </li>
-        ))}
+        {project.skill.map((skill) => {
+          const badge = SKILL_BADGES[skill];
+          return (
+            <li key={skill} className={`flex items-center gap-1.5 text-ink rounded-lg text-sm px-3 py-1 ${badge?.tint ?? "bg-canvas"}`}>
+              {/* 기술 이름이 바로 옆에 있어 아이콘은 장식으로 둔다. */}
+              {badge?.icon && <img src={badge.icon} alt="" className="size-4" />}
+              {skill}
+            </li>
+          );
+        })}
       </ul>
 
       {links.length > 0 && (

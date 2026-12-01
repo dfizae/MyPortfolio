@@ -27,6 +27,21 @@
   --color-code: #89e4a7;         /* 첫 화면 로고 원의 픽셀 글자 (로고 글자색) */
   --color-code-line: #399b59;    /* 첫 화면 로고 원의 점선 테두리 (로고 점선색) */
 
+  /* 기술 칩 바탕 (DESIGN.md §2.1 기술 칩 색). 칩에는 /30으로 연하게 쓴다 → bg-tech-react/30 */
+  --color-tech-react: #61dafb;
+  --color-tech-typescript: #3178c6;
+  --color-tech-javascript: #f7df1e;
+  --color-tech-html: #e34f26;
+  --color-tech-css: #1572b6;
+  --color-tech-vue: #4fc08d;
+  --color-tech-pinia: #ffd859;
+  --color-tech-tailwind: #44a8b3;
+  --color-tech-tanstack: #ff4154;
+  --color-tech-swiper: #6332f6;
+  --color-tech-kakao: #fee500;
+  --color-tech-docker: #2496ed;
+  --color-tech-jenkins: #d24939;
+
   --animate-ring: ring-turn 24s linear infinite;         /* 로고 원의 점선 테두리 (DESIGN.md §5) → animate-ring */
   --animate-marquee: marquee-slide 28s linear infinite;  /* 첫 화면 아래 띠 → animate-marquee */
   --animate-flicker: neon-flicker 5s linear infinite;      /* 로고 원의 제목 글자 깜빡임 → animate-flicker */

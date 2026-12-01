@@ -72,6 +72,28 @@
 - 현재 코드 → 토큰 매핑: `bg-slate-200`→`bg-canvas` · `bg-white`→`bg-surface` · `text-slate-900`/`text-slate-700`/`text-black`→`text-ink` · `text-slate-600`/`text-gray-700`→`text-ink-muted` · `bg-indigo-800`/`bg-indigo-900`/`text-indigo-900`/`before:bg-indigo-900`→`brand` · `text-slate-50`/`text-white`(인디고 위)→`text-brand-ink` · `border-slate-300`/`border-slate-700`→`border-line` · `text-green-600`→`text-success`. 그 외(`bg-slate-900/600`, `bg-indigo-200`, `bg-gray-400`, `text-slate-100/300`, `border-slate-50`)는 교체 시 역할을 보고 위 8개 중 하나로 — 새 토큰 추가는 여기 먼저.
 - 밝은 틴트가 필요하면 `bg-brand/10`처럼 토큰에 투명도 수식자(color-mix)로.
 
+**기술 칩 색** (프로젝트의 기술 칩 바탕, 2026-12-01)
+
+| 토큰 | 값 | 쓰는 기술 |
+|---|---|---|
+| `--color-tech-react` | `#61dafb` | React, React Native |
+| `--color-tech-typescript` | `#3178c6` | TypeScript |
+| `--color-tech-javascript` | `#f7df1e` | JavaScript |
+| `--color-tech-html` | `#e34f26` | HTML |
+| `--color-tech-css` | `#1572b6` | CSS |
+| `--color-tech-vue` | `#4fc08d` | Vue 3 |
+| `--color-tech-pinia` | `#ffd859` | Pinia |
+| `--color-tech-tailwind` | `#44a8b3` | Tailwind, NativeWind |
+| `--color-tech-tanstack` | `#ff4154` | TanStack Query |
+| `--color-tech-swiper` | `#6332f6` | Swiper |
+| `--color-tech-kakao` | `#fee500` | Kakao Map |
+| `--color-tech-docker` | `#2496ed` | Docker (아이콘 없음) |
+| `--color-tech-jenkins` | `#d24939` | Jenkins (아이콘 없음) |
+
+- 값은 그 기술 아이콘의 색이다(아이콘 파일에서 읽었고, PNG 아이콘과 아이콘이 없는 기술은 그 기술의 대표색). 칩 바탕에는 `/30`(30% 불투명도)으로 연하게 쓴다: `bg-tech-react/30`.
+- 아이콘이 검정 계열인 기술(Expo, Zustand, WebRTC)은 새 토큰 없이 `bg-ink/10`을 쓴다. 표에 없는 기술(WebSocket 등)은 `bg-canvas`.
+- 대비(2026-12-01 계산, surface 위 30% 바탕과 `ink` 글자): 가장 낮은 것이 css · jenkins **11.5**, 가장 높은 것이 kakao **16.0** — 모두 본문 4.5:1 통과. swiper는 계산하지 않았다(확인 필요).
+
 ### 2.2 현재 코드에서 쓰이는 색 (매핑용)
 
 - 배경: `bg-white` ×14, `bg-indigo-800` ×8, `bg-slate-200` ×6, `bg-indigo-900` ×3, `bg-slate-900`, `bg-slate-600`, `bg-indigo-200`, `bg-gray-400`
@@ -94,6 +116,7 @@
 - 위 토큰 외의 색 사용 금지 — Tailwind 팔레트 직접 사용(`slate-*`, `indigo-*`, `gray-*`), 임의 hex 모두 포함.
 - 브랜드색 면적: **버튼 · pill · 선택된 탭 · 작은 강조 글자(분류 라벨, 사례 제목)만.** 섹션·카드 같은 큰 면의 배경으로 쓰지 않는다 (2026-08-21 확정, 2026-11-26 빨강으로 바뀐 뒤에도 유지 — 빨강은 면적이 커지면 경고색으로 읽힌다)
 - `accent`는 night 바닥 위의 강조 글자와 어두운 면의 포커스 링에만 쓴다. 배경으로 쓰지 않는다 (2026-11-26)
+- `tech-*`는 프로젝트의 기술 칩 바탕에만 `/30`으로 쓴다. 글자색이나 다른 면에는 쓰지 않는다 (2026-12-01)
 - `code` · `code-line`(초록)은 첫 화면 로고 원에서만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
 - 어두운 면은 정해진 자리에만: Title · Contact 섹션, Profile 뒷면 경험 카드, 글 본문의 코드 블록. 바닥 `night` → 카드 `ink` 순서로 쌓고 글자는 `night-ink`, 보조는 `night-muted` (2026-11-26)
 - 다크모드: **지원 안 함** (2026-08-21 확정). 어두운 섹션은 사용자 설정에 따라 바뀌는 다크모드가 아니라 고정된 배치다 (2026-11-26)
@@ -224,7 +247,7 @@
 | 텍스트 인풋 | `Contact/ContactForm.tsx` | `bg-night border border-night-muted/40 text-night-ink rounded py-3 px-4` | — | `focus-visible:ring-2 ring-accent` | 라벨 `text-night-muted text-sm font-bold`, 입력 오류 문구 `text-night-ink text-sm` (`FIELD_CLASS`/`LABEL_CLASS` 상수). 2026-11-26 어두운 면으로 |
 | 카드 | `Projects/ProjectCard.tsx`, `blog/PostListItem.tsx` | `bg-surface rounded-2xl shadow-lg text-ink` | ___ (현재 없음) | — | 구분선 `border-line`, 보조 텍스트 `text-ink-muted` (`103f90b`). 글 항목의 분류 이름은 `font-medium text-brand` (2026-11-26) |
 | 문의 폼 카드 (어두운 면) | `Contact/ContactForm.tsx` | `bg-ink rounded-2xl shadow-lg` | — | — | night 섹션 위의 카드. 전송 완료 문구는 `bg-surface` 카드에 `text-success` 제목 + `text-ink-muted` 본문 (2026-11-26) |
-| 기술 칩 | `Projects/ProjectCard.tsx` | 칩 하나에 기술 하나: `bg-canvas text-ink rounded-lg text-sm px-3 py-1` + 앞에 기술 아이콘 `size-4`(있는 기술만, `Projects.ts`의 `SKILL_ICONS`, 2026-11-30) | — | — | 2026-10-12 brand pill 한 개(기술을 공백으로 이어 붙임) → 칩 여러 개. surface 카드 안이라 canvas (§9 면 깊이 규칙), brand 면은 쓰지 않음 |
+| 기술 칩 | `Projects/ProjectCard.tsx` | 칩 하나에 기술 하나: `text-ink rounded-lg text-sm px-3 py-1`, 바탕은 그 기술의 색 `bg-tech-*/30`(§2.1 기술 칩 색, 없으면 `bg-canvas`) + 앞에 기술 아이콘 `size-4`(있는 기술만, `Projects.ts`의 `SKILL_ICONS`, 2026-11-30) | — | — | 2026-10-12 brand pill 한 개(기술을 공백으로 이어 붙임) → 칩 여러 개. surface 카드 안이라 canvas (§9 면 깊이 규칙), brand 면은 쓰지 않음 |
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
 | 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
 | 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg` · 제목 pill `bg-brand text-brand-ink rounded-full` · 기간 `text-night-muted border-b-2 border-night-muted/30` | — | ___ (링크 아이콘) | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로 |
@@ -291,6 +314,8 @@
 - [2026-11-30] 프로젝트의 기술 칩에는 기술 아이콘을 붙이고, 칩 바탕은 기술마다 바꾸지 않고 `bg-canvas` 그대로 둔다(사용자 결정) — 기술의 색은 아이콘 안에 이미 있다. 바탕까지 기술별로 칠하면 팔레트 밖 색이 열 가지 넘게 늘고 빨간 "문제 해결 사례"가 묻힌다. Kakao Map은 카카오 아이콘(Simple Icons의 KakaoTalk 그림), WebRTC는 모니터 그림을 쓴다. 아이콘이 없는 Skia, React Navigation, Axios는 기술 목록에서 뺐다(사용자 결정)
 - [2026-11-30] 프로젝트 책의 "이전 장", "다음 장" 버튼을 없애고 넘길 수 있는 쪽의 아래 모서리를 접어 둔다(사용자 결정). 접힌 모서리가 살짝 들렸다 내려가며 넘길 수 있다는 것을 알리고, 누르면 넘어간다. 넘길 수 없는 쪽에는 모서리가 없다. 쪽수는 책 오른쪽 위, 섹션 제목과 같은 줄로 옮겼다. 좌우 화살표 키는 그대로다
 - [2026-11-30] 프로젝트 책은 장을 돌려 넘기는 대신 모서리에서 벗겨 내고, 모서리는 커서를 올렸을 때만 살짝 벗겨진다(사용자 결정). 바로 위 항목의 "접어 둔 모서리가 들렸다 내려간다"를 대체한다. 섹션 제목과 책 사이는 40px로 넓혔고, 퍼블리싱 펼침은 양쪽 장의 프로젝트가 같은 줄에 놓이게 책 높이를 464px로 맞췄다(사용자 요청)
+- [2026-12-01] 프로젝트의 기술 칩 바탕을 그 기술의 아이콘 색으로 연하게 칠한다(사용자 결정). 2026-10-12의 "칩은 `bg-canvas`"와 2026-11-30의 "칩 바탕은 기술마다 바꾸지 않는다"를 대체한다. 색은 `tech-*` 토큰으로 두고 칩 바탕에만 `/30`으로 쓴다 — 팔레트(검정 · 빨강 · 무채색) 밖 색이 칩 밖으로 퍼지지 않게 한다
+- [2026-12-01] Projects 맨 앞에 여기록을 더한다(사용자 결정) — 가장 최근 프로젝트다. 2026-10-12의 "제출 PDF와 같은 순서"에서 벗어난다. 여기록은 PDF에 없다. 아이콘이 없는 기술(WebSocket, Docker, Jenkins)도 글자 칩으로 싣는다 — 인프라를 맡은 프로젝트라 빼면 맡은 일이 칩에 드러나지 않는다
 -
 
 ---
