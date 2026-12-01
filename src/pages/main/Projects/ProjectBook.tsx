@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { animate, frame, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import type { Project } from "../../../constants/Projects";
 import { MESSAGE } from "../../../constants/Text";
 import { getPeelPolygons, toClipPath } from "../../../utils/peel";
@@ -165,19 +165,23 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
     const target = targetOf(corner);
     if (target < 0 || target > lastIndex || isTurning.current) return;
     const diagonal = measureDiagonal();
-    const showTarget = () => {
-      // 펼침을 바꾼 화면이 그려진 뒤에 거리를 되돌린다. 순서가 바뀌면 벗겨진 장이 한 순간 다시 보인다.
-      flushSync(() => {
-        setSpreadIndex(target);
-        setPeel(null);
-      });
-      distance.jump(0);
-      isTurning.current = false;
-    };
     if (reducesMotion || diagonal === 0) {
-      showTarget();
+      distance.jump(0);
+      setSpreadIndex(target);
+      setPeel(null);
       return;
     }
+    // 다 벗겨진 뒤: 펼침을 먼저 바꾸고 거리를 되돌린다. 순서가 바뀌면 벗겨진 장이 한 순간 다시 보인다.
+    // 되돌린 거리는 다음 화면에서야 잘린 모양에 반영된다. 그때까지 새 펼침은 다 잘린 채라서,
+    // 아래에 깔린 펼침을 같이 걷으면 한 화면 동안 책이 비어 번쩍인다. 잘린 모양이 풀린 뒤에 걷는다.
+    const showTarget = () => {
+      flushSync(() => setSpreadIndex(target));
+      distance.jump(0);
+      frame.postRender(() => {
+        setPeel(null);
+        isTurning.current = false;
+      });
+    };
     isTurning.current = true;
     peelCorner.current = corner;
     setPeel({ corner, target });
