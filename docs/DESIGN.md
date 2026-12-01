@@ -72,7 +72,7 @@
 - 현재 코드 → 토큰 매핑: `bg-slate-200`→`bg-canvas` · `bg-white`→`bg-surface` · `text-slate-900`/`text-slate-700`/`text-black`→`text-ink` · `text-slate-600`/`text-gray-700`→`text-ink-muted` · `bg-indigo-800`/`bg-indigo-900`/`text-indigo-900`/`before:bg-indigo-900`→`brand` · `text-slate-50`/`text-white`(인디고 위)→`text-brand-ink` · `border-slate-300`/`border-slate-700`→`border-line` · `text-green-600`→`text-success`. 그 외(`bg-slate-900/600`, `bg-indigo-200`, `bg-gray-400`, `text-slate-100/300`, `border-slate-50`)는 교체 시 역할을 보고 위 8개 중 하나로 — 새 토큰 추가는 여기 먼저.
 - 밝은 틴트가 필요하면 `bg-brand/10`처럼 토큰에 투명도 수식자(color-mix)로.
 
-**기술 칩 색** (프로젝트의 기술 칩 바탕, 2026-12-01)
+**기술 칩 색** (프로젝트와 프로필 카드의 기술 칩 바탕, 2026-12-01)
 
 | 토큰 | 값 | 쓰는 기술 |
 |---|---|---|
@@ -89,10 +89,19 @@
 | `--color-tech-kakao` | `#fee500` | Kakao Map |
 | `--color-tech-docker` | `#2496ed` | Docker (아이콘 없음) |
 | `--color-tech-jenkins` | `#d24939` | Jenkins (아이콘 없음) |
+| `--color-tech-vite` | `#8877fe` | Vite (보라와 노랑이 비슷하게 섞여 보라를 골랐다) |
+| `--color-tech-framer` | `#6706ff` | Framer Motion |
+| `--color-tech-lenis` | `#ff98a2` | Lenis |
+| `--color-tech-lottie` | `#00deb2` | Lottie |
+| `--color-tech-jest` | `#c63d14` | JEST |
+| `--color-tech-testing-library` | `#fb4444` | RTL (React Testing Library) |
+| `--color-tech-vitest` | `#00ff74` | Vitest |
+| `--color-tech-figma` | `#a259ff` | Figma (다섯 색 중 보라를 골랐다) |
+| `--color-tech-photoshop` | `#31a8ff` | Photoshop (남색 바탕이 아니라 글자색) |
 
-- 값은 그 기술 아이콘의 색이다(아이콘 파일에서 읽었고, PNG 아이콘과 아이콘이 없는 기술은 그 기술의 대표색). 칩 바탕에는 `/30`(30% 불투명도)으로 연하게 쓴다: `bg-tech-react/30`.
-- 아이콘이 검정 계열인 기술(Expo, Zustand, WebRTC)은 새 토큰 없이 `bg-ink/10`을 쓴다. 표에 없는 기술(WebSocket 등)은 `bg-canvas`.
-- 대비(2026-12-01 계산, surface 위 30% 바탕과 `ink` 글자): 가장 낮은 것이 css · jenkins **11.5**, 가장 높은 것이 kakao **16.0** — 모두 본문 4.5:1 통과. swiper는 계산하지 않았다(확인 필요).
+- 값은 그 기술 아이콘의 색이다(아이콘 파일에서 읽었고, PNG 아이콘과 아이콘이 없는 기술은 그 기술의 대표색. 2026-12-01 프로필 카드용으로 더한 9개는 아이콘을 그려 가장 많이 쓰인 색을 셌다). 칩 바탕에는 `/30`(30% 불투명도)으로 연하게 쓴다: `bg-tech-react/30`.
+- 아이콘이 검정 계열인 기술(Expo, Zustand, WebRTC, Vercel, Github)은 새 토큰 없이 `bg-ink/10`을 쓴다. 표에 없는 기술(WebSocket 등)은 `bg-canvas`.
+- 대비(2026-12-01 계산, surface 위 30% 바탕과 `ink` 글자): 가장 낮은 것이 css · jenkins **11.5**, 가장 높은 것이 kakao **16.0** — 모두 본문 4.5:1 통과. 같은 날 더한 9개와 swiper: 가장 낮은 것이 framer **9.7**, 가장 높은 것이 vitest **15.2**, swiper **10.7**. `ink/10`은 **14.3**
 
 ### 2.2 현재 코드에서 쓰이는 색 (매핑용)
 
@@ -116,7 +125,7 @@
 - 위 토큰 외의 색 사용 금지 — Tailwind 팔레트 직접 사용(`slate-*`, `indigo-*`, `gray-*`), 임의 hex 모두 포함.
 - 브랜드색 면적: **버튼 · pill · 선택된 탭 · 작은 강조 글자(분류 라벨, 사례 제목)만.** 섹션·카드 같은 큰 면의 배경으로 쓰지 않는다 (2026-08-21 확정, 2026-11-26 빨강으로 바뀐 뒤에도 유지 — 빨강은 면적이 커지면 경고색으로 읽힌다)
 - `accent`는 night 바닥 위의 강조 글자와 어두운 면의 포커스 링에만 쓴다. 배경으로 쓰지 않는다 (2026-11-26)
-- `tech-*`는 프로젝트의 기술 칩 바탕에만 `/30`으로 쓴다. 글자색이나 다른 면에는 쓰지 않는다 (2026-12-01)
+- `tech-*`는 기술 칩(프로젝트, 프로필 카드) 바탕에만 `/30`으로 쓴다. 글자색이나 다른 면에는 쓰지 않는다 (2026-12-01)
 - `code` · `code-line`(초록)은 첫 화면 로고 원에서만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
 - 어두운 면은 정해진 자리에만: Title · Contact 섹션, Profile 뒷면 경험 카드, 글 본문의 코드 블록. 바닥 `night` → 카드 `ink` 순서로 쌓고 글자는 `night-ink`, 보조는 `night-muted` (2026-11-26)
 - 다크모드: **지원 안 함** (2026-08-21 확정). 어두운 섹션은 사용자 설정에 따라 바뀌는 다크모드가 아니라 고정된 배치다 (2026-11-26)
@@ -253,7 +262,7 @@
 | 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
 | 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg` · 제목 pill `bg-brand text-brand-ink rounded-full` · 기간 `text-night-muted border-b-2 border-night-muted/30` | — | ___ (링크 아이콘) | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로 |
 | 프로필 카드 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`). 카드 한 장: md 이상은 왼쪽(md `w-2/5`, lg `w-1/3`)에 사진과 기본 정보, 오른쪽에 방향과 기술 스택, `border-t border-line` 아래에 교육·협업 경험. md 미만은 위에서 아래로 쌓는다. 칸 제목은 `text-xl md:text-2xl font-bold`. 뒤집지 않는다 (2026-12-01) |
-| 기술 칩 (프로필 카드) | `Profile/ProfileSkills.tsx` | 분류마다 한 줄. 분류 이름 `text-sm font-semibold text-ink-muted`(lg 이상은 칩 왼쪽 `w-24`, 그 아래는 칩 위) · 칩 `bg-canvas text-ink rounded-lg text-sm px-3 py-1` + 아이콘 `size-4` | — | — | 탭 없이 모든 분류를 한꺼번에 보인다. 칩 바탕은 기술마다 칠하지 않는다(기술 색은 프로젝트 칩에만, §9 2026-12-01). 예전 배지(`Skills/SkillBadge.tsx`)와 분류 탭(`Skills/SkillCategory.tsx`)을 대신한다 (2026-12-01) |
+| 기술 칩 (프로필 카드) | `Profile/ProfileSkills.tsx` | 분류마다 한 줄. 분류 이름 `text-sm font-semibold text-ink-muted`(lg 이상은 칩 왼쪽 `w-24`, 그 아래는 칩 위) · 칩 `text-ink rounded-lg text-sm px-3 py-1` + 아이콘 `size-4`, 바탕은 그 기술의 색 `bg-tech-*/30`(검정 아이콘은 `bg-ink/10`, §2.1 기술 칩 색) | — | — | 탭 없이 모든 분류를 한꺼번에 보인다. 예전 배지(`Skills/SkillBadge.tsx`)와 분류 탭(`Skills/SkillCategory.tsx`)을 대신한다 (2026-12-01) |
 | 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
 | 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink overflow-hidden` · 배경 `public/images/pics/logo-code.webp`(로고의 코드 화면) `opacity-30` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 글자 `fill-code` (h1, 로고의 좌표 그대로) | 원에 커서를 올리면 배경이 `opacity-100` (200ms) | — | 로고(`MainLogo.svg`)를 그대로 옮긴 것. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다. 글자의 빛 번짐은 로고 그대로 SVG 필터로 둔다. 글자는 네온 사인처럼 가끔 깜빡인다(`motion-safe:animate-flicker`, 윗줄은 `-alt`) (2026-11-30) |
 | 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
@@ -319,6 +328,8 @@
 - [2026-12-01] lg 이상에서는 화면 전체를 90% 비율로 그린다(`html`의 `font-size: 90%`, §4) — 브라우저 100%에서 글자와 카드가 너무 커서 부담스럽고, 브라우저를 90%로 줄였을 때의 크기가 알맞았다(사용자 요청). lg 미만은 본문이 16px 아래로 내려가지 않게 그대로 둔다. 요소마다 크기 클래스를 줄이는 대신 기준 글자 크기 하나만 바꿨다
 - [2026-12-01] Profile에서 스크롤 애니메이션(섹션을 화면에 고정하고 한마디 카드와 프로필 카드를 옆에서 밀어 넣은 뒤 카드를 뒤집기)을 걷어 냈다(사용자 요청). 섹션 높이가 화면의 4배였고, 뒷면의 방향과 교육·협업 경험은 끝까지 스크롤해 카드가 뒤집혀야 보였다. 이제 두 카드가 그대로 놓이고, 뒷면 내용은 프로필 카드 안 구분선 아래에 펼친다. `ScrollPinAnimation`은 Profile만 쓰고 있어 함께 지웠다
 - [2026-12-01] 홈의 Skills 섹션을 Profile의 프로필 카드로 합쳤다(사용자 결정). 바로 위 항목의 카드 배치(사진과 기본 정보 아래에 방향과 경험)를 대체한다. 카드 안에서 md 이상은 왼쪽에 사진과 기본 정보, 오른쪽에 방향과 기술 스택, 구분선 아래에 교육·협업 경험을 둔다. 기술은 분류 탭 대신 분류마다 한 줄씩 아이콘 칩으로 한꺼번에 보인다 — 탭은 한 번에 한 분류(기술 2~8개)만 보여 줘서 화면 하나를 쓰고도 담긴 것이 적었다. 헤더 메뉴에서 Skill을 뺐다. 기술 칩은 칠하지 않는다: 2026-12-01의 기술 색은 프로젝트 칩에만 쓴다(그 항목의 "팔레트 밖 색이 칩 밖으로 퍼지지 않게")
+- [2026-12-01] 프로필 카드의 기술 칩도 프로젝트 칩처럼 그 기술의 아이콘 색으로 연하게 칠한다(사용자 요청). 바로 위 항목의 "기술 칩은 칠하지 않는다"를 대체한다. 프로젝트 칩에 이미 있는 색은 같은 토큰을 쓰고, 처음 나온 11개 기술은 `tech-*` 토큰을 더했다(§2.1). 기술 색은 여전히 칩 바탕에만 쓴다
+- [2026-12-01] 기술 스택에서 formspree와 dothome을 뺐다(사용자 요청). 그 두 칩에만 쓰던 `tech-formspree` · `tech-dothome` 토큰도 지웠다. 바로 위 항목의 "11개"는 9개가 됐다. Deployment 분류에는 Vercel만 남는다
 -
 
 ---
