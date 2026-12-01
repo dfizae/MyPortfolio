@@ -39,7 +39,7 @@
 
 검정 2 · 빨강 4 · 밝은 무채색 4, 모두 10색 팔레트에서 고른다. 시안은 Figma "색 시안 2026-11 (섞기)" 페이지. 2026-08-21 확정값(slate + indigo)은 git 기록에 있다.
 
-**밝은 면** (Profile · Posts · Skills · Projects, 블로그 화면)
+**밝은 면** (Profile · Posts · Projects, 블로그 화면)
 
 | 역할 | 토큰 | 값 | 용도 |
 |---|---|---|---|
@@ -202,7 +202,7 @@
 - Easing: ___
   - 현재: framer `easeOut`, Lenis `1.001 - 2^(-10t)`, 글자 등장은 spring(damping 12, stiffness 100)
 - 스크롤 등장 `ScrollFadeIn` 기본값: direction `up`, distance 20px, triggerOnce, **threshold 0.15 + rootMargin `0px 0px -10% 0px`** (2026-08-21 `19bf5d9`로 0.5에서 변경, 이유는 §9) → duration·distance·방향은 유지 / 변경: ___
-  - 섹션별 현재: Title up · Skills left · Projects down(100px) · Contact down → 방향 통일 여부: ___
+  - 섹션별 현재: Title up · Projects down(100px) · Contact down (Skills left는 2026-12-01 Skills 섹션을 Profile로 합치며 없어졌다. Profile은 등장 효과 없음) → 방향 통일 여부: ___
 - 글자 단위 stagger(`AnimatedLetters`): 0.03s 간격, 0.3s 딜레이 → 유지 / 변경: ___
 - 계속 움직이는 두 가지 (2026-11-30, §1): 로고 원의 점선 테두리 `--animate-ring` = `ring-turn 24s linear infinite`(글자는 돌지 않는다), 첫 화면 아래 띠 `--animate-marquee` = `marquee-slide 28s linear infinite`(같은 묶음 둘을 이어 붙이고 절반만 옮긴다). 로고 글자의 깜빡임 `--animate-flicker` = `neon-flicker 5s linear infinite`(제목) · `--animate-flicker-alt` = `neon-flicker 7s linear infinite`(윗줄): 대부분 켜져 있다가 한 주기에 세 번 0.1초쯤 어두워진다(불투명도 0.35~0.6까지). 1초 안에 두 번까지만 어두워지게 두어 번쩍임 기준(1초에 3번)을 넘지 않는다. 부제목 글자의 반짝임 `--animate-glint` = `letter-glint 3s linear infinite`: 3초마다 글자가 왼쪽부터 0.03초 간격으로 `night-ink`로 밝아져 1초쯤 머물다 원래 색으로 돌아온다. 강조 낱말은 밝아지지 않고 `accent` 그대로다. `AnimatedLetters`의 `glint`로 켠다. 모두 `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 멈춘다
 - 첫 화면 점 격자(`TitleDotGrid`, 2026-11-30): 평소에는 멈춰 있고 마우스 커서가 움직일 때만 다시 그린다. 커서에서 120px 안의 점이 가까울수록 커지고(반지름 1.5px → 최대 4.5px) 밝아진다. 터치 입력과 `prefers-reduced-motion`에서는 반응하지 않는다
@@ -219,7 +219,7 @@
 - 말투: ___ (현재 "…입니다" / "…싶어요" 혼용)
 - 문장 길이: 한 문장 ___자 이하, 한 문단 ___문장 이하
 - 한·영 혼용:
-  - 메뉴 / 섹션 라벨: 영문 (현재 Profile · Skill · Project · Contact) → 단수/복수 통일: ___
+  - 메뉴 / 섹션 라벨: 영문 (현재 Profile · Project · Contact. Skill은 2026-12-01 Profile로 합침) → 단수/복수 통일: ___
   - 글 분류 메뉴: 영문 Study, Retrospective, Algorithm (2026-11-24, 사용자 선택). 분류 목록 페이지 제목은 한글(공부, 프로젝트 회고, 알고리즘). 글이 1편 이상인 분류만 메뉴에 보인다
   - 본문: 국문
   - 기술명: 영문 원어 (React, TypeScript …)
@@ -228,7 +228,7 @@
 - 섹션별 한 줄 목적 — 읽는 사람이 이 섹션에서 가져갈 것:
   - Title: ___
   - Profile: ___
-  - Skills: ___
+  - ~~Skills~~: 2026-12-01 Profile의 프로필 카드로 합침
   - Projects: ___
   - Contact: ___
 - 금지 표현 / 피할 상투어: ___ (예: "열정적인", "최선을 다하는")
@@ -252,9 +252,8 @@
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
 | 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
 | 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg` · 제목 pill `bg-brand text-brand-ink rounded-full` · 기간 `text-night-muted border-b-2 border-night-muted/30` | — | ___ (링크 아이콘) | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로 |
-| 프로필 카드 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`). 카드 한 장에 위는 사진과 기본 정보, `border-t border-line` 아래는 방향과 교육·협업 경험. 뒤집지 않는다 (2026-12-01) |
-| 배지 | `Skills/SkillBadge.tsx` | `bg-canvas text-ink rounded-lg shadow-lg` | — (현재 없음) | — | `bg-surface` 카드 **안**에 놓이므로 canvas로 한 단계 낮춰 구분 (2026-08-25) |
-| 탭 (카테고리) | `Skills/SkillCategory.tsx` | 컨테이너 `bg-surface rounded-full shadow-lg` · 활성 `bg-brand text-brand-ink` · 비활성 `bg-surface text-ink` | 비활성만 `bg-brand text-brand-ink` (200ms) | ___ (현재 없음. `li` + onClick이라 키보드 접근 자체가 안 됨 → §10) | 브랜드 면적 규칙(§2.3) 안 — pill 크기 (2026-08-25) |
+| 프로필 카드 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`). 카드 한 장: md 이상은 왼쪽(md `w-2/5`, lg `w-1/3`)에 사진과 기본 정보, 오른쪽에 방향과 기술 스택, `border-t border-line` 아래에 교육·협업 경험. md 미만은 위에서 아래로 쌓는다. 칸 제목은 `text-xl md:text-2xl font-bold`. 뒤집지 않는다 (2026-12-01) |
+| 기술 칩 (프로필 카드) | `Profile/ProfileSkills.tsx` | 분류마다 한 줄. 분류 이름 `text-sm font-semibold text-ink-muted`(lg 이상은 칩 왼쪽 `w-24`, 그 아래는 칩 위) · 칩 `bg-canvas text-ink rounded-lg text-sm px-3 py-1` + 아이콘 `size-4` | — | — | 탭 없이 모든 분류를 한꺼번에 보인다. 칩 바탕은 기술마다 칠하지 않는다(기술 색은 프로젝트 칩에만, §9 2026-12-01). 예전 배지(`Skills/SkillBadge.tsx`)와 분류 탭(`Skills/SkillCategory.tsx`)을 대신한다 (2026-12-01) |
 | 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
 | 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink overflow-hidden` · 배경 `public/images/pics/logo-code.webp`(로고의 코드 화면) `opacity-30` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 글자 `fill-code` (h1, 로고의 좌표 그대로) | 원에 커서를 올리면 배경이 `opacity-100` (200ms) | — | 로고(`MainLogo.svg`)를 그대로 옮긴 것. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다. 글자의 빛 번짐은 로고 그대로 SVG 필터로 둔다. 글자는 네온 사인처럼 가끔 깜빡인다(`motion-safe:animate-flicker`, 윗줄은 `-alt`) (2026-11-30) |
 | 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
@@ -319,6 +318,7 @@
 - [2026-12-01] Projects 맨 앞에 여기록을 더한다(사용자 결정) — 가장 최근 프로젝트다. 2026-10-12의 "제출 PDF와 같은 순서"에서 벗어난다. 여기록은 PDF에 없다. 아이콘이 없는 기술(WebSocket, Docker, Jenkins)도 글자 칩으로 싣는다 — 인프라를 맡은 프로젝트라 빼면 맡은 일이 칩에 드러나지 않는다
 - [2026-12-01] lg 이상에서는 화면 전체를 90% 비율로 그린다(`html`의 `font-size: 90%`, §4) — 브라우저 100%에서 글자와 카드가 너무 커서 부담스럽고, 브라우저를 90%로 줄였을 때의 크기가 알맞았다(사용자 요청). lg 미만은 본문이 16px 아래로 내려가지 않게 그대로 둔다. 요소마다 크기 클래스를 줄이는 대신 기준 글자 크기 하나만 바꿨다
 - [2026-12-01] Profile에서 스크롤 애니메이션(섹션을 화면에 고정하고 한마디 카드와 프로필 카드를 옆에서 밀어 넣은 뒤 카드를 뒤집기)을 걷어 냈다(사용자 요청). 섹션 높이가 화면의 4배였고, 뒷면의 방향과 교육·협업 경험은 끝까지 스크롤해 카드가 뒤집혀야 보였다. 이제 두 카드가 그대로 놓이고, 뒷면 내용은 프로필 카드 안 구분선 아래에 펼친다. `ScrollPinAnimation`은 Profile만 쓰고 있어 함께 지웠다
+- [2026-12-01] 홈의 Skills 섹션을 Profile의 프로필 카드로 합쳤다(사용자 결정). 바로 위 항목의 카드 배치(사진과 기본 정보 아래에 방향과 경험)를 대체한다. 카드 안에서 md 이상은 왼쪽에 사진과 기본 정보, 오른쪽에 방향과 기술 스택, 구분선 아래에 교육·협업 경험을 둔다. 기술은 분류 탭 대신 분류마다 한 줄씩 아이콘 칩으로 한꺼번에 보인다 — 탭은 한 번에 한 분류(기술 2~8개)만 보여 줘서 화면 하나를 쓰고도 담긴 것이 적었다. 헤더 메뉴에서 Skill을 뺐다. 기술 칩은 칠하지 않는다: 2026-12-01의 기술 색은 프로젝트 칩에만 쓴다(그 항목의 "팔레트 밖 색이 칩 밖으로 퍼지지 않게")
 -
 
 ---
@@ -329,9 +329,9 @@
 - ~~`body { color: #fff }` 전역값~~ — **닫힘 (`dfeeac2`)**: `color: var(--color-ink)`로 전환. 흰색 상속에 기대는 텍스트가 없음을 Profile·Skills 전부 확인(ProfileBack은 ProfileCard 뒷면의 `text-ink`를 상속). 어두운 면은 명시적으로 `text-surface`.
 - 섹션 `id`(profile / skill / project / contact)와 메뉴 라벨 단·복수 통일 여부 (§6)
 - ~~모바일에서 Projects 섹션이 안 나타나는 이슈~~ — **닫힘 (2025-11-18 ~ 2026-08-21).** 원인은 `ScrollFadeIn`의 `useInView threshold 0.5`(뷰포트 2배 길이 섹션에서 영원히 불충족). `threshold 0.15` + `rootMargin`으로 수정(`19bf5d9`), 실제 폰에서 표시 확인. 규칙은 §9로 이관.
-- `h-screen`/`min-h-screen`의 모바일 주소창 100vh 문제 → `100dvh` 전환 여부 (Title·Skills·Contact 3곳. ScrollPinAnimation은 2026-12-01 지움). §4 레이아웃 토큰 정할 때 결정.
+- `h-screen`/`min-h-screen`의 모바일 주소창 100vh 문제 → `100dvh` 전환 여부 (Title·Contact 2곳. ScrollPinAnimation과 Skills 섹션은 2026-12-01 지움). §4 레이아웃 토큰 정할 때 결정.
 - `prefers-reduced-motion` 미대응 (§5). 등장 애니메이션을 래퍼 단위에서 카드 단위로 바꿀 때 같이.
 - Tailwind v4 자동 소스 스캔이 `docs/*.md`·`README.md`의 클래스 문자열까지 읽어 `bg-slate-900/600`, `text-slate-100/300` 같은 **쓰이지 않는 유틸리티를 빌드 CSS에 생성**(2026-08-21 발견). 해롭진 않지만 "토큰 외 색 금지" 감사 때 노이즈 → `App.css`에 `@source not "../../docs"` 추가 검토. **선행 조건(Skills 배치 완료 + `src/**` raw 색 클래스 0)은 2026-08-25에 충족** — 이제 넣기만 하면 됨. 단 테스트 파일(`src/tests/**`)에도 클래스 문자열이 남아 있으므로 감사 스크립트를 만든다면 그쪽도 제외 대상.
-- `Skills/SkillCategory.tsx`의 탭이 `<li onClick>` — 키보드 포커스·엔터가 안 되고 role도 없음. 색 교체(2026-08-25) 때 발견했으나 마크업 변경이라 §8 키보드 항목을 정할 때 `<button>`(또는 `role="tab"` + `tabIndex`)로 함께 처리.
+- ~~`Skills/SkillCategory.tsx`의 탭이 `<li onClick>` — 키보드 포커스·엔터가 안 되고 role도 없음~~ — **닫힘 (2026-12-01)**: Skills 섹션을 Profile로 합치면서 탭을 없애고 모든 분류를 한꺼번에 보인다. 누르는 요소가 남지 않았다.
 - ~~1024px 미만에는 위쪽 메뉴가 없다~~ — **닫힘 (2026-11-30)**: 헤더를 위에 고정하고 lg 미만에서는 메뉴 버튼으로 펼치는 메뉴를 뒀다 (§7 헤더).
 -

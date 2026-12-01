@@ -3,7 +3,7 @@ export type Skill = {
   icon: string;
 };
 
-// Skills 섹션의 분류 탭 이름과 분류별 기술 목록.
+// 프로필 카드 기술 스택의 분류 이름과 분류별 기술 목록 (2026-12-01 Skills 섹션을 프로필 카드로 합침).
 export const category = ['Language', 'Frontend', "Library", "Test", "Deployment", "etc"] as const;
 export type Category = typeof category[number];
 
