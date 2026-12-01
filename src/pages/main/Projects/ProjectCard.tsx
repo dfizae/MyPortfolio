@@ -13,7 +13,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="flex justify-between items-center mb-2">
         <span className="text-2xl font-bold text-ink">{project.name}</span>
         {project.logo && (
-          <img src={project.logo} alt={`${project.name} 로고`} className="w-10 h-10" />
+          <img src={project.logo} alt={`${project.name} 로고`} loading="lazy" className="w-10 h-10" />
         )}
       </div>
       {/* 기간 */}

@@ -26,7 +26,7 @@ export default function ProfileBackInfo({ experiences }: { experiences: Experien
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     >
-                                        <img src="/images/icons/github-mark.svg" alt={IMAGE_INFO.GITHUB_ALT} className="w-9 h-9 rounded-full bg-surface" />
+                                        <img src="/images/icons/github-mark.svg" alt={IMAGE_INFO.GITHUB_ALT} loading="lazy" className="w-9 h-9 rounded-full bg-surface" />
                                     </a>
                                 )}
                             </p>

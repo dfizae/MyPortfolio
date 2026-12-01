@@ -23,7 +23,7 @@ export default function ProjectMeta({ project }: { project: Project }) {
           return (
             <li key={skill} className={`flex items-center gap-1.5 text-ink rounded-lg text-sm px-3 py-1 ${badge?.tint ?? "bg-canvas"}`}>
               {/* 기술 이름이 바로 옆에 있어 아이콘은 장식으로 둔다. */}
-              {badge?.icon && <img src={badge.icon} alt="" className="size-4" />}
+              {badge?.icon && <img src={badge.icon} alt="" loading="lazy" className="size-4" />}
               {skill}
             </li>
           );
@@ -35,7 +35,7 @@ export default function ProjectMeta({ project }: { project: Project }) {
           {links.map(({ key, icon, alt }) => (
             <li key={key}>
               <a href={project.links[key]} target="_blank" rel="noopener noreferrer">
-                <img src={icon} alt={alt} className="w-5 h-5" />
+                <img src={icon} alt={alt} loading="lazy" className="w-5 h-5" />
               </a>
             </li>
           ))}

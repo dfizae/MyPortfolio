@@ -13,12 +13,14 @@ const TRAIT_REPEAT = 3;
 function LogoMark() {
     return (
         <div className="group relative size-70 overflow-hidden rounded-full bg-ink lg:size-90">
-            {/* 로고의 코드 화면. 평소에는 흐리고, 원에 커서를 올리면 또렷해진다. */}
+            {/* 로고의 코드 화면. 평소에는 흐리고, 원에 커서를 올리면 또렷해진다.
+                첫 화면에서 가장 큰 요소(Lighthouse LCP)라 다른 이미지보다 먼저 받는다 (2026-12-01 측정). */}
             <img
                 src="/images/pics/logo-code.webp"
                 alt=""
                 width={720}
                 height={720}
+                fetchPriority="high"
                 className="absolute inset-0 size-full opacity-30 transition-opacity duration-200 group-hover:opacity-100"
             />
             <span aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-dashed border-code-line motion-safe:animate-ring" />

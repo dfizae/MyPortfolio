@@ -31,7 +31,7 @@ export const skillData: Record<Category, Skill[]> = {
         { name: 'TanStack Query', icon: '/images/icons/skills/TanStackQuery.svg', tint: 'bg-tech-tanstack/30' },
         { name: 'Swiper', icon: '/images/icons/skills/Swiper-logo.svg', tint: 'bg-tech-swiper/30' },
         { name: 'Framer Motion', icon: '/images/icons/skills/FramerMotion-logo.svg', tint: 'bg-tech-framer/30' },
-        { name: 'Lenis', icon: '/images/icons/skills/Lenis-logo.svg', tint: 'bg-tech-lenis/30' },
+        { name: 'Lenis', icon: '/images/icons/skills/Lenis-logo.webp', tint: 'bg-tech-lenis/30' },
         { name: 'Lottie', icon: '/images/icons/skills/Lottie-logo.svg', tint: 'bg-tech-lottie/30' },
     ]
     ,

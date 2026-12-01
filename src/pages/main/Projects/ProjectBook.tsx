@@ -21,7 +21,7 @@ function InfoPage({ project }: { project: Project }) {
     <>
       <div className="flex items-center justify-between">
         <h3 className="text-2xl font-bold">{project.name}</h3>
-        {project.logo && <img src={project.logo} alt={`${project.name} 로고`} className="size-10" />}
+        {project.logo && <img src={project.logo} alt={`${project.name} 로고`} loading="lazy" className="size-10" />}
       </div>
       <p className="border-b-2 border-line pb-2 text-sm text-ink-muted">{project.period}</p>
       <p className="text-lg font-semibold">{project.mainTitle}</p>

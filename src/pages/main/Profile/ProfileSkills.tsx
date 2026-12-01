@@ -14,7 +14,7 @@ export default function ProfileSkills() {
               {skillData[name].map((skill) => (
                 <li key={skill.name} className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-sm text-ink ${skill.tint}`}>
                   {/* 기술 이름이 바로 옆에 있어 아이콘은 장식으로 둔다. */}
-                  <img src={skill.icon} alt="" className="size-4" />
+                  <img src={skill.icon} alt="" loading="lazy" className="size-4" />
                   {skill.name}
                 </li>
               ))}
