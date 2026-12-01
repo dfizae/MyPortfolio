@@ -109,7 +109,7 @@
 - ✅ 2026-08-21 `dfeeac2` — Profile (Comment · ProfileCard · ProfileInfo · ProfileBack · ProfileBackInfo · ScrollPinAnimation) + `body { color }` → `ink` 전환. 뒷면 어두운 면은 `bg-ink`/`text-surface` 재사용
 - ✅ 2026-08-25 — Skills (index · SkillBadge · SkillCategory · SkillInfo) + `SkillCategory.test` / `SkillInfo.test` 단언 갱신(`bg-indigo-800`→`bg-brand`, `bg-white text-slate-700`→`bg-surface text-ink`). 배지 배경은 `bg-canvas`, SkillInfo 카드의 `border-4 border-slate-700`은 §7 카드 패턴에 맞춰 **제거**
 - 남은 raw 색 클래스: 약 77곳 → 40곳 → 14곳 → **0곳 (`src/**` 전체, `@theme` 토큰 정의 제외)** (2026-08-25 확인)
-- 2026-11-24 — `pnpm run tokens:check`와 편집 직후 훅이 0곳을 유지한다(테스트 파일 제외). 임의 px 2곳(Profile 이름 밑줄, ScrollPinAnimation 원근 거리)은 `scripts/token-allowlist.json`에 이유와 함께 둔다. `@theme` 값이 이 문서와 다르면 같은 검사가 잡는다
+- 2026-11-24 — `pnpm run tokens:check`와 편집 직후 훅이 0곳을 유지한다(테스트 파일 제외). 임의 px 2곳(Profile 이름 밑줄, ScrollPinAnimation 원근 거리)은 `scripts/token-allowlist.json`에 이유와 함께 둔다(2026-12-01 ScrollPinAnimation을 지워 이름 밑줄 1곳만 남았다). `@theme` 값이 이 문서와 다르면 같은 검사가 잡는다
 
 ### 2.3 규칙
 
@@ -252,7 +252,7 @@
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
 | 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
 | 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg` · 제목 pill `bg-brand text-brand-ink rounded-full` · 기간 `text-night-muted border-b-2 border-night-muted/30` | — | ___ (링크 아이콘) | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로 |
-| 프로필 카드 앞/뒤 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`) |
+| 프로필 카드 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`). 카드 한 장에 위는 사진과 기본 정보, `border-t border-line` 아래는 방향과 교육·협업 경험. 뒤집지 않는다 (2026-12-01) |
 | 배지 | `Skills/SkillBadge.tsx` | `bg-canvas text-ink rounded-lg shadow-lg` | — (현재 없음) | — | `bg-surface` 카드 **안**에 놓이므로 canvas로 한 단계 낮춰 구분 (2026-08-25) |
 | 탭 (카테고리) | `Skills/SkillCategory.tsx` | 컨테이너 `bg-surface rounded-full shadow-lg` · 활성 `bg-brand text-brand-ink` · 비활성 `bg-surface text-ink` | 비활성만 `bg-brand text-brand-ink` (200ms) | ___ (현재 없음. `li` + onClick이라 키보드 접근 자체가 안 됨 → §10) | 브랜드 면적 규칙(§2.3) 안 — pill 크기 (2026-08-25) |
 | 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
@@ -318,6 +318,7 @@
 - [2026-12-01] 프로젝트의 기술 칩 바탕을 그 기술의 아이콘 색으로 연하게 칠한다(사용자 결정). 2026-10-12의 "칩은 `bg-canvas`"와 2026-11-30의 "칩 바탕은 기술마다 바꾸지 않는다"를 대체한다. 색은 `tech-*` 토큰으로 두고 칩 바탕에만 `/30`으로 쓴다 — 팔레트(검정 · 빨강 · 무채색) 밖 색이 칩 밖으로 퍼지지 않게 한다
 - [2026-12-01] Projects 맨 앞에 여기록을 더한다(사용자 결정) — 가장 최근 프로젝트다. 2026-10-12의 "제출 PDF와 같은 순서"에서 벗어난다. 여기록은 PDF에 없다. 아이콘이 없는 기술(WebSocket, Docker, Jenkins)도 글자 칩으로 싣는다 — 인프라를 맡은 프로젝트라 빼면 맡은 일이 칩에 드러나지 않는다
 - [2026-12-01] lg 이상에서는 화면 전체를 90% 비율로 그린다(`html`의 `font-size: 90%`, §4) — 브라우저 100%에서 글자와 카드가 너무 커서 부담스럽고, 브라우저를 90%로 줄였을 때의 크기가 알맞았다(사용자 요청). lg 미만은 본문이 16px 아래로 내려가지 않게 그대로 둔다. 요소마다 크기 클래스를 줄이는 대신 기준 글자 크기 하나만 바꿨다
+- [2026-12-01] Profile에서 스크롤 애니메이션(섹션을 화면에 고정하고 한마디 카드와 프로필 카드를 옆에서 밀어 넣은 뒤 카드를 뒤집기)을 걷어 냈다(사용자 요청). 섹션 높이가 화면의 4배였고, 뒷면의 방향과 교육·협업 경험은 끝까지 스크롤해 카드가 뒤집혀야 보였다. 이제 두 카드가 그대로 놓이고, 뒷면 내용은 프로필 카드 안 구분선 아래에 펼친다. `ScrollPinAnimation`은 Profile만 쓰고 있어 함께 지웠다
 -
 
 ---
@@ -328,7 +329,7 @@
 - ~~`body { color: #fff }` 전역값~~ — **닫힘 (`dfeeac2`)**: `color: var(--color-ink)`로 전환. 흰색 상속에 기대는 텍스트가 없음을 Profile·Skills 전부 확인(ProfileBack은 ProfileCard 뒷면의 `text-ink`를 상속). 어두운 면은 명시적으로 `text-surface`.
 - 섹션 `id`(profile / skill / project / contact)와 메뉴 라벨 단·복수 통일 여부 (§6)
 - ~~모바일에서 Projects 섹션이 안 나타나는 이슈~~ — **닫힘 (2025-11-18 ~ 2026-08-21).** 원인은 `ScrollFadeIn`의 `useInView threshold 0.5`(뷰포트 2배 길이 섹션에서 영원히 불충족). `threshold 0.15` + `rootMargin`으로 수정(`19bf5d9`), 실제 폰에서 표시 확인. 규칙은 §9로 이관.
-- `h-screen`/`min-h-screen`의 모바일 주소창 100vh 문제 → `100dvh` 전환 여부 (Title·Skills·Contact·ScrollPinAnimation 4곳). §4 레이아웃 토큰 정할 때 결정.
+- `h-screen`/`min-h-screen`의 모바일 주소창 100vh 문제 → `100dvh` 전환 여부 (Title·Skills·Contact 3곳. ScrollPinAnimation은 2026-12-01 지움). §4 레이아웃 토큰 정할 때 결정.
 - `prefers-reduced-motion` 미대응 (§5). 등장 애니메이션을 래퍼 단위에서 카드 단위로 바꿀 때 같이.
 - Tailwind v4 자동 소스 스캔이 `docs/*.md`·`README.md`의 클래스 문자열까지 읽어 `bg-slate-900/600`, `text-slate-100/300` 같은 **쓰이지 않는 유틸리티를 빌드 CSS에 생성**(2026-08-21 발견). 해롭진 않지만 "토큰 외 색 금지" 감사 때 노이즈 → `App.css`에 `@source not "../../docs"` 추가 검토. **선행 조건(Skills 배치 완료 + `src/**` raw 색 클래스 0)은 2026-08-25에 충족** — 이제 넣기만 하면 됨. 단 테스트 파일(`src/tests/**`)에도 클래스 문자열이 남아 있으므로 감사 스크립트를 만든다면 그쪽도 제외 대상.
 - `Skills/SkillCategory.tsx`의 탭이 `<li onClick>` — 키보드 포커스·엔터가 안 되고 role도 없음. 색 교체(2026-08-25) 때 발견했으나 마크업 변경이라 §8 키보드 항목을 정할 때 `<button>`(또는 `role="tab"` + `tabIndex`)로 함께 처리.

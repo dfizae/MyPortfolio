@@ -1,53 +1,21 @@
-import { motion, type MotionValue } from 'framer-motion';
 import ProfileImage from "./ProfileImage";
 import ProfileInfo from "./ProfileInfo";
 import ProfileBack from "./ProfileBack";
 
-type ProfileCardProps = {
-    rotateY: MotionValue<number>;
-    opacity?: MotionValue<number>; 
-    x?: MotionValue<number>;
-}
+// 프로필 카드: 위에 사진과 기본 정보, 구분선 아래에 방향과 교육·협업 경험(ProfileBack).
+// 카드를 뒤집어야 보이던 뒷면 내용을 앞면 아래로 펼쳤다 (2026-12-01, DESIGN.md §9).
+// 아래 칸의 좌우 여백은 ProfileBack 안쪽 여백(p-4 md:p-6)과 더해 위 칸(px-8 md:px-12)과 같은 선에 맞춘다.
+export default function ProfileCard() {
+  return (
+    <div className="w-full max-w-6xl bg-surface text-ink rounded-2xl shadow-lg">
+      <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center justify-center py-12 px-8 md:px-12">
+        <ProfileImage />
+        <ProfileInfo />
+      </div>
 
-// 스크롤 값(rotateY)으로 뒤집히는 프로필 카드. 앞면은 사진과 기본 정보, 뒷면은 ProfileBack.
-export default function ProfileCard({ rotateY, opacity, x }: ProfileCardProps){
-    return(
-        <>
-            <motion.div 
-                className="relative w-full max-w-6xl h-150 md:h-118"
-                style={{
-                    opacity: opacity,
-                    x: x,
-                    rotateY: rotateY,
-                    transformStyle: "preserve-3d"
-                }}
-            >
-                <div
-                    className="absolute w-full h-full bg-surface text-ink rounded-2xl shadow-lg
-                               flex flex-col md:flex-row gap-8 md:gap-16
-                               py-12 px-8 md:px-12
-                               items-center justify-center
-                               "
-                    style={{ backfaceVisibility: "hidden" }} // 뒤집혔을 때 앞면 내용을 가리는 기법
-                >
-                    <ProfileImage />
-                    <ProfileInfo />
-                </div>
-
-                <div
-                    className="absolute w-full h-full bg-surface text-ink
-                               rounded-2xl shadow-lg overflow-y-auto
-                               items-center
-                               "
-                    style={{ 
-                        backfaceVisibility: "hidden",
-                        transform: "rotateY(180deg)" 
-                    }}
-                >
-                    <ProfileBack />
-                </div>
-
-            </motion.div>
-        </>
-    );
+      <div className="border-t border-line px-4 py-6 md:px-6">
+        <ProfileBack />
+      </div>
+    </div>
+  );
 }

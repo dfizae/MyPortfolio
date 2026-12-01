@@ -5,11 +5,6 @@
       "file": "src/pages/main/Profile/ProfileInfo.tsx",
       "match": "border-b-[3px]",
       "why": "프로필 카드 이름 밑줄(DESIGN.md §7). 선 두께 토큰은 §4에서 아직 정하지 않았다"
-    },
-    {
-      "file": "src/components/common/ScrollPinAnimation.tsx",
-      "match": "perspective-[1000px]",
-      "why": "카드 뒤집기의 3D 원근 거리. 화면 디자인 값(색·간격·크기)이 아니다"
     }
   ]
 }
