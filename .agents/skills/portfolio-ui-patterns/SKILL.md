@@ -28,9 +28,8 @@ metadata:
 
 - [ ] 문구는 전부 `Text.ts`의 `MESSAGE`. 새 문구의 톤, 한영 혼용, 이모지 여부는 DESIGN.md §6
 - [ ] 색·글자·간격은 토큰만. `npm run tokens:check` 통과
-- [ ] 밝은 면의 깊이는 canvas → surface → canvas 순서로 번갈아 쌓고, 카드에 테두리를 두르지 않는다(§9 2026-08-25)
-- [ ] 어두운 면은 정해진 자리(Title, Contact, 경험 카드, 글의 코드 블록)에만. night 바닥 → ink 카드, 글자는 night-ink, 보조는 night-muted(§2.3, §9 2026-11-26)
-- [ ] 브랜드색은 §2.3의 허용 면적(버튼, pill, 선택된 탭, 분류 라벨 같은 작은 강조 글자)에서만. accent는 night 바닥 위 강조 글자와 어두운 면의 포커스 링에만
+- [ ] 면의 깊이는 canvas → surface → canvas 순서로 번갈아 쌓고, 카드에 테두리를 두르지 않는다(§9 2026-08-25)
+- [ ] 브랜드색은 §2.3의 허용 면적(버튼, pill, 언더라인, 링크 hover, 포커스 링)에서만
 - [ ] 링크는 값이 있는 것만 그린다. 새 탭 외부 링크는 `rel="noopener noreferrer"`
 - [ ] 등장 효과는 `ScrollFadeIn`·`AnimatedLetters` 재사용, 뷰포트보다 긴 영역은 카드 단위(§9 2026-08-21)
 - [ ] 반응형은 `md:` `lg:` 두 단계. 390px, 768px, 1024px, 1440px 너비에서 깨지지 않는지 본다
@@ -44,8 +43,7 @@ metadata:
 
 - `index.tsx`가 컨테이너(데이터와 배치), 나머지가 프레젠터다. 데이터는 `src/constants/`나 루트 라우트 loader에서 받는다.
 - 섹션 제목은 기존 섹션과 같은 틀을 쓴다: `ScrollFadeIn` 안에 `AnimatedLetters` 제목(`src/pages/main/Projects/index.tsx`, `src/pages/main/Posts/index.tsx`).
-- 섹션 순서는 Title, Profile, Posts, Skills, Projects, Contact다(`src/App.tsx`). 순서를 바꾸거나 새 섹션을 끼울 때는 DESIGN.md §9의 순서 결정(글 섹션은 Profile 바로 아래 등)과 밝은 면·어두운 면 배치(§2.3)를 먼저 본다.
-- 첫 화면 제목에서 강조할 낱말은 `Text.ts`의 `TITLE_HIGHLIGHTS`로 정한다(§9 2026-11-26).
+- 섹션 순서를 바꾸거나 새 섹션을 끼울 때는 DESIGN.md §9의 순서 결정(글 섹션은 Profile 바로 아래 등)을 먼저 본다.
 - 보여 줄 항목이 없으면 섹션을 그리지 않는다(`Posts`가 글 0편일 때 `null`).
 
 ### 카드, 칩, 문제 해결 사례
@@ -57,7 +55,6 @@ metadata:
 
 - 홈, 글 상세, 분류 목록이 같은 메뉴를 같은 자리에 쓴다. 섹션 메뉴 뒤 세로 구분선 다음에 글 분류 링크(§7, §9 2026-11-23).
 - 홈 밖에서 섹션 메뉴는 `/#id`로 이동한다. 분류 링크는 `NavLink`라 현재 페이지에 `aria-current`가 붙는다.
-- 메뉴와 모서리 문구(`SideText.tsx`)는 흰 글자 + `mix-blend-difference`다. hover는 색 없이 굵기와 밑줄로만 표시한다(§9 2026-11-26).
 - 1024px 미만 메뉴는 보류된 결정이다(§10). 요청 없이 모바일 메뉴를 만들지 않는다.
 
 ### 글 목록, 글 상세 (`src/pages/blog/`)
@@ -69,7 +66,7 @@ metadata:
 
 ### Contact 폼 (`src/pages/main/Contact/`)
 
-- 어두운 면이다: night 섹션 위에 ink 폼 카드. 버튼, 입력칸, 라벨, 폼 카드는 §7 행을 따른다. 전송 완료 문구만 surface 카드에 둔다(success 색은 surface 위에서만 쓴다, §2.1).
+- 버튼, 입력칸, 라벨은 §7 행을 따른다.
 - 보내는 중에는 버튼을 막고 문구를 바꾼다, 입력 오류는 필드 가까이에, 보낸 뒤에는 성공 문구를 보인다. 상태는 Formspree `useForm`의 값을 쓴다(규칙 10).
 
 ## 완료 보고
