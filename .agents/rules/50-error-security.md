@@ -25,6 +25,6 @@ paths:
 
 ## 보안과 환경 변수
 
-- `import.meta.env`의 `VITE_` 값은 브라우저 번들에 그대로 들어간다고 본다. 비밀 값을 넣지 않는다. Formspree 폼 id는 공개되는 값이다.
+- `import.meta.env`의 `VITE_` 값은 브라우저 번들에 그대로 들어간다고 본다. 비밀 값을 넣지 않는다. Formspree 폼 id는 공개되는 값이라 `src/pages/main/Contact/ContactForm.tsx`에 직접 적혀 있다. 지금 `.env` 파일은 없고, `import.meta.env`는 초안 포함 여부를 정하는 `DEV`만 쓴다.
 - `dangerouslySetInnerHTML`은 빌드 때 이 저장소의 md로 만든 글 HTML(`src/pages/blog/PostArticle.tsx`)에만 쓴다. 외부(RSS, API)에서 받은 텍스트와 사용자 입력은 문자열로 렌더링한다.
 - 주소와 검색 파라미터 값은 믿지 않고 검증한 뒤 쓴다.

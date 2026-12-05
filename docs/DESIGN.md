@@ -20,10 +20,10 @@
 - 한 줄 정의: 밝고 경쾌하지만 또렷한, 텍스트 중심의 프론트엔드 개발자 포트폴리오
 - 형용사 3개: 경쾌한 / 밝은 / 뚜렷한
 - 레퍼런스 (무엇을 가져올지 한 줄씩):
-  - C:\Users\SSAFY\refs\supanova-design-skill
-  - C:\Users\SSAFY\refs\taste-skill
+  - https://github.com/uxjoseph/supanova-design-skill
+  - https://github.com/Leonxlnx/taste-skill
 - 절대 하지 않을 것:
-  - 무한 반복 애니메이션(마키·펄스·파티클·배경 영상) 금지 — "뚜렷한"과 충돌, 번들도 이미 818KB
+  - 무한 반복 애니메이션(마키·펄스·파티클·배경 영상) 금지 — "뚜렷한"과 충돌, 번들도 이미 818KB. 예외는 섹션 제목 옆 lottie 아이콘 3개(§9 2026-12-05)
   - 글로우·네온 그림자·그라데이션으로 강조 금지 — 강조는 브랜드색 1개 + 글자 굵기로만 ("밝은"은 색 면적이 아니라 대비로 만든다)
   - 섹션마다 다른 등장 방향 금지 — 현재 up/left/down 혼용. 방향은 한 가지, 리듬은 stagger로
   - 사용자에게 환경을 요구하는 안내 문구 금지 — 예: "데스크탑: 전체 화면으로 봐주세요:)"(2026-10-12 삭제). 레이아웃이 적응해야지 사용자가 맞추면 안 됨
@@ -67,10 +67,10 @@
 - 토큰 이름은 `--color-bg` 대신 `--color-canvas` — Tailwind v4 유틸리티가 `bg-canvas` / `bg-surface` / `text-ink` / `text-ink-muted` / `bg-brand` / `text-brand-ink` / `border-line` / `text-success` 로 생김.
 - 대비 검사 (WCAG, 2026-11-26 계산). 밝은 면: ink/canvas **15.8** · ink/surface **17.5** · ink-muted/canvas **6.2** · ink-muted/surface **6.5** · brand-ink/brand **6.5** · brand-ink/brand-hover **7.8** · brand(글자로)/canvas **5.9** · brand/surface **6.5** · success/surface **5.0**. 어두운 면: night-ink/night **18.0** · night-ink/ink **15.8** · night-muted/night **8.5** · night-muted/ink **7.5** · accent/night **4.7** · brand-ink/brand **6.5** — 본문 4.5:1 통과.
 - 쓰면 안 되는 조합: accent 글자를 ink 카드 위에 (**4.1**, 큰 글자만 가능) · accent 배경에 흰 글자 (**4.2**) · success를 canvas 바닥 위에 (**4.5**) 또는 어두운 면 위에 (**4.0**) · night-muted를 밝은 면에 (**2.1**).
-- 현재 코드 → 토큰 매핑: `bg-slate-200`→`bg-canvas` · `bg-white`→`bg-surface` · `text-slate-900`/`text-slate-700`/`text-black`→`text-ink` · `text-slate-600`/`text-gray-700`→`text-ink-muted` · `bg-indigo-800`/`bg-indigo-900`/`text-indigo-900`/`before:bg-indigo-900`→`brand` · `text-slate-50`/`text-white`(인디고 위)→`text-brand-ink` · `border-slate-300`/`border-slate-700`→`border-line` · `text-green-600`→`text-success`. 그 외(`bg-slate-900/600`, `bg-indigo-200`, `bg-gray-400`, `text-slate-100/300`, `border-slate-50`)는 교체 시 역할을 보고 위 8개 중 하나로 — 새 토큰 추가는 여기 먼저.
+- 현재 코드 → 토큰 매핑: `bg-slate-200`→`bg-canvas` · `bg-white`→`bg-surface` · `text-slate-900`/`text-slate-700`/`text-black`→`text-ink` · `text-slate-600`/`text-gray-700`→`text-ink-muted` · `bg-indigo-800`/`bg-indigo-900`/`text-indigo-900`/`before:bg-indigo-900`→`brand` · `text-slate-50`/`text-white`(인디고 위)→`text-brand-ink` · `border-slate-300`/`border-slate-700`→`border-line` · `text-green-600`→`text-success`. 그 외(`bg-slate-900/600`, `bg-indigo-200`, `bg-gray-400`, `text-slate-100/300`, `border-slate-50`)는 교체 시 역할을 보고 위 토큰 중 하나로 — 새 토큰 추가는 여기 먼저.
 - 밝은 틴트가 필요하면 `bg-brand/10`처럼 토큰에 투명도 수식자(color-mix)로.
 
-### 2.2 현재 코드에서 쓰이는 색 (매핑용)
+### 2.2 토큰 교체 전 코드에서 쓰이던 색 (2026-08-21 기록, 매핑용)
 
 - 배경: `bg-white` ×14, `bg-indigo-800` ×8, `bg-slate-200` ×6, `bg-indigo-900` ×3, `bg-slate-900`, `bg-slate-600`, `bg-indigo-200`, `bg-gray-400`
 - 글자: `text-slate-700` ×13, `text-slate-900` ×7, `text-white` ×4, `text-gray-700` ×4, `text-slate-100/50/300/600`, `text-indigo-900`, `text-black`, `text-green-600`
@@ -110,7 +110,7 @@
 
 | 단계 | 토큰 | 모바일 | 데스크톱(md+) | weight | line-height | 용도 / 현재 |
 |---|---|---|---|---|---|---|
-| display | `--text-display` | ___ | ___ | ___ | ___ | Title 히어로 (현재 5xl / md:7xl / lg:8xl, extrabold, 1.35) |
+| display | `--text-display` | ___ | ___ | ___ | ___ | Title 히어로 (현재 5xl / md:4xl / lg:6xl, extrabold, 1.35 — §9 2026-10-12) |
 | h1 | `--text-h1` | ___ | ___ | ___ | ___ | 섹션 제목 (현재 4xl ~ 6xl 혼용) |
 | h2 | `--text-h2` | ___ | ___ | ___ | ___ | 카드 제목 (현재 2xl ×8) |
 | body | `--text-body` | ___ | ___ | ___ | ___ | 본문 (현재 base / lg 혼용) |
@@ -130,7 +130,7 @@
 | 줄 길이 | 65ch(`--container-article`) | 사용자 선택. 레퍼런스 두 곳이 모두 65ch |
 | 글 안 h2 | 24px(`text-2xl`) bold | 사용자 선택. 카드 제목과 같은 크기라 단계가 늘지 않는다 |
 | 글 안 h3 | 20px(`text-xl`) bold | 사용자 선택 |
-| 코드 블록 | `bg-ink` + `text-surface`, 14px(`text-sm`) 시스템 고정폭 글꼴(`--font-mono`, 추가 다운로드 없음), `rounded-2xl`, 문법 색 강조 없음 | 사용자 선택. §2.1 어두운 면 규칙을 그대로 써서 새 색 토큰이 없다 |
+| 코드 블록 | `bg-ink` + `text-night-ink`, 14px(`text-sm`) 시스템 고정폭 글꼴(`--font-mono`, 추가 다운로드 없음), `rounded-2xl`, 문법 색 강조 없음 | 사용자 선택. §2.1 어두운 면 규칙을 그대로 써서 새 색 토큰이 없다 |
 | 인라인 코드 | `bg-surface`, 0.875em, 고정폭, `rounded`, 안 여백 0.15em 0.35em | 코드 블록과 같은 글꼴 |
 
 파생 값. 본문 글자 크기 기준 em이고, 2026-11-23에 정한 제안값이라 글을 올려 보며 조정한다.
@@ -174,7 +174,7 @@
 - Easing: ___
   - 현재: framer `easeOut`, Lenis `1.001 - 2^(-10t)`, 글자 등장은 spring(damping 12, stiffness 100)
 - 스크롤 등장 `ScrollFadeIn` 기본값: direction `up`, distance 20px, triggerOnce, **threshold 0.15 + rootMargin `0px 0px -10% 0px`** (2026-08-21 `19bf5d9`로 0.5에서 변경, 이유는 §9) → duration·distance·방향은 유지 / 변경: ___
-  - 섹션별 현재: Title up · Skills left · Projects down(100px) · Contact down → 방향 통일 여부: ___
+  - 섹션별 현재(2026-12-05 코드): Title up · Posts 제목 down · Skills left · Projects 제목과 카드 단위 down(20px) · Contact down. Profile은 `ScrollFadeIn`이 아니라 스크롤 진행도(`ScrollPinAnimation`)로 좌우에서 들어온다 → 방향 통일 여부: ___
 - 글자 단위 stagger(`AnimatedLetters`): 0.03s 간격, 0.3s 딜레이 → 유지 / 변경: ___
 - `prefers-reduced-motion`: ___ (현재 미대응. 대응 시 Lenis 비활성 + framer 등장 생략)
 - 하지 않을 것: ___
@@ -183,11 +183,11 @@
 
 ## 6. 콘텐츠 & 톤
 
-- 단일 소스: 모든 문구는 `src/constants/Text.ts`의 `MESSAGE`. 컴포넌트 하드코딩 금지. (현재 잘 지켜지고 있음)
+- 단일 소스: 모든 문구는 `src/constants/Text.ts`의 `MESSAGE`, 이미지 대체 텍스트는 `ImageInfo.ts`. 컴포넌트 하드코딩 금지. 2026-12-05 코드에서 컴포넌트에 직접 적힌 것은 영문 섹션 제목 "Skills" "Projects" "Contacts"와 로고 대체 텍스트(`<이름> 로고`)뿐이다. 새 문구는 여기에 더하지 않는다
 - 말투: ___ (현재 "…입니다" / "…싶어요" 혼용)
 - 문장 길이: 한 문장 ___자 이하, 한 문단 ___문장 이하
 - 한·영 혼용:
-  - 메뉴 / 섹션 라벨: 영문 (현재 Profile · Skill · Project · Contact) → 단수/복수 통일: ___
+  - 메뉴 / 섹션 라벨: 영문 (현재 메뉴는 Profile · Skill · Project · Contact, 섹션 제목은 Posts · Skills · Projects · Contacts) → 단수/복수 통일: ___
   - 글 분류 메뉴: 영문 Study, Retrospective, Algorithm (2026-11-24, 사용자 선택). 분류 목록 페이지 제목은 한글(공부, 프로젝트 회고, 알고리즘). 글이 1편 이상인 분류만 메뉴에 보인다
   - 본문: 국문
   - 기술명: 영문 원어 (React, TypeScript …)
@@ -222,14 +222,15 @@
 | 프로필 카드 앞/뒤 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`) |
 | 배지 | `Skills/SkillBadge.tsx` | `bg-canvas text-ink rounded-lg shadow-lg` | — (현재 없음) | — | `bg-surface` 카드 **안**에 놓이므로 canvas로 한 단계 낮춰 구분 (2026-08-25) |
 | 탭 (카테고리) | `Skills/SkillCategory.tsx` | 컨테이너 `bg-surface rounded-full shadow-lg` · 활성 `bg-brand text-brand-ink` · 비활성 `bg-surface text-ink` | 비활성만 `bg-brand text-brand-ink` (200ms) | ___ (현재 없음. `li` + onClick이라 키보드 접근 자체가 안 됨 → §10) | 브랜드 면적 규칙(§2.3) 안 — pill 크기 (2026-08-25) |
-| 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
-| 섹션 제목 | 각 `pages/main/*/index.tsx` | `text-ink font-bold` (전 섹션 교체 완료, 크기는 §3.2에서) | — | — | |
+| 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu · ProfileBackInfo 모두 있음 (2026-12-05 코드 확인). ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
+| 섹션 제목 | 각 `pages/main/*/index.tsx` | 밝은 면 `text-ink font-bold`, 어두운 면(Contact) `text-night-ink font-bold`. 크기는 `text-4xl` + `lg:text-6xl`(Contact만 `md:text-6xl`), 확정값은 §3.2에서 | — | — | Skills · Projects · Contact는 제목 왼쪽에 lottie 아이콘(`LottieIcon`), Posts는 아이콘 없음 |
+| 모서리 문구 | `common/SideText.tsx` | `text-surface/70` + `mix-blend-difference`, lg 이상에서만 | — | — | 왼쪽 위, 오른쪽 아래 (§9 2026-11-26) |
 
 ---
 
 ## 8. 접근성 최소선
 
-- 대비: 본문 4.5:1, 큰 글자 3:1 — §2.1 토큰 조합은 2026-08-21 검사 통과(수치는 §2.1). 새 조합(예: `ink-muted` on `brand`)을 쓰려면 먼저 계산할 것
+- 대비: 본문 4.5:1, 큰 글자 3:1 — §2.1 토큰 조합은 2026-11-26 계산으로 통과(수치는 §2.1). 새 조합(예: `ink-muted` on `brand`)을 쓰려면 먼저 계산할 것
 - 키보드: 모든 링크 / 버튼에 `focus-visible` 스타일 → ___
 - 이미지 alt: 로고 / 아이콘 alt 규칙 → ___
 - reduced-motion: §5
@@ -263,6 +264,7 @@
 - [2026-11-26] 화면에 고정된 메뉴와 모서리 문구(Gnb, SideText)는 흰 글자 + `mix-blend-difference`로 둔다 — 스크롤하면 어두운 섹션과 밝은 섹션 위를 번갈아 지나가서, 한 가지 글자색으로는 한쪽에서 안 보인다. 이 방식에서는 hover에 색을 쓸 수 없어(색이 뒤집힌다) 굵기와 밑줄로만 표시한다
 - [2026-11-26] 첫 화면 제목에서 강조할 낱말은 `Text.ts`의 `TITLE_HIGHLIGHTS`에 두고 `accent`로 칠한다 — 모바일 문구는 "프론트엔드"와 "개발자" 사이에서 줄이 바뀌어 낱말 단위로 지정해야 양쪽 문구에 같이 걸린다
 - [2026-11-26] 밝은 면의 보조 글자는 팔레트 밖 회색을 더하지 않고 `ink`의 70% 불투명도(`#161a1db3`)로 둔다 — 팔레트의 회색 두 개는 밝은 바닥에서 대비가 2.1 이하다
+- [2026-12-05] 섹션 제목 옆 lottie 아이콘(Skills · Projects · Contact, `LottieIcon`)은 반복 재생을 그대로 둔다. §1의 무한 반복 금지에서 이 3개만 예외이고 더 늘리지 않는다 — 이미 배포된 최신판의 모습을 기준으로 삼기로 했다 (사용자 결정). 플레이어는 뷰포트 근처에서 따로 불러와 첫 로드에 들어가지 않는다
 -
 
 ---
@@ -271,7 +273,7 @@
 
 - ~~`focus:shadow-outline` 무효 → 폼 포커스 표시 없음~~ — **닫힘 (`103f90b`)**: `focus-visible:ring-2 ring-brand`(버튼은 `ring-offset-2`)로 복구. 나머지 링크·버튼(Gnb · Quickmenu · ProjectCard 아이콘 링크)의 focus-visible은 §7에 빈칸으로 남아 있음 → §8 키보드 항목 정할 때 일괄.
 - ~~`body { color: #fff }` 전역값~~ — **닫힘 (`dfeeac2`)**: `color: var(--color-ink)`로 전환. 흰색 상속에 기대는 텍스트가 없음을 Profile·Skills 전부 확인(ProfileBack은 ProfileCard 뒷면의 `text-ink`를 상속). 어두운 면은 명시적으로 `text-surface`.
-- 섹션 `id`(profile / skill / project / contact)와 메뉴 라벨 단·복수 통일 여부 (§6)
+- 섹션 `id`(profile / posts / skill / project / contact)와 메뉴 라벨 단·복수 통일 여부 (§6). 섹션 제목은 복수(Skills · Projects · Contacts), 메뉴와 id는 단수다
 - ~~모바일에서 Projects 섹션이 안 나타나는 이슈~~ — **닫힘 (2025-11-18 ~ 2026-08-21).** 원인은 `ScrollFadeIn`의 `useInView threshold 0.5`(뷰포트 2배 길이 섹션에서 영원히 불충족). `threshold 0.15` + `rootMargin`으로 수정(`19bf5d9`), 실제 폰에서 표시 확인. 규칙은 §9로 이관.
 - `h-screen`/`min-h-screen`의 모바일 주소창 100vh 문제 → `100dvh` 전환 여부 (Title·Skills·Contact·ScrollPinAnimation 4곳). §4 레이아웃 토큰 정할 때 결정.
 - `prefers-reduced-motion` 미대응 (§5). 등장 애니메이션을 래퍼 단위에서 카드 단위로 바꿀 때 같이.
