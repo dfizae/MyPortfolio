@@ -52,10 +52,10 @@ metadata:
 ## 8. 검증
 
 ```bash
-npm run lint
-npx vitest run
-npm run tokens:check
-npm run build
+pnpm run lint
+pnpm exec vitest run
+pnpm run tokens:check
+pnpm run build
 ```
 
 빌드 뒤 HTML과 메타를 확인한다. `<경로>`는 앞의 `/`를 뺀 주소다.
@@ -66,7 +66,7 @@ grep -o '<title>[^<]*</title>' build/client/<경로>/index.html
 grep -o '<meta property="og:[a-z]*" content="[^"]*"' build/client/<경로>/index.html
 ```
 
-- 로컬 `npm run preview`로 열 때는 주소 끝에 `/`를 붙인다(`CLAUDE.md` "명령").
+- 로컬 `pnpm run preview`로 열 때는 주소 끝에 `/`를 붙인다(`CLAUDE.md` "명령").
 - Vercel 미리보기 배포는 푸시한 뒤에만 볼 수 있다. 직접 보지 못했으면 보고에 `TBD`로 남긴다.
 
 ## 9. 보고

@@ -26,3 +26,12 @@ class MockIntersectionObserver {
 }
 
 vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+
+// jsdom에는 ResizeObserver가 없다. 크기를 재는 컴포넌트(첫 화면 렌즈)가 테스트에서 그려지도록 빈 구현을 둔다.
+class MockResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+vi.stubGlobal('ResizeObserver', MockResizeObserver);

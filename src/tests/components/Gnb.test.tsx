@@ -1,7 +1,18 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import Gnb from '../../components/common/Gnb';
+import { MESSAGE } from '../../constants/Text';
+import { IMAGE_INFO } from '../../constants/ImageInfo';
+import { LINK } from '../../constants/HyperLink';
+
+function renderGnb(props: Parameters<typeof Gnb>[0]) {
+  return render(
+    <MemoryRouter>
+      <Gnb {...props} />
+    </MemoryRouter>
+  );
+}
 
 describe('Gnb 컴포넌트 테스트', () => {
 
@@ -10,7 +21,7 @@ describe('Gnb 컴포넌트 테스트', () => {
     const testMenus = ['Profile', 'Skixll', 'Project', 'Contact'];
 
     // When
-    render(<Gnb menus={testMenus} />);
+    renderGnb({ menus: testMenus });
 
     // Then
     testMenus.forEach((menuName) => {
@@ -25,29 +36,69 @@ describe('Gnb 컴포넌트 테스트', () => {
   });
 
   it('글 분류가 없으면 구분선과 분류 링크를 그리지 않는다.', () => {
-    const { container } = render(<Gnb menus={['Profile']} />);
-    expect(container.querySelectorAll('li')).toHaveLength(1);
+    renderGnb({ menus: ['Profile'] });
+    const nav = screen.getByRole('navigation', { name: MESSAGE.NAV_LABEL });
+    expect(within(nav).getAllByRole('listitem')).toHaveLength(1);
   });
 
   it('글 분류는 구분선 뒤에 분류 목록 주소로 이어지고, 홈 밖에서는 섹션 메뉴가 홈의 위치로 간다.', () => {
-    render(
-      <MemoryRouter>
-        <Gnb
-          menus={['Profile', 'Contact']}
-          anchorPrefix="/"
-          categories={[{ path: '/retrospect', label: 'Retrospective' }, { path: '/study', label: 'Study' }]}
-        />
-      </MemoryRouter>
-    );
+    renderGnb({
+      menus: ['Profile', 'Contact'],
+      anchorPrefix: '/',
+      categories: [{ path: '/retrospect', label: 'Retrospective' }, { path: '/study', label: 'Study' }],
+    });
 
     expect(screen.getByText('Profile').closest('a')).toHaveAttribute('href', '/#profile');
     expect(screen.getByText('Retrospective').closest('a')).toHaveAttribute('href', '/retrospect');
     expect(screen.getByText('Study').closest('a')).toHaveAttribute('href', '/study');
 
-    const items = screen.getAllByRole('listitem', { hidden: true });
+    const nav = screen.getByRole('navigation', { name: MESSAGE.NAV_LABEL });
+    const items = within(nav).getAllByRole('listitem', { hidden: true });
     // 섹션 2개, 구분선 1개, 분류 2개 순서
     expect(items).toHaveLength(5);
     expect(items[2]).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('로고는 홈으로 가고, 외부 링크 세 개는 새 탭으로 열린다.', () => {
+    renderGnb({ menus: ['Profile'] });
+
+    expect(screen.getByText(MESSAGE.TITLE).closest('a')).toHaveAttribute('href', '/');
+
+    const externalLinks = [
+      [IMAGE_INFO.GITHUB_ALT, LINK.LINK_GITHUB],
+      [IMAGE_INFO.VELOG_ALT, LINK.LINK_VELOG],
+      [IMAGE_INFO.NBLOG_ALT, LINK.LINK_NBLOG],
+    ];
+    for (const [alt, href] of externalLinks) {
+      const link = screen.getByAltText(alt).closest('a');
+      expect(link).toHaveAttribute('href', href);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  it('메뉴 버튼을 누르면 펼친 메뉴가 열리고, 메뉴를 고르면 닫힌다.', () => {
+    // Given
+    renderGnb({ menus: ['Profile', 'Contact'] });
+    const openButton = screen.getByRole('button', { name: MESSAGE.MENU_OPEN });
+    expect(openButton).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+
+    // When
+    fireEvent.click(openButton);
+
+    // Then
+    const closeButton = screen.getByRole('button', { name: MESSAGE.MENU_CLOSE });
+    expect(closeButton).toHaveAttribute('aria-expanded', 'true');
+    const [, mobileMenu] = screen.getAllByRole('navigation');
+    const contactLink = within(mobileMenu).getByText('Contact');
+    expect(contactLink.closest('a')).toHaveAttribute('href', '#contact');
+
+    // When
+    fireEvent.click(contactLink);
+
+    // Then
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
   });
 
 });

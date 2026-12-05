@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* 하네스 문서(규칙·스킬과 그 미러)에 적힌 클래스 문자열로 쓰지 않는 유틸리티가 빌드 CSS에 생기지 않게 스캔에서 뺀다.
+   docs/ 는 아직 빼지 않았다 (DESIGN.md §10). */
+@source not "../../.agents";
+@source not "../../.claude";
+
 /* 디자인 토큰 — 단일 소스는 docs/DESIGN.md §2.1 (2026-11-26 팔레트 교체), §3.3 (블로그 글 본문, 2026-11-23).
    여기 값은 그 표를 그대로 옮긴 것. 새 색이 필요하면 DESIGN.md에 먼저 추가한다.
    밝은 면: bg-canvas · bg-surface · text-ink · text-ink-muted · bg-brand · bg-brand-hover · text-brand-ink · border-line · text-success
@@ -19,9 +24,61 @@
   --color-night-ink: #f5f3f4;    /* 어두운 면 글자 */
   --color-night-muted: #b1a7a6;  /* 어두운 면 보조 글자 */
   --color-accent: #e5383b;       /* night 위 강조 글자, 어두운 면 포커스 링 */
+  --color-code: #89e4a7;         /* 첫 화면 로고 원의 픽셀 글자 (로고 글자색) */
+  --color-code-line: #399b59;    /* 첫 화면 로고 원의 점선 테두리 (로고 점선색) */
+
+  /* 기술 칩 바탕 (DESIGN.md §2.1 기술 칩 색). 프로젝트 칩과 프로필 카드 기술 칩에 /30으로 연하게 쓴다 → bg-tech-react/30 */
+  --color-tech-react: #61dafb;
+  --color-tech-typescript: #3178c6;
+  --color-tech-javascript: #f7df1e;
+  --color-tech-html: #e34f26;
+  --color-tech-css: #1572b6;
+  --color-tech-vue: #4fc08d;
+  --color-tech-pinia: #ffd859;
+  --color-tech-tailwind: #44a8b3;
+  --color-tech-tanstack: #ff4154;
+  --color-tech-swiper: #6332f6;
+  --color-tech-kakao: #fee500;
+  --color-tech-docker: #2496ed;
+  --color-tech-jenkins: #d24939;
+  --color-tech-vite: #8877fe;
+  --color-tech-framer: #6706ff;
+  --color-tech-lenis: #ff98a2;
+  --color-tech-lottie: #00deb2;
+  --color-tech-jest: #c63d14;
+  --color-tech-testing-library: #fb4444;
+  --color-tech-vitest: #00ff74;
+  --color-tech-figma: #a259ff;
+  --color-tech-photoshop: #31a8ff;
+
+  --animate-ring: ring-turn 24s linear infinite;         /* 로고 원의 점선 테두리 (DESIGN.md §5) → animate-ring */
+  --animate-marquee: marquee-slide 28s linear infinite;  /* 첫 화면 아래 띠 → animate-marquee */
+  --animate-flicker: neon-flicker 5s linear infinite;      /* 로고 원의 제목 글자 깜빡임 → animate-flicker */
+  --animate-glint: letter-glint 3s linear infinite;        /* 첫 화면 부제목 글자가 차례로 밝아졌다 돌아온다 → animate-glint */
+  --animate-flicker-alt: neon-flicker 7s linear infinite;  /* 로고 원의 윗줄 깜빡임 (주기를 달리해 따로 깜빡인다) → animate-flicker-alt */
 
   --leading-article: 1.8;      /* 블로그 글 본문 줄 간격 → leading-article */
   --container-article: 65ch;   /* 블로그 글 본문 줄 길이 → max-w-article */
+}
+
+/* @theme의 --animate-* 가 쓰는 키프레임. 띠는 같은 묶음 둘을 이어 붙였으므로 절반만 옮기면 이어진다. */
+@keyframes ring-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes marquee-slide {
+  to { transform: translateX(-50%); }
+}
+/* 글자 반짝임: 밝은 글자색으로 올라가 1초쯤 머물다 원래 색으로 돌아온다. 원래 색은 바깥 요소에서 물려받는다. 강조한 낱말에는 걸지 않는다. */
+@keyframes letter-glint {
+  0%, 45%, 100% { color: inherit; }
+  5%, 35% { color: var(--color-night-ink); }
+}
+/* 네온 글자의 깜빡임: 대부분 켜져 있다가 짧게 어두워진다. 한 주기에 세 번, 1초 안에는 두 번까지만 어두워진다 (DESIGN.md §5). */
+@keyframes neon-flicker {
+  0%, 39%, 41%, 87%, 89%, 91%, 93%, 100% { opacity: 1; }
+  40% { opacity: 0.55; }
+  88% { opacity: 0.35; }
+  92% { opacity: 0.6; }
 }
 
 /* Paperlogy 폰트 */
@@ -86,6 +143,14 @@
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
     font-weight: 900;
     font-display: swap;
+}
+
+/* lg 이상에서는 기준 글자 크기를 줄여 화면 전체를 90% 비율로 그린다. 크기와 간격이 모두 rem이라 같이 작아진다.
+   lg 미만은 본문이 16px 아래로 내려가지 않게 그대로 둔다 (DESIGN.md §4, §9 2026-12-01). */
+html {
+  @variant lg {
+    font-size: 90%;
+  }
 }
 
 /* 공통 클래스 */

@@ -12,8 +12,9 @@ paths:
 
 - 값과 의도의 단일 소스는 `docs/DESIGN.md`다. 이 규칙에는 값을 적지 않는다. UI를 만들거나 고치기 전에 DESIGN.md에서 해당 절(§2 색, §3 글자, §4 간격, §5 모션, §7 컴포넌트, §9 쌓인 규칙)을 읽는다.
 - 금지 대상과 값을 더하는 순서는 `CLAUDE.md` "디자인 규칙"을 따른다. DESIGN.md의 `___` 빈칸이 필요하면 채우지 말고 묻는다.
-- `npm run tokens:check`가 Tailwind 기본 팔레트, white·black 색 유틸리티, 대괄호 임의 값 안의 색(hex, `rgb()` 등)과 단위가 붙은 수(px, rem, %, vh, ms 등), 문자열로 쓴 색, 인라인 `style={{ }}`의 고정 크기를 잡는다. 편집 직후 훅이 같은 검사를 그 파일에 돌린다.
+- `pnpm run tokens:check`가 Tailwind 기본 팔레트, white·black 색 유틸리티, 대괄호 임의 값 안의 색(hex, `rgb()` 등)과 단위가 붙은 수(px, rem, %, vh, ms 등), 문자열로 쓴 색, 인라인 `style={{ }}`의 고정 크기를 잡는다. 편집 직후 훅이 같은 검사를 그 파일에 돌린다.
 - `scripts/token-allowlist.json`은 하네스를 들일 때 이미 있던 예외만 담는다. 새 위반을 목록에 넣어 통과시키지 않는다.
+- `pnpm run design:check`는 빌드된 페이지(`pnpm run build` 뒤)에서 겹친 카드, 좁은 패딩, 낮은 대비 같은 디자인 안티패턴을 찾는다. `scripts/design-baseline.json`은 검사기를 들일 때 이미 나오던 발견만 담는다. 새 발견을 목록에 넣어 통과시키지 않는다. DESIGN.md에 이유와 함께 정한 것과 부딪히는 발견, 검사기가 잘못 짚는 유형(`docs/harness.md` "자동 검사"의 디자인 검사 항목: `py-*` 여백, `mix-blend-difference` 글자, 압축된 js·css)에 해당하는 발견은 고치지 말고 근거와 함께 보고한다. 사용자가 확인하면 원인을 적어 기준 목록에 넣는다.
 - `@theme`을 바꾸려면 DESIGN.md에 같은 이름과 값을 먼저 적는다. `tokens:check`가 두 파일이 맞는지 본다.
 - 인라인 `style`은 측정값, 애니메이션 값처럼 클래스로 나타낼 수 없는 동적 값에만 쓴다.
 - 반응형은 `md:` `lg:` 두 단계만 쓴다(DESIGN.md §4).
@@ -34,3 +35,4 @@ paths:
 - 현재 페이지 링크에는 `aria-current`가 붙어야 한다(`NavLink`가 붙인다).
 - 성공과 오류를 색만으로 알리지 않고 문구를 함께 둔다.
 - 새 색 조합은 대비를 먼저 계산한다(DESIGN.md §8).
+- 화면을 만들거나 고친 뒤의 마무리 점검은 `web-design-guidelines` 스킬로 한다.

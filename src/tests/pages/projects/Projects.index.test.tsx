@@ -23,7 +23,10 @@ describe('Projects 페이지 통합 테스트', () => {
     // 2. AnimatedLetters'의 aria-label을 찾는다.
     expect(screen.getByLabelText('Projects')).toBeInTheDocument();
 
-    // 3. 앱·웹 프로젝트 카드(KeyFin, 냉큼, 방방봐)가 나오는지 확인
+    // 3. 세로 카드 목록(lg 미만)에 앱·웹 프로젝트(여기록, KeyFin, 냉큼, 방방봐)가 나오는지 확인
+    // 책(lg 이상)에는 지금 펼침만 그려져서, 첫 프로젝트 여기록만 책과 목록 양쪽에 잡힌다.
+    // 화면 너비에 따라 한쪽만 보이게 하는 것은 CSS라서 테스트에서는 둘 다 잡힌다.
+    expect(screen.getAllByText('여기록')).toHaveLength(2);
     expect(screen.getByText('KeyFin')).toBeInTheDocument();
     expect(screen.getByText('냉큼')).toBeInTheDocument();
     expect(screen.getByText('방방봐')).toBeInTheDocument();

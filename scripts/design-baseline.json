@@ -1,0 +1,65 @@
+{
+  "$description": "scripts/check-design.cjs가 통과시키는 기존 발견. 검사기(impeccable)를 들인 2026-11-30에 build/client에서 이미 나오던 것만 담는다. 새 발견을 여기에 넣어 통과시키지 않는다. 더 이상 나오지 않는 항목은 검사가 지우라고 알린다.",
+  "known": [
+    {
+      "rule": "border-accent-on-rounded",
+      "snippet": "border-b-2",
+      "why": "오탐. 한 줄로 압축된 빌드 js·css에서 정규식이 border-b-2와 rounded를 한 요소로 본 것이다. src를 직접 훑으면 나오지 않는다. 실제로는 제목 아래 2px 구분선 3곳(ProfileBackInfo, ProjectCard, PostArticle)이고 둥근 요소에 붙은 것은 없다(2026-11-30 확인)"
+    },
+    {
+      "rule": "gray-on-color",
+      "snippet": "text-slate-50 on bg-indigo-200",
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+    },
+    {
+      "rule": "gray-on-color",
+      "snippet": "text-slate-100 on bg-indigo-200",
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+    },
+    {
+      "rule": "gray-on-color",
+      "snippet": "text-slate-600 on bg-indigo-200",
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+    },
+    {
+      "rule": "ai-color-palette",
+      "snippet": "text-indigo-900 on heading",
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<div> \"shadow-lg\": children flush against bg on top/bottom (no inset)",
+      "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위아래 여백을 0으로 본다. 같은 값을 padding-top/bottom으로 쓴 시험 HTML에서는 나오지 않았다(2026-11-30 확인). Profile 한마디 카드(Comment). 안쪽 문구에 py-8 md:py-10이 있다"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<div> \"bg-brand\": children flush against bg on top/bottom (no inset)",
+      "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위아래 여백을 0으로 본다. 같은 값을 padding-top/bottom으로 쓴 시험 HTML에서는 나오지 않았다(2026-11-30 확인). 경험 카드의 제목 pill(ProfileBackInfo). 실제 위아래 여백은 py-1(4px)이다"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<li> \"flex\": children flush against border-top on top (no inset)",
+      "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위아래 여백을 0으로 본다. 같은 값을 padding-top/bottom으로 쓴 시험 HTML에서는 나오지 않았다(2026-11-30 확인). 프로젝트 카드의 문제 해결 사례 항목(ProjectCard). 실제 위아래 여백은 py-2(8px)이다"
+    },
+    {
+      "rule": "nested-cards",
+      "snippet": "Card inside card (div)",
+      "why": "실제 구조이고 의도한 배치다. Profile 뒷면 카드 안의 경험 카드 3개(DESIGN.md §7), Skills 카드 안의 기술 배지(§7, §9 2026-08-25 면 깊이 규칙)"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<section> \"relative\": children flush against bg on bottom (no inset)",
+      "why": "오탐. 첫 화면 섹션(Title)의 맨 아래 자식이 특징 띠인데, 검사기가 띠의 padding-block(py-1.5)을 읽지 못해 글자가 섹션 바닥에 붙었다고 본다. 띠의 여백을 pt-·pb-로 바꿔 빌드하면 이 발견이 사라졌다(2026-11-30 확인, 코드는 py-*로 되돌림)"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<div> \"overflow-hidden\": children flush against border-top+bg on all sides (no inset)",
+      "why": "위아래는 오탐, 좌우는 의도한 모습. 첫 화면 특징 띠(Title의 TraitMarquee). 위아래는 검사기가 padding-block(py-1.5)을 읽지 못해서다 — pt-·pb-로 바꿔 빌드하면 right/left만 남았다(2026-11-30 확인). 좌우는 글자가 화면 끝을 지나 흐르는 띠라서 붙어 있다 (DESIGN.md §7 특징 띠)"
+    },
+    {
+      "rule": "cramped-padding",
+      "snippet": "<div> \"flex\": children flush against border-top on top (no inset)",
+      "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위 여백을 0으로 본다(같은 원인의 다른 항목은 2026-11-30 시험 HTML로 확인). 프로필 카드 아래 칸(교육·협업 경험, ProfileCard)의 border-t. 실제 위 여백은 py-8 md:py-10(32px, md 이상 40px)이다. 2026-12-01 사용자 확인 후 추가"
+    }
+  ]
+}

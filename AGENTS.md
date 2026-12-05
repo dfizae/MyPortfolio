@@ -17,9 +17,9 @@
   | 30 | TypeScript, 컨테이너·프레젠터, 파일 배치, 주석은 역할 한 줄과 "왜" |
   | 40 | 토큰·모션·접근성, `tokens:check`와 허용 목록 |
   | 50 | 오류 처리, 공개 사이트 개인정보, 환경 변수와 HTML 주입 |
-  | 60 | npm, 설정 변경 승인, Vitest 테스트 범위 |
+  | 60 | pnpm, 설정 변경 승인, Vitest 테스트 범위 |
 
-- `.claude/`의 `rules/`, `skills/`는 Claude Code용 미러다. `.agents/`를 고치고 `npm run harness:sync`로 미러를 갱신한다. `.claude/rules`, `.claude/skills`를 직접 고치지 않는다(편집 직후 훅이 `.agents/` 변경을 자동으로 동기화한다).
+- `.claude/`의 `rules/`, `skills/`는 Claude Code용 미러다. `.agents/`를 고치고 `pnpm run harness:sync`로 미러를 갱신한다. `.claude/rules`, `.claude/skills`를 직접 고치지 않는다(편집 직후 훅이 `.agents/` 변경을 자동으로 동기화한다).
 - 디자인 값과 의도의 단일 소스는 `docs/DESIGN.md`다. 규칙·스킬·이 파일에 디자인 값을 옮겨 적지 않는다.
 - 사용자 요청과 문서가 충돌하면 사용자 요청을 우선한다. 단, 공개 사이트 개인정보 규칙(DESIGN.md §9 2026-10-12)을 완화하는 요청은 위험을 먼저 알린 뒤 진행한다. 문서끼리 충돌하거나 필요한 문서를 읽을 수 없으면 임의로 판단하지 말고 그 사실을 보고한다.
 
@@ -32,6 +32,7 @@
 | `portfolio-ui-patterns` | 홈 섹션, 카드·칩, 위쪽 메뉴, 글 목록·상세, Contact 폼을 만들거나 고칠 때 |
 | `new-page-route` | 새 주소(페이지)나 글 분류를 더할 때 |
 | `post-check` | 사용자가 쓴 글을 배포 전에 점검할 때 (본문은 고치지 않는다) |
+| `web-design-guidelines` | UI 코드를 접근성·포커스·폼·모션 지침으로 점검할 때, 화면을 만들거나 고친 뒤 마무리 점검 |
 
 ## 작업 범위와 승인
 
@@ -49,10 +50,11 @@
 ## 완료와 보고
 
 - 코드를 바꾼 뒤에는 검증 명령을 실행한다. 기본은 `CLAUDE.md` "명령"의 기준(스타일·문구 → lint + 테스트, 레이아웃·의존성 → build까지)이고, 아래를 더한다.
-  - UI 코드나 `App.css`를 바꿨을 때: `npm run tokens:check`
-  - 라우트, `content/`, 빌드 설정을 바꿨을 때: `npm run build` 뒤 해당 주소의 `build/client/<경로>/index.html` 확인
-  - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`을 바꿨을 때: `npm run harness:check`
-- 검증 출력은 요약만 본다(`| tail`, 결과 줄). `tokens:check`와 `harness:check`는 통과하면 한 줄만 출력하고, 실패했을 때만 위반을 출력한다. 같은 문제를 두 번 고쳐도 풀리지 않으면 멈추고 보고한다.
+  - UI 코드나 `App.css`를 바꿨을 때: `pnpm run tokens:check`
+  - 화면의 마크업이나 레이아웃을 바꿨을 때: `pnpm run build` 뒤 `pnpm run design:check`
+  - 라우트, `content/`, 빌드 설정을 바꿨을 때: `pnpm run build` 뒤 해당 주소의 `build/client/<경로>/index.html` 확인
+  - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`을 바꿨을 때: `pnpm run harness:check`
+- 검증 출력은 요약만 본다(`| tail`, 결과 줄). `tokens:check`, `design:check`, `harness:check`는 통과하면 한 줄만 출력하고, 실패했을 때만 위반을 출력한다. 같은 문제를 두 번 고쳐도 풀리지 않으면 멈추고 보고한다.
 - 검증 명령을 실행하지 못했으면 성공했다고 쓰지 않고, 실행하지 못한 항목과 이유를 적는다.
-- 오류를 없애려고 ESLint, TypeScript, 테스트, 토큰 검사를 끄거나 완화하지 않는다. 테스트를 지우거나 검증 수준을 낮추지 않는다.
+- 오류를 없애려고 ESLint, TypeScript, 테스트, 토큰 검사, 디자인 검사를 끄거나 완화하지 않는다. 테스트를 지우거나 검증 수준을 낮추지 않는다.
 - 보고에는 코드나 실행 결과로 확인한 사실만 쓴다. 확인하지 못한 수치나 결과는 추정하지 않고 `TBD`로 둔다. UI 작업 보고에는 참조한 DESIGN.md 절과 `tokens:check` 결과를 넣는다.
