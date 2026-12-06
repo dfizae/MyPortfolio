@@ -11,5 +11,8 @@ export const IMAGE_INFO = Object.freeze({
     PROJECT_WEB_ALT: "웹사이트 아이콘",
     PROJECT_BLOG_ALT: "블로그 아이콘",
 
+    // ProjectBook 왼쪽 장의 화면 이미지. 앞에 프로젝트 이름, 뒤에 순번이 붙는다
+    PROJECT_SCREEN_ALT: "화면",
+
     PROFILE_ALT: "프로필 사진"
 });

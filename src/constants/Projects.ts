@@ -14,6 +14,7 @@ export type Project = {
   name: string;
   period: string;
   logo?: string;
+  screens?: string[];      // 책 왼쪽 장에 놓는 화면 이미지 경로. 없으면 그 자리에 로고를 둔다
   mainTitle: string;
   role?: string;           // 형태 · 인원 · 맡은 일 한 줄
   descriptions?: string[]; // 작업 포인트 (퍼블리싱 카드)
