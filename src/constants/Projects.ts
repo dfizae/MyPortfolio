@@ -15,6 +15,7 @@ export type Project = {
   period: string;
   logo?: string;
   screens?: string[];      // 책 왼쪽 장에 놓는 화면 이미지 경로. 없으면 그 자리에 로고를 둔다
+  screenLayout?: 'row' | 'stack'; // 화면을 놓는 방향. 세로 화면은 나란히(row, 기본), 가로 화면은 위아래로 쌓는다(stack)
   mainTitle: string;
   role?: string;           // 형태 · 인원 · 맡은 일 한 줄
   descriptions?: string[]; // 작업 포인트 (퍼블리싱 카드)
@@ -28,6 +29,7 @@ export type Project = {
 // React Native는 React, NativeWind는 Tailwind 아이콘을 같이 쓴다. WebRTC는 모니터 그림으로 대신한다 (DESIGN.md §9 2026-11-30).
 export type SkillBadge = { icon?: string; tint: string };
 const SKILL_ICON_DIR = '/images/icons/skills';
+const SCREEN_DIR = '/images/screens';
 export const SKILL_BADGES: Record<string, SkillBadge> = {
   'React': { icon: `${SKILL_ICON_DIR}/React.svg`, tint: 'bg-tech-react/30' },
   'React Native': { icon: `${SKILL_ICON_DIR}/React.svg`, tint: 'bg-tech-react/30' },
@@ -53,11 +55,13 @@ export const SKILL_BADGES: Record<string, SkillBadge> = {
 
 // 앱·웹 프로젝트 — 제출 PDF(2026-10-06) 2쪽과 같은 문장. 방방봐는 PDF 밖이라 git 기록(본인 커밋)으로 확인한 내용만
 // 여기록도 PDF 밖이다. 저장소 README와 git 기록으로 확인한 내용만 적었다 (DESIGN.md §9 2026-12-01)
+// 화면 이미지는 제출 PDF(Figma)의 캡처를 프로젝트마다 두 장씩 옮긴 것이다 (DESIGN.md §9 2026-12-11)
 export const mainProjects: Project[] = [
   {
     name: '여기록',
     period: '2026.10 - 2026.11',
     logo: '/images/icons/yeogirok-logo.png',
+    screens: [`${SCREEN_DIR}/yeogirok-1.webp`, `${SCREEN_DIR}/yeogirok-2.webp`], // 일정, 지도 탭
     mainTitle: "다른 여행자의 코스에서 가고 싶은 곳을 골라 일행과 일정을 짜고, 여행 뒤 사진과 영수증으로 여행기를 만드는 Android 앱",
     role: "React Native (Expo) · 6인 팀 · 프론트엔드와 인프라 담당",
     cases: [
@@ -73,6 +77,7 @@ export const mainProjects: Project[] = [
     name: 'KeyFin',
     period: '2026.08.20 - 2026.09.30',
     logo: '/images/icons/keyfin-logo.png',
+    screens: [`${SCREEN_DIR}/keyfin-1.webp`, `${SCREEN_DIR}/keyfin-2.webp`], // 홈(방과 캐릭터), 자산
     mainTitle: "이번 달 써도 되는 돈을 알려 주고, 내 방과 캐릭터로 소비 습관을 이어 가게 하는 금융 앱",
     role: "React Native (Expo) · 6인 팀에서 프론트엔드 설계·구현 담당",
     cases: [
@@ -88,6 +93,7 @@ export const mainProjects: Project[] = [
     name: '냉큼',
     period: '2026.06.01 - 2026.07.05',
     logo: '/images/icons/naengkeum-logo.png',
+    screens: [`${SCREEN_DIR}/naengkeum-1.webp`, `${SCREEN_DIR}/naengkeum-2.webp`], // 앱의 냉장고, 레시피
     mainTitle: "냉장고 속 식재료를 관리하고, 남은 재료로 만들 수 있는 레시피를 추천하는 서비스",
     role: "Vue 3 웹 → React Native 앱 포팅 · 2인 팀, 프론트엔드 · 앱 포팅 담당",
     cases: [
@@ -102,6 +108,8 @@ export const mainProjects: Project[] = [
     name: '방방봐',
     period: '2026.07.15 - 2026.08.09',
     logo: '/images/icons/bangbangbwa-logo.png',
+    screens: [`${SCREEN_DIR}/bangbangbwa-1.webp`, `${SCREEN_DIR}/bangbangbwa-2.webp`], // 랜딩, 매물 지도
+    screenLayout: 'stack',
     mainTitle: "공인중개사와 실시간 화상으로 매물을 확인하고, 체크리스트와 AI 리포트로 기록을 남기는 비대면 부동산 투어 웹 서비스",
     role: "React 웹 · 6인 팀(프론트엔드 3명) · 매물 지도, TURN 서버 구성, AI 프레임 전송, 체크리스트 연동 담당",
     cases: [

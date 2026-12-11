@@ -1,34 +1,33 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
-import { flushSync } from "react-dom";
-import { animate, frame, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Project } from "../../../constants/Projects";
 import { MESSAGE } from "../../../constants/Text";
 import { IMAGE_INFO } from "../../../constants/ImageInfo";
-import { getPeelPolygons, toClipPath } from "../../../utils/peel";
-import type { PeelCorner } from "../../../utils/peel";
 import ProjectMeta, { ProjectLinks, ProjectSkills } from "./ProjectMeta";
 
-// 한 장을 다 벗겨 내는 시간, 모서리를 살짝 들었다 놓는 시간(초), 커서를 올렸을 때 들리는 길이(px) (DESIGN.md §5 책장 벗기기).
-const PEEL_SECONDS = 0.7;
-const HINT_SECONDS = 0.2;
-const HINT_DISTANCE = 56;
+// 넘긴 뒤 새 펼침의 내용이 불투명해지는 시간(초) (DESIGN.md §5 프로젝트 책 넘기기).
+const FADE_SECONDS = 0.2;
 
-const PAGE_CLASS = "relative flex w-1/2 flex-col gap-4 bg-surface p-6 text-ink";
+// 장(종이)과 그 안의 내용. 넘겨도 종이는 그대로 있고 내용만 바뀐다.
+const PAGE_CLASS = "relative flex w-1/2 bg-surface p-6 text-ink";
+const PAGE_CONTENT_CLASS = "flex min-w-0 flex-1 flex-col gap-4";
 
-// 왼쪽 장: 프로젝트 화면을 놓는 자리. 화면 이미지가 아직 없는 프로젝트는 로고를 크게 둔다.
+// 왼쪽 장: 프로젝트 화면을 놓는 자리. 세로 화면은 나란히, 가로 화면은 위아래로 쌓는다.
+// 화면 이미지가 없는 프로젝트는 로고를 크게 둔다.
 function ScreenPage({ project }: { project: Project }) {
   const screens = project.screens ?? [];
+  const isStacked = project.screenLayout === "stack";
 
   return (
-    <div className="flex min-h-0 flex-1 items-center justify-center gap-4 rounded-2xl bg-canvas p-6">
+    <div className={`flex min-h-0 flex-1 items-center justify-center gap-4 rounded-2xl bg-canvas p-6 ${isStacked ? "flex-col" : ""}`}>
       {screens.map((screen, i) => (
         <img
           key={screen}
           src={screen}
           alt={`${project.name} ${IMAGE_INFO.PROJECT_SCREEN_ALT} ${i + 1}`}
           loading="lazy"
-          className="h-full min-w-0 flex-1 object-contain"
+          className={`flex-1 object-contain ${isStacked ? "min-h-0 w-full" : "h-full min-w-0"}`}
         />
       ))}
       {/* 같은 로고가 오른쪽 칸에 이름과 함께 있어 여기서는 장식으로 둔다. */}
@@ -143,121 +142,88 @@ function PublishingPage({ projects, withHeading = false }: { projects: Project[]
   );
 }
 
-type Spread = { key: string; left: ReactNode; right: ReactNode };
+// 진행 막대 칸의 색: 지금 펼침, 지나온 펼침, 남은 펼침 (DESIGN.md §7 프로젝트 책).
+const segmentColor = (index: number, currentIndex: number) => {
+  if (index === currentIndex) return "bg-brand";
+  return index < currentIndex ? "bg-ink" : "bg-line";
+};
+
+// label은 진행 막대에서 이 펼침으로 가는 버튼의 이름이다.
+type Spread = { key: string; label: string; left: ReactNode; right: ReactNode };
 
 // 펼침 한 장: 왼쪽 장, 오른쪽 장, 가운데 책등 선.
-function SpreadSheet({ spread }: { spread: Spread }) {
+// fadesIn이면 장의 내용이 불투명해지며 나타난다. 펼침마다 내용을 새로 만들어야 넘길 때마다 다시 나타난다.
+function SpreadSheet({ spread, fadesIn }: { spread: Spread; fadesIn: boolean }) {
+  const pages = [
+    { side: "left", content: spread.left },
+    { side: "right", content: spread.right },
+  ];
+
   return (
     <div className="absolute inset-0 flex">
-      <div className={PAGE_CLASS}>{spread.left}</div>
-      <div className={PAGE_CLASS}>{spread.right}</div>
+      {pages.map(({ side, content }) => (
+        <div key={side} className={PAGE_CLASS}>
+          <motion.div
+            key={spread.key}
+            initial={fadesIn ? { opacity: 0 } : false}
+            animate={{ opacity: 1 }}
+            transition={{ duration: FADE_SECONDS, ease: "easeOut" }}
+            className={PAGE_CONTENT_CLASS}
+          >
+            {content}
+          </motion.div>
+        </div>
+      ))}
       <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-line" />
     </div>
   );
 }
 
-// 지금 벗기고 있는 모서리와, 그 아래에서 드러날 펼침.
-type Peel = { corner: PeelCorner; target: number };
 type ProjectBookProps = { mainProjects: Project[]; publishingProjects: Project[] };
 
-// 프로젝트를 책처럼 넘겨 보는 묶음 (lg 이상). 펼침 하나에 프로젝트 하나(왼쪽 장은 화면, 오른쪽 장은 내용 칸), 마지막 펼침에 퍼블리싱 작업을 둔다.
-// 첫 프로젝트가 펼쳐진 채로 시작한다. 아래 모서리에 커서를 올리면 장이 살짝 벗겨지고, 누르면 대각선으로 다 벗겨지며
-// 그 아래의 펼침이 드러난다. 좌우 화살표 키로도 넘긴다 (DESIGN.md §7 프로젝트 책, §9 2026-11-30).
+// 프로젝트를 책처럼 펼쳐 보는 묶음 (lg 이상). 펼침 하나에 프로젝트 하나(왼쪽 장은 화면, 오른쪽 장은 내용 칸), 마지막 펼침에 퍼블리싱 작업을 둔다.
+// 첫 프로젝트가 펼쳐진 채로 시작한다. 책의 좌우 버튼과 좌우 화살표 키로 넘기고,
+// 책 오른쪽 위에 지금 위치를 진행 막대와 쪽수로 보여 준다. 막대의 칸을 누르면 그 펼침으로 바로 간다 (DESIGN.md §7 프로젝트 책, §9 2026-12-11).
 export default function ProjectBook({ mainProjects, publishingProjects }: ProjectBookProps) {
   const [spreadIndex, setSpreadIndex] = useState(0);
-  const [peel, setPeel] = useState<Peel | null>(null);
-  const bookRef = useRef<HTMLDivElement>(null);
-  const bookSize = useRef({ width: 0, height: 0 });
-  const peelCorner = useRef<PeelCorner>("right");
-  const isTurning = useRef(false);
+  // 한 번이라도 넘겼는지. 처음 그릴 때(빌드 때 만든 HTML 포함)는 내용이 바로 보여야 해서 넘긴 뒤에만 나타나는 효과를 건다.
+  const [hasTurned, setHasTurned] = useState(false);
   const reducesMotion = useReducedMotion();
-
-  // 모서리에서 접는 선까지의 거리(px). 0이면 붙어 있고, 책의 대각선 길이면 다 벗겨진 것이다.
-  const distance = useMotionValue(0);
-  const polygonsAt = (value: number) => getPeelPolygons(bookSize.current.width, bookSize.current.height, peelCorner.current, value);
-  // 벗기지 않을 때는 자르지 않는다. 책의 크기는 모서리를 건드릴 때 처음 재므로, 그 전에 다각형으로 자르면
-  // 크기 0짜리 다각형이 되어 펼침이 통째로 안 보인다.
-  const keptClip = useTransform(distance, (value) => (value <= 0 ? "none" : toClipPath(polygonsAt(value).kept)));
-  const flapClip = useTransform(distance, (value) => toClipPath(polygonsAt(value).flap));
 
   const publishingHalf = Math.ceil(publishingProjects.length / 2);
   const spreads: Spread[] = [
     ...mainProjects.map((project) => ({
       key: project.name,
+      label: project.name,
       left: <ScreenPage project={project} />,
       // 장을 넘기면 칸이 소개 면으로 돌아가도록 프로젝트마다 새로 만든다.
       right: <ProjectPanel key={project.name} project={project} />,
     })),
     {
       key: "publishing",
+      label: MESSAGE.PROJECT_PUBLISHING_TITLE,
       left: <PublishingPage projects={publishingProjects.slice(0, publishingHalf)} withHeading />,
       right: <PublishingPage projects={publishingProjects.slice(publishingHalf)} />,
     },
   ];
   const lastIndex = spreads.length - 1;
-  const targetOf = (corner: PeelCorner) => spreadIndex + (corner === "right" ? 1 : -1);
 
-  // 책의 크기를 재고 대각선 길이를 돌려준다. 벗겨지는 모양은 이 크기로 계산한다.
-  const measureDiagonal = () => {
-    const box = bookRef.current?.getBoundingClientRect();
-    bookSize.current = { width: box?.width ?? 0, height: box?.height ?? 0 };
-    return Math.hypot(bookSize.current.width, bookSize.current.height);
+  const goTo = (index: number) => {
+    setHasTurned(true);
+    setSpreadIndex(index);
   };
 
-  const liftCorner = (corner: PeelCorner) => {
-    if (reducesMotion || isTurning.current) return;
-    measureDiagonal();
-    peelCorner.current = corner;
-    setPeel({ corner, target: targetOf(corner) });
-    animate(distance, HINT_DISTANCE, { duration: HINT_SECONDS, ease: "easeOut" });
-  };
-
-  const dropCorner = () => {
-    if (isTurning.current) return;
-    animate(distance, 0, {
-      duration: HINT_SECONDS,
-      ease: "easeOut",
-      onComplete: () => {
-        if (!isTurning.current) setPeel(null);
-      },
-    });
-  };
-
-  const turn = (corner: PeelCorner) => {
-    const target = targetOf(corner);
-    if (target < 0 || target > lastIndex || isTurning.current) return;
-    const diagonal = measureDiagonal();
-    if (reducesMotion || diagonal === 0) {
-      distance.jump(0);
-      setSpreadIndex(target);
-      setPeel(null);
-      return;
-    }
-    // 다 벗겨진 뒤: 펼침을 먼저 바꾸고 거리를 되돌린다. 순서가 바뀌면 벗겨진 장이 한 순간 다시 보인다.
-    // 되돌린 거리는 다음 화면에서야 잘린 모양에 반영된다. 그때까지 새 펼침은 다 잘린 채라서,
-    // 아래에 깔린 펼침을 같이 걷으면 한 화면 동안 책이 비어 번쩍인다. 잘린 모양이 풀린 뒤에 걷는다.
-    const showTarget = () => {
-      flushSync(() => setSpreadIndex(target));
-      distance.jump(0);
-      frame.postRender(() => {
-        setPeel(null);
-        isTurning.current = false;
-      });
-    };
-    isTurning.current = true;
-    peelCorner.current = corner;
-    setPeel({ corner, target });
-    animate(distance, diagonal, { duration: PEEL_SECONDS, ease: "easeInOut", onComplete: showTarget });
-  };
+  // 첫 펼침과 마지막 펼침에서는 더 넘어가지 않는다.
+  const turn = (step: -1 | 1) => goTo(Math.min(Math.max(spreadIndex + step, 0), lastIndex));
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowRight") turn("right");
-    if (event.key === "ArrowLeft") turn("left");
+    if (event.key === "ArrowRight") turn(1);
+    if (event.key === "ArrowLeft") turn(-1);
   };
 
-  const corners: { corner: PeelCorner; label: string; sideClass: string }[] = [
-    { corner: "left", label: MESSAGE.PROJECT_BOOK_PREV, sideClass: "left-0 rounded-bl-2xl" },
-    { corner: "right", label: MESSAGE.PROJECT_BOOK_NEXT, sideClass: "right-0 rounded-br-2xl" },
+  const turnButtons: { step: -1 | 1; label: string; isAtEnd: boolean; sideClass: string; arrowPath: string }[] = [
+    { step: -1, label: MESSAGE.PROJECT_BOOK_PREV, isAtEnd: spreadIndex === 0, sideClass: "left-0 -translate-x-1/2", arrowPath: "M15 5l-7 7 7 7" },
+    { step: 1, label: MESSAGE.PROJECT_BOOK_NEXT, isAtEnd: spreadIndex === lastIndex, sideClass: "right-0 translate-x-1/2", arrowPath: "M9 5l7 7-7 7" },
   ];
 
   return (
@@ -267,50 +233,52 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
       onKeyDown={handleKeyDown}
       className="relative w-full max-w-5xl"
     >
-      {/* 지금 위치. 책의 오른쪽 위, 섹션 제목과 같은 줄에 둔다 (제목과 책 사이 40px + 제목 줄 48px의 가운데). */}
-      <p aria-live="polite" className="absolute bottom-full right-0 mb-13 text-ink-muted">
-        {spreadIndex + 1} / {spreads.length}
-      </p>
-
-      <div ref={bookRef} className="relative h-116 w-full overflow-hidden rounded-2xl shadow-lg">
-        {/* 벗겨지는 동안에만 아래에 깔리는 펼침 */}
-        {peel && (
-          <div inert aria-hidden="true">
-            <SpreadSheet spread={spreads[peel.target]} />
-          </div>
-        )}
-
-        {/* 지금 펼침. 벗겨진 만큼 잘려 보인다. */}
-        <motion.div style={{ clipPath: keptClip }} className="absolute inset-0">
-          <SpreadSheet spread={spreads[spreadIndex]} />
-        </motion.div>
-
-        {/* 접혀 넘어온 장의 뒷면 */}
-        {peel && (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 drop-shadow-lg">
-            <motion.div style={{ clipPath: flapClip }} className="absolute inset-0 bg-canvas" />
-          </div>
-        )}
-
-        {/* 넘길 수 있는 쪽의 아래 모서리. 평소에는 보이지 않고, 커서를 올리거나 포커스가 가면 장이 살짝 벗겨진다. */}
-        {corners
-          .filter(({ corner }) => targetOf(corner) >= 0 && targetOf(corner) <= lastIndex)
-          .map(({ corner, label, sideClass }) => (
-            <button
-              key={corner}
-              type="button"
-              aria-label={label}
-              onClick={() => turn(corner)}
-              onPointerEnter={(event: PointerEvent<HTMLButtonElement>) => {
-                if (event.pointerType === "mouse") liftCorner(corner);
-              }}
-              onPointerLeave={dropCorner}
-              onFocus={() => liftCorner(corner)}
-              onBlur={dropCorner}
-              className={`absolute bottom-0 z-10 size-16 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${sideClass}`}
-            />
+      {/* 지금 위치. 책의 오른쪽 위, 섹션 제목과 같은 줄에 둔다 (제목과 책 사이 40px + 제목 줄 48px의 가운데). 진행 막대, 그 오른쪽에 쪽수. */}
+      <div className="absolute bottom-full right-0 mb-13 flex items-center gap-4">
+        {/* 펼침마다 한 칸. 지나온 펼침은 채우고 지금 펼침은 brand로 칠한다. 칸을 누르면 그 펼침으로 간다. 칸이 얇아 누르는 영역만 키운다. */}
+        <ol className="flex gap-1.5">
+          {spreads.map((spread, i) => (
+            <li key={spread.key}>
+              <button
+                type="button"
+                aria-label={spread.label}
+                aria-current={i === spreadIndex ? "true" : undefined}
+                onClick={() => goTo(i)}
+                className="group flex h-6 cursor-pointer items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <span
+                  data-filled={i <= spreadIndex}
+                  className={`h-1.5 w-8 rounded-full transition-colors duration-200 group-hover:bg-brand motion-reduce:transition-none ${segmentColor(i, spreadIndex)}`}
+                />
+              </button>
+            </li>
           ))}
+        </ol>
+        <p aria-live="polite" className="tabular-nums text-ink-muted">
+          {spreadIndex + 1} / {spreads.length}
+        </p>
       </div>
+
+      {/* 지금 펼침만 그린다. */}
+      <div className="relative h-116 w-full overflow-hidden rounded-2xl shadow-lg">
+        <SpreadSheet spread={spreads[spreadIndex]} fadesIn={hasTurned && !reducesMotion} />
+      </div>
+
+      {/* 넘기는 버튼. 책의 좌우 가장자리에 반씩 걸친다. 넘길 수 없는 쪽은 없애지 않고 흐리게 둔다(포커스가 사라지지 않게). */}
+      {turnButtons.map(({ step, label, isAtEnd, sideClass, arrowPath }) => (
+        <button
+          key={step}
+          type="button"
+          aria-label={label}
+          aria-disabled={isAtEnd}
+          onClick={() => turn(step)}
+          className={`absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${sideClass} ${isAtEnd ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:text-brand"}`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2">
+            <path d={arrowPath} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      ))}
     </div>
   );
 }
