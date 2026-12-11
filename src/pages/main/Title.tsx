@@ -59,7 +59,7 @@ function TraitMarquee() {
                         {traits.map((trait, index) => (
                             <li key={index} className="flex items-center whitespace-nowrap">
                                 {trait}
-                                <span className="px-6 text-accent lg:px-10">*</span>
+                                <span className="px-6 text-accent lg:px-10">⛦</span>
                             </li>
                         ))}
                     </ul>
