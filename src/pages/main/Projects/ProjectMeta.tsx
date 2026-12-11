@@ -30,12 +30,13 @@ export function ProjectSkills({ project }: { project: Project }) {
 }
 
 // 프로젝트의 링크 아이콘. 값이 있는 링크가 없으면 아무것도 그리지 않는다.
+// 옆의 기술 칩이 자리를 다 써도 아이콘이 찌그러지지 않게 묶음이 줄어들지 않도록 둔다.
 export function ProjectLinks({ project }: { project: Project }) {
   const links = LINK_ICONS.filter(({ key }) => project.links[key]);
   if (links.length === 0) return null;
 
   return (
-    <ul className="flex gap-5 justify-end items-center">
+    <ul className="flex shrink-0 gap-5 justify-end items-center">
       {links.map(({ key, icon, alt }) => (
         <li key={key}>
           <a href={project.links[key]} target="_blank" rel="noopener noreferrer">
