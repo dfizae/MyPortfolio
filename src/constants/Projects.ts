@@ -108,7 +108,7 @@ export const mainProjects: Project[] = [
     name: '방방봐',
     period: '2026.07.15 - 2026.08.09',
     logo: '/images/icons/bangbangbwa-logo.png',
-    screens: [`${SCREEN_DIR}/bangbangbwa-1.webp`, `${SCREEN_DIR}/bangbangbwa-2.webp`], // 랜딩, 매물 지도
+    screens: [`${SCREEN_DIR}/bangbangbwa-1.webp`, `${SCREEN_DIR}/bangbangbwa-2.webp`], // 화상 투어, 매물 지도
     screenLayout: 'stack',
     mainTitle: "공인중개사와 실시간 화상으로 매물을 확인하고, 체크리스트와 AI 리포트로 기록을 남기는 비대면 부동산 투어 웹 서비스",
     role: "React 웹 · 6인 팀(프론트엔드 3명) · 매물 지도, TURN 서버 구성, AI 프레임 전송, 체크리스트 연동 담당",
