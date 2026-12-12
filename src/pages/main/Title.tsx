@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { MESSAGE } from "../../constants/Text";
 import { LOGO_MARK } from "../../constants/Logo";
 import AnimatedLetters from "../../components/common/AnimatedLetters";
@@ -69,7 +70,7 @@ function TraitMarquee() {
     );
 }
 
-// 첫 화면 (어두운 면): 점 격자 위에 로고 원, 부제목, 프로젝트 버튼. 맨 아래에 특징 띠.
+// 첫 화면 (어두운 면): 점 격자 위에 로고 원, 부제목, 블로그 버튼(전체 글 목록 /blog로 간다). 맨 아래에 특징 띠.
 // 위에 고정된 헤더 높이만큼 끌어올려 헤더와 합쳐 한 화면을 채운다 (DESIGN.md §7, §9 2026-11-30).
 export default function Title() {
     return (
@@ -95,12 +96,12 @@ export default function Title() {
                         className={`${SUBTITLE_CLASS} text-2xl`}
                     />
                 </div>
-                <a
-                    href="#project"
+                <Link
+                    to="/blog"
                     className="relative rounded-lg bg-brand px-6 py-3 font-bold text-brand-ink transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-night"
                 >
                     {MESSAGE.TITLE_CTA} <span aria-hidden="true">→</span>
-                </a>
+                </Link>
             </div>
             <TraitMarquee />
         </section>

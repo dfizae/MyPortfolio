@@ -9,6 +9,7 @@ export const MESSAGE = Object.freeze({
     POST_CATEGORY_STUDY: "공부",
     POST_CATEGORY_RETROSPECT: "프로젝트 회고",
     POST_CATEGORY_ALGORITHM: "알고리즘",
+    BLOG_TITLE: "블로그",
     POSTS_SECTION_TITLE: "Posts",
     POSTS_PINNED_TITLE: "대표 글",
     POSTS_RECENT_TITLE: "최근 글",
@@ -25,7 +26,7 @@ export const MESSAGE = Object.freeze({
     TITLE_SUB_MOBILE: "사용자가 불편한 곳을 꼼꼼히 찾는\n신입 프론트엔드 개발자 김재영",
     // 부제목에서 accent 색으로 강조할 낱말. 두 문구에 모두 들어 있어야 한다 (DESIGN.md §9 2026-11-30)
     TITLE_HIGHLIGHTS: ["프론트엔드", "개발자"],
-    TITLE_CTA: "프로젝트 보기",
+    TITLE_CTA: "블로그 가기",
     // 첫 화면 아래 띠에 흐르는 특징. 화면에는 대문자로 보인다
     TITLE_TRAITS: ["Build design pipeline", "React, TS, Tailwind", "Smooth UX"],
 

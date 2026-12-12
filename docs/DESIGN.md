@@ -229,7 +229,7 @@
 - 문장 길이: 한 문장 ___자 이하, 한 문단 ___문장 이하
 - 한·영 혼용:
   - 메뉴 / 섹션 라벨: 영문 (현재 Profile · Project · Contact. Skill은 2026-12-01 Profile로 합침) → 단수/복수 통일: ___
-  - 글 분류 메뉴: 영문 Study, Retrospective, Algorithm (2026-11-24, 사용자 선택). 분류 목록 페이지 제목은 한글(공부, 프로젝트 회고, 알고리즘). 글이 1편 이상인 분류만 메뉴에 보인다
+  - 글 분류 메뉴: 영문 Study, Retrospective, Algorithm (2026-11-24, 사용자 선택). 분류 목록 페이지 제목은 한글(공부, 프로젝트 회고, 알고리즘). 전체 글 목록(`/blog`)의 제목도 한글 "블로그"다(2026-12-12). 글이 1편 이상인 분류만 메뉴에 보인다
   - 본문: 국문
   - 기술명: 영문 원어 (React, TypeScript …)
 - 이모지: 쓰지 않음 (2026-10-12 결정. Profile 정보 라벨의 이모지 제거)
@@ -267,7 +267,7 @@
 | 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink overflow-hidden` · 배경 `public/images/pics/logo-code.webp`(로고의 코드 화면) `opacity-30` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 글자 `fill-code` (h1, 로고의 좌표 그대로) | 원에 커서를 올리면 배경이 `opacity-100` (200ms) | — | 로고(`MainLogo.svg`)를 그대로 옮긴 것. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다. 글자의 빛 번짐은 로고 그대로 SVG 필터로 둔다. 글자는 네온 사인처럼 가끔 깜빡인다(`motion-safe:animate-flicker`, 윗줄은 `-alt`) (2026-11-30) |
 | 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
 | 특징 띠 | `main/Title.tsx` | `bg-ink border-t border-night-muted/30 py-1.5` · 글자 `text-sm lg:text-base font-extrabold uppercase text-night-ink`(2026-11-30 사용자 요청으로 띠 높이를 절반으로 줄임) · 구분 기호 `⛦` `text-accent`(2026-12-11, 그 전에는 `*`) | — | — | `motion-safe:animate-marquee`. 문구는 `Text.ts`의 `TITLE_TRAITS`. 흐르는 되풀이는 `aria-hidden`, 읽는 내용은 `sr-only`로 한 번 (2026-11-30) |
-| 첫 화면 버튼 | `main/Title.tsx` | 버튼(primary)과 같은 `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-night` | Projects 섹션(`#project`)으로 가는 링크 (2026-11-30) |
+| 첫 화면 버튼 | `main/Title.tsx` | 버튼(primary)과 같은 `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-night` | 전체 글 목록(`/blog`)으로 가는 링크(`Link`), 문구 "블로그 가기" (2026-12-12. 그 전에는 Projects 섹션 `#project`로 가는 "프로젝트 보기", 2026-11-30) |
 | 프로젝트 책 | `Projects/ProjectBook.tsx` | lg 이상에서만. 섹션은 `lg:min-h-screen`에 가운데 정렬, 섹션 제목은 lg에서 `text-5xl` · 아이콘 `size-12`, 제목과 책 사이 40px(`lg:gap-10`). 책 `h-116 max-w-5xl rounded-2xl shadow-lg overflow-hidden` · 장 `bg-surface text-ink p-6` · 책등 선 `w-px bg-line` · 쪽수 `text-ink-muted tabular-nums`(책 오른쪽 위, 섹션 제목과 같은 줄) · 진행 막대(쪽수 바로 왼쪽, `gap-4`): 펼침 수만큼 칸 `h-1.5 w-8 rounded-full`을 `gap-1.5`로 놓고 지금 펼침은 `bg-brand`, 지나온 펼침은 `bg-ink`, 나머지는 `bg-line`. 칸마다 버튼(누르는 영역 높이 `h-6`, 이름은 그 펼침의 프로젝트 이름, 지금 펼침에 `aria-current`)이라 누르면 그 펼침으로 간다 · 넘기는 버튼: 책의 좌우 가장자리 가운데에 반씩 걸친 `size-10 rounded-full bg-surface text-ink shadow-lg`, 화살표 `size-5` (2026-12-11) | 넘기는 버튼 `text-brand` · 진행 막대의 칸 `bg-brand` | 넘기는 버튼 · 진행 막대의 칸 `focus-visible:ring-2 ring-brand` | 펼침 하나에 프로젝트 하나. 왼쪽 장은 화면을 놓는 자리(`bg-canvas rounded-2xl p-6`, `Projects.ts`의 `screens` 이미지를 나란히 놓고, 가로로 긴 화면은 `screenLayout: "stack"`으로 위아래로 쌓는다. 없으면 로고 `size-24 rounded-2xl`). 오른쪽 장은 칸 하나: 위에 이름·로고, 그 아래 줄에 기간과 링크, 그 아래에 소개 면(한 줄 소개·맡은 일·기술)과 사례 면(문제 해결 사례)을 겹쳐 두고 커서를 올리거나 칸을 누르면 사례 면으로 바뀐다(§5). 칸 전체가 버튼(`aria-pressed`는 눌러서 고정했는지, 포커스 `focus-visible:ring-2 ring-inset ring-brand`)이고 링크만 그 위에서 따로 눌린다. 링크는 면이 바뀌어도 보이도록 기간 줄 오른쪽에 둔다. 장을 넘기면 칸은 소개 면으로 돌아간다 (2026-12-06). 마지막 펼침은 퍼블리싱 4종(양쪽 장에 두 건씩, 같은 줄에 맞춘다). 첫 프로젝트가 펼쳐진 채로 시작한다. 지금 펼침만 그린다. 좌우 버튼과 좌우 화살표 키로 넘기고, 진행 막대의 칸을 누르면 그 펼침으로 바로 간다(§5). 넘길 수 없는 쪽 버튼은 `aria-disabled`에 `opacity-60 cursor-not-allowed`로 둔다 (2026-12-11). lg 미만은 기존 세로 카드 목록 그대로 (2026-11-30) |
 | 섹션 제목 | 각 `pages/main/*/index.tsx` | `text-ink font-bold` (전 섹션 교체 완료, 크기는 §3.2에서) | — | — | |
 
@@ -340,6 +340,7 @@
 - [2026-12-11] 첫 화면 특징 띠의 구분 기호를 `*`에서 `⛦`로 바꾼다(사용자 요청). 사이트 글꼴(Paperozi)에 없는 글자라 기기의 기호 글꼴로 그려진다 — 그 글자가 없는 기기에서는 빈 네모로 보일 수 있다. 띠는 장식(`aria-hidden`)이라 읽는 내용은 달라지지 않는다
 - [2026-12-12] 방방봐의 왼쪽 장은 화상 투어와 매물 지도를 놓는다(사용자 결정 — WebRTC가 이 프로젝트의 핵심이라 실시간 1:1 화상 화면을 보여 준다). 랜딩 캡처를 화상 투어로 바꿨다. 2026-12-11의 "사람이 나오는 캡처(화상 투어, 채팅)는 싣지 않는다"를 화상 투어에 한해 대체한다 — 싣는 캡처는 얼굴을 흐리게 가린 것이다. 채팅 캡처는 그대로 싣지 않는다. 나머지 세 프로젝트의 화면은 2026-12-11 그대로다
 - [2026-12-12] Profile 섹션은 lg 이상에서 한 화면에 들어오게 한다(사용자 요청, 세 가지 배치안 중 "세 칸 한 줄"을 고름). 따로 놓던 한마디 카드를 프로필 카드 맨 위 줄로 옮기고, 그 아래에 사진·기본 정보 / 방향·기술 스택 / 교육·협업 경험을 세 칸으로 나란히 놓는다. 2026-12-01의 "구분선 아래에 교육·협업 경험"을 lg 이상에서 대체한다(md는 그대로). 내용은 하나도 숨기지 않는다 — 탭이나 전환으로 줄이는 안은 2026-12-01에 탭을 없앤 이유(한 번에 하나만 보인다)와 부딪혀 고르지 않았다. 경험 카드는 오른쪽 칸에 얇게 세로로 쌓고, 제목 pill을 왼쪽에 붙이고 링크 아이콘을 기간 줄로 옮겼다. 고치기 전 섹션 높이는 1024×647 창에서 1,241px였다. 고친 뒤 카드 높이는 화면 너비 1100px 이상에서 534px, 1024px에서 566px이고, 헤더(59px) 아래 높이가 588px(창 높이 647px)이면 섹션 위 여백 22px까지 들어간다
+- [2026-12-12] 첫 화면 버튼을 "프로젝트 보기"(`#project`)에서 "블로그 가기"(`/blog`)로 바꾼다(사용자 결정). `/blog`는 분류를 가리지 않고 모든 글을 최근 날짜 순으로 보여 주는 새 주소이고, 분류 목록 화면(`CategoryPage`)을 그대로 쓴다. 분류 탭과 태그 필터는 넣지 않았다. 헤더 메뉴에는 더하지 않았다. 프로젝트로 가는 길은 헤더의 Project 메뉴다
 -
 
 ---

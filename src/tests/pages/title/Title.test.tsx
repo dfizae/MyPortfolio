@@ -1,7 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { MemoryRouter } from 'react-router';
 import Title from '../../../pages/main/Title';
 import { MESSAGE } from '../../../constants/Text';
+
+// 블로그 버튼이 라우터 링크(Link)라 라우터 안에서 그린다.
+const renderTitle = () => render(<MemoryRouter><Title /></MemoryRouter>);
 
 describe('Title 컴포넌트 테스트', () => {
 
@@ -12,7 +16,7 @@ describe('Title 컴포넌트 테스트', () => {
 
   it('제목(h1)과 부제목(모바일, 데스크톱 문구)을 렌더링해야 한다.', () => {
     // Given, When
-    render(<Title />);
+    renderTitle();
 
     // Then
     // 모바일 문구는 줄바꿈만 다르다. 공백을 합치지 않고 비교해야 두 문구가 구분된다.
@@ -36,7 +40,7 @@ describe('Title 컴포넌트 테스트', () => {
 
   it('부제목 글자는 왼쪽부터 차례로 밝아지도록 뒤로 갈수록 늦게 시작해야 한다.', () => {
     // Given, When
-    render(<Title />);
+    renderTitle();
 
     // Then
     const subtitle = screen.getByLabelText(MESSAGE.TITLE_SUB_DESKTOP, { collapseWhitespace: false });
@@ -50,17 +54,17 @@ describe('Title 컴포넌트 테스트', () => {
     highlightedLetters.forEach((letter) => expect(letter.querySelector('span')).toBeNull());
   });
 
-  it('프로젝트 버튼은 Projects 섹션으로 가는 링크여야 한다.', () => {
+  it('블로그 버튼은 전체 글 목록(/blog)으로 가는 링크여야 한다.', () => {
     // Given, When
-    render(<Title />);
+    renderTitle();
 
     // Then
-    expect(screen.getByRole('link', { name: MESSAGE.TITLE_CTA })).toHaveAttribute('href', '#project');
+    expect(screen.getByRole('link', { name: MESSAGE.TITLE_CTA })).toHaveAttribute('href', '/blog');
   });
 
   it('띠의 특징은 읽는 내용으로 한 번만 두고, 흐르는 되풀이는 보조 기술에서 숨겨야 한다.', () => {
     // Given, When
-    const { container } = render(<Title />);
+    const { container } = renderTitle();
 
     // Then
     expect(screen.getByText(MESSAGE.TITLE_TRAITS.join(', '))).toBeInTheDocument();
