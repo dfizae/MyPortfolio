@@ -28,23 +28,8 @@
     },
     {
       "rule": "cramped-padding",
-      "snippet": "<div> \"shadow-lg\": children flush against bg on top/bottom (no inset)",
-      "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위아래 여백을 0으로 본다. 같은 값을 padding-top/bottom으로 쓴 시험 HTML에서는 나오지 않았다(2026-11-30 확인). Profile 한마디 카드(Comment). 안쪽 문구에 py-8 md:py-10이 있다"
-    },
-    {
-      "rule": "cramped-padding",
-      "snippet": "<div> \"bg-brand\": children flush against bg on top/bottom (no inset)",
-      "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위아래 여백을 0으로 본다. 같은 값을 padding-top/bottom으로 쓴 시험 HTML에서는 나오지 않았다(2026-11-30 확인). 경험 카드의 제목 pill(ProfileBackInfo). 실제 위아래 여백은 py-1(4px)이다"
-    },
-    {
-      "rule": "cramped-padding",
       "snippet": "<li> \"flex\": children flush against border-top on top (no inset)",
       "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위아래 여백을 0으로 본다. 같은 값을 padding-top/bottom으로 쓴 시험 HTML에서는 나오지 않았다(2026-11-30 확인). 프로젝트 카드의 문제 해결 사례 항목(ProjectCard). 실제 위아래 여백은 py-2(8px)이다"
-    },
-    {
-      "rule": "nested-cards",
-      "snippet": "Card inside card (div)",
-      "why": "실제 구조이고 의도한 배치다. Profile 뒷면 카드 안의 경험 카드 3개(DESIGN.md §7), Skills 카드 안의 기술 배지(§7, §9 2026-08-25 면 깊이 규칙)"
     },
     {
       "rule": "cramped-padding",
@@ -55,11 +40,6 @@
       "rule": "cramped-padding",
       "snippet": "<div> \"overflow-hidden\": children flush against border-top+bg on all sides (no inset)",
       "why": "위아래는 오탐, 좌우는 의도한 모습. 첫 화면 특징 띠(Title의 TraitMarquee). 위아래는 검사기가 padding-block(py-1.5)을 읽지 못해서다 — pt-·pb-로 바꿔 빌드하면 right/left만 남았다(2026-11-30 확인). 좌우는 글자가 화면 끝을 지나 흐르는 띠라서 붙어 있다 (DESIGN.md §7 특징 띠)"
-    },
-    {
-      "rule": "cramped-padding",
-      "snippet": "<div> \"flex\": children flush against border-top on top (no inset)",
-      "why": "오탐. 검사기가 padding-block(Tailwind v4의 py-*)을 읽지 못해 위 여백을 0으로 본다(같은 원인의 다른 항목은 2026-11-30 시험 HTML로 확인). 프로필 카드 아래 칸(교육·협업 경험, ProfileCard)의 border-t. 실제 위 여백은 py-8 md:py-10(32px, md 이상 40px)이다. 2026-12-01 사용자 확인 후 추가"
     }
   ]
 }

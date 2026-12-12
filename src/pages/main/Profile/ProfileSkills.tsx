@@ -5,7 +5,7 @@ import { category, skillData } from "../../../constants/Skills";
 // 예전 Skills 섹션의 분류 탭을 대신한다. 탭은 한 번에 한 분류만 보여 줘서 화면 하나에 기술 몇 개만 남았다 (2026-12-01, DESIGN.md §9).
 export default function ProfileSkills() {
   return (
-    <dl className="flex flex-col gap-3">
+    <dl className="flex flex-col gap-3 lg:gap-2">
       {category.map((name) => (
         <div key={name} className="flex flex-col gap-2 lg:flex-row lg:gap-4">
           <dt className="shrink-0 text-sm font-semibold text-ink-muted lg:w-24 lg:pt-1">{name}</dt>
