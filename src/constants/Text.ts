@@ -1,8 +1,8 @@
 // 사용자에게 보이는 모든 문구. 컴포넌트에 직접 쓰지 않고 여기서 가져온다.
 export const MESSAGE = Object.freeze({
-    // 페이지 메타 (<title>, description, OG). OG 설명은 제출 PDF 소개 첫 문장 (DESIGN.md §6)
+    // 페이지 메타 (<title>, description, OG). 설명은 첫 화면 부제목(TITLE_SUB_DESKTOP)과 같은 문장이다 (DESIGN.md §6)
     META_TITLE: "김재영 | 프론트엔드 개발자",
-    META_DESCRIPTION: "웹에서는 되던 기능이 React Native 앱에서는 동작하지 않는 부분을 찾습니다.",
+    META_DESCRIPTION: "사용자가 불편한 곳을 꼼꼼히 찾는 신입 프론트엔드 개발자 김재영",
     META_NAME: "김재영",
 
     // 블로그 (글 분류, 홈의 글 섹션, 글 목록과 상세)
