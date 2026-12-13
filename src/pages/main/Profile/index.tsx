@@ -1,11 +1,11 @@
 import ProfileCard from "./ProfileCard";
 
-// Profile 섹션: 프로필 카드 한 장(한마디, 기본 정보, 방향, 기술 스택, 교육·협업 경험).
-// 화면에 고정해 두고 카드를 밀어 넣고 뒤집던 스크롤 애니메이션은 2026-12-01에 걷어 냈고, 같은 날 Skills 섹션을 이 카드로 합쳤다 (DESIGN.md §9).
-// lg 이상에서는 카드가 한 화면 가운데에 들어오게 한다. 아래 여백을 헤더 높이만큼 더 줘서 헤더 밑 영역의 가운데에 맞춘다 (Projects 섹션과 같은 방식, 2026-12-12).
+// Profile 섹션: 프로필 묶음 하나(사진과 기본 정보, 방향, 교육·협업 경험). 흰 카드 면 없이 섹션 바닥에 바로 놓는다 (2026-12-13, DESIGN.md §9).
+// lg 이상에서는 묶음이 한 화면 가운데에 들어오게 한다. 아래 여백을 헤더 높이만큼 더 줘서 헤더 밑 영역의 가운데에 맞춘다 (Projects 섹션과 같은 방식, 2026-12-12).
+// 위아래 여백은 다른 섹션보다 넓게 둔다. 화면이 낮아도 첫 화면과 다음 섹션에 붙지 않게 한다 (2026-12-13 사용자 요청).
 export default function Profile() {
   return (
-    <section className="w-full bg-canvas flex flex-col items-center justify-center p-4 md:py-24 lg:min-h-screen lg:pt-6 lg:pb-22">
+    <section className="flex w-full flex-col items-center justify-center bg-canvas px-4 py-16 md:py-24 lg:min-h-screen lg:pt-24 lg:pb-40">
       <ProfileCard />
     </section>
   );

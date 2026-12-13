@@ -72,7 +72,7 @@
 - 현재 코드 → 토큰 매핑: `bg-slate-200`→`bg-canvas` · `bg-white`→`bg-surface` · `text-slate-900`/`text-slate-700`/`text-black`→`text-ink` · `text-slate-600`/`text-gray-700`→`text-ink-muted` · `bg-indigo-800`/`bg-indigo-900`/`text-indigo-900`/`before:bg-indigo-900`→`brand` · `text-slate-50`/`text-white`(인디고 위)→`text-brand-ink` · `border-slate-300`/`border-slate-700`→`border-line` · `text-green-600`→`text-success`. 그 외(`bg-slate-900/600`, `bg-indigo-200`, `bg-gray-400`, `text-slate-100/300`, `border-slate-50`)는 교체 시 역할을 보고 위 8개 중 하나로 — 새 토큰 추가는 여기 먼저.
 - 밝은 틴트가 필요하면 `bg-brand/10`처럼 토큰에 투명도 수식자(color-mix)로.
 
-**기술 칩 색** (프로젝트와 프로필 카드의 기술 칩 바탕, 2026-12-01)
+**기술 칩 색** (프로젝트 기술 칩의 바탕, 2026-12-01. 프로필 카드와 Skills 타일에만 쓰던 10개는 2026-12-13에 지웠다)
 
 | 토큰 | 값 | 쓰는 기술 |
 |---|---|---|
@@ -89,17 +89,9 @@
 | `--color-tech-kakao` | `#fee500` | Kakao Map |
 | `--color-tech-docker` | `#2496ed` | Docker (아이콘 없음) |
 | `--color-tech-jenkins` | `#d24939` | Jenkins (아이콘 없음) |
-| `--color-tech-vite` | `#8877fe` | Vite (보라와 노랑이 비슷하게 섞여 보라를 골랐다) |
-| `--color-tech-framer` | `#6706ff` | Framer Motion |
-| `--color-tech-lenis` | `#ff98a2` | Lenis |
-| `--color-tech-lottie` | `#00deb2` | Lottie |
-| `--color-tech-jest` | `#c63d14` | JEST |
-| `--color-tech-testing-library` | `#fb4444` | RTL (React Testing Library) |
-| `--color-tech-vitest` | `#00ff74` | Vitest |
-| `--color-tech-figma` | `#a259ff` | Figma (다섯 색 중 보라를 골랐다) |
-| `--color-tech-photoshop` | `#31a8ff` | Photoshop (남색 바탕이 아니라 글자색) |
 
 - 값은 그 기술 아이콘의 색이다(아이콘 파일에서 읽었고, PNG 아이콘과 아이콘이 없는 기술은 그 기술의 대표색. 2026-12-01 프로필 카드용으로 더한 9개는 아이콘을 그려 가장 많이 쓰인 색을 셌다). 칩 바탕에는 `/30`(30% 불투명도)으로 연하게 쓴다: `bg-tech-react/30`.
+- 대비(2026-12-13 계산, canvas 위 30% 바탕과 `ink` 글자, 프로필 묶음의 타일 23개): 가장 낮은 것이 framer **9.0**, 가장 높은 것이 javascript **14.7**, spring **12.5**, `ink/10`은 **13.0** — 모두 본문 4.5:1 통과. 프로필 묶음이 흰 카드 없이 canvas에 놓이면서 다시 쟀다. 같은 날 Skills 타일을 흰 면(`bg-surface`)과 선 테두리로 바꿔 이 색 바탕은 프로젝트 칩에만 남았다. 타일의 글자는 `ink`와 `ink-muted`를 surface 위에 쓰는 기존 조합이고, 고른 필터는 `ink` 바탕에 `canvas` 글자(값이 `night-ink`와 같다)다
 - 아이콘이 검정 계열인 기술(Expo, Zustand, WebRTC, Vercel, Github)은 새 토큰 없이 `bg-ink/10`을 쓴다. 표에 없는 기술(WebSocket 등)은 `bg-canvas`.
 - 대비(2026-12-01 계산, surface 위 30% 바탕과 `ink` 글자): 가장 낮은 것이 css · jenkins **11.5**, 가장 높은 것이 kakao **16.0** — 모두 본문 4.5:1 통과. 같은 날 더한 9개와 swiper: 가장 낮은 것이 framer **9.7**, 가장 높은 것이 vitest **15.2**, swiper **10.7**. `ink/10`은 **14.3**
 
@@ -123,9 +115,9 @@
 ### 2.3 규칙
 
 - 위 토큰 외의 색 사용 금지 — Tailwind 팔레트 직접 사용(`slate-*`, `indigo-*`, `gray-*`), 임의 hex 모두 포함.
-- 브랜드색 면적: **버튼 · pill · 선택된 탭 · 작은 강조 글자(분류 라벨, 사례 제목)만.** 섹션·카드 같은 큰 면의 배경으로 쓰지 않는다 (2026-08-21 확정, 2026-11-26 빨강으로 바뀐 뒤에도 유지 — 빨강은 면적이 커지면 경고색으로 읽힌다)
+- 브랜드색 면적: **버튼 · pill · 선택된 탭 · 작은 강조 글자(분류 라벨, 사례 제목)만.** 섹션·카드 같은 큰 면의 배경으로 쓰지 않는다 (2026-08-21 확정, 2026-11-26 빨강으로 바뀐 뒤에도 유지 — 빨강은 면적이 커지면 경고색으로 읽힌다). Skills 타일에 커서를 올렸을 때의 테두리(1px)와 아래 띠(4px)도 brand다 — 선이라 면적이 작다 (2026-12-13 사용자 결정)
 - `accent`는 night 바닥 위의 강조 글자와 어두운 면의 포커스 링에만 쓴다. 배경으로 쓰지 않는다 (2026-11-26)
-- `tech-*`는 기술 칩(프로젝트, 프로필 카드) 바탕에만 `/30`으로 쓴다. 글자색이나 다른 면에는 쓰지 않는다 (2026-12-01)
+- `tech-*`는 프로젝트 기술 칩의 바탕에만 `/30`으로 쓴다. 글자색이나 다른 면에는 쓰지 않는다 (2026-12-01). Skills 타일은 2026-12-13부터 이 색을 쓰지 않는다
 - `code` · `code-line`(초록)은 첫 화면 로고 원에서만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
 - 어두운 면은 정해진 자리에만: Title · Contact 섹션, Profile 뒷면 경험 카드, 글 본문의 코드 블록. 바닥 `night` → 카드 `ink` 순서로 쌓고 글자는 `night-ink`, 보조는 `night-muted` (2026-11-26)
 - 다크모드: **지원 안 함** (2026-08-21 확정). 어두운 섹션은 사용자 설정에 따라 바뀌는 다크모드가 아니라 고정된 배치다 (2026-11-26)
@@ -195,7 +187,7 @@
 - 섹션 상하 패딩: 모바일 ___ / 데스크톱 ___ (현재 `py-24` ×3)
 - 섹션 좌우 패딩: 모바일 ___ / 데스크톱 ___ (현재 `px-4`, `px-8`, `px-16` 혼용)
 - 브레이크포인트: **md(768) / lg(1024) 두 단계만** (현재 md: 31회, lg: 20회, 그 외 0회) — 추가 시 사유를 §9에 적을 것
-- 화면 비율(2026-12-01): lg 이상에서는 기준 글자 크기(`html`의 `font-size`)를 90%로 둔다. 글자 크기, 간격, 라디우스, 컨테이너 폭이 모두 rem이라 화면 전체가 같은 비율로 작아진다. 이 문서의 px 값은 기준 글자 크기 16px일 때의 값이고, lg 이상에서는 그 90%로 그려진다. lg 미만은 100% 그대로다. 브레이크포인트가 걸리는 화면 너비는 바뀌지 않는다
+- 화면 비율(2026-12-13): 기준 글자 크기(`html`의 `font-size`)를 lg 이상은 100%, lg 미만은 110%로 둔다. 글자 크기, 간격, 라디우스, 컨테이너 폭이 모두 rem이라 화면 전체가 같은 비율로 커진다. 이 문서의 px 값은 기준 글자 크기 16px일 때의 값이라 lg 이상에서는 그대로, lg 미만에서는 1.1배로 그려진다. 브레이크포인트가 걸리는 화면 너비는 바뀌지 않는다. 2026-12-01의 90% / 100%를 대체한다 (§9 2026-12-13)
 - 간격 스케일 허용 단계: ___ (현재 gap-4/6/8/12/16, p-4/6/8, py-1/3)
 - 라디우스: sm ___ / md ___ / lg(카드) ___ / full(배지·아바타) — (현재 `rounded-2xl` ×8, `rounded-full` ×5, `rounded-lg` ×3, `rounded` ×3)
 - 그림자 허용 단계: ___ (현재 `shadow-lg` ×9, `shadow` ×3)
@@ -228,7 +220,7 @@
 - 말투: ___ (현재 "…입니다" / "…싶어요" 혼용)
 - 문장 길이: 한 문장 ___자 이하, 한 문단 ___문장 이하
 - 한·영 혼용:
-  - 메뉴 / 섹션 라벨: 영문 (현재 Profile · Project · Contact. Skill은 2026-12-01 Profile로 합침) → 단수/복수 통일: ___
+  - 메뉴 / 섹션 라벨: 영문 (현재 Profile · Project · Contact. Skills 섹션은 2026-12-13에 다시 생겼지만 헤더 메뉴에는 없다) → 단수/복수 통일: ___
   - 글 분류 메뉴: 영문 Study, Retrospective, Algorithm (2026-11-24, 사용자 선택). 분류 목록 페이지 제목은 한글(공부, 프로젝트 회고, 알고리즘). 전체 글 목록(`/blog`)의 제목도 한글 "블로그"다(2026-12-12). 글이 1편 이상인 분류만 메뉴에 보인다
   - 본문: 국문
   - 기술명: 영문 원어 (React, TypeScript …)
@@ -237,7 +229,7 @@
 - 섹션별 한 줄 목적 — 읽는 사람이 이 섹션에서 가져갈 것:
   - Title: ___
   - Profile: ___
-  - ~~Skills~~: 2026-12-01 Profile의 프로필 카드로 합침
+  - Skills: ___ (2026-12-01 Profile로 합쳤다가 2026-12-13에 다시 섹션으로 꺼냄)
   - Projects: ___
   - Contact: ___
 - 금지 표현 / 피할 상투어: ___ (예: "열정적인", "최선을 다하는")
@@ -260,9 +252,9 @@
 | 기술 칩 | `Projects/ProjectCard.tsx` | 칩 하나에 기술 하나: `text-ink rounded-lg text-sm px-3 py-1`, 바탕은 그 기술의 색 `bg-tech-*/30`(§2.1 기술 칩 색, 없으면 `bg-canvas`) + 앞에 기술 아이콘 `size-4`(있는 기술만, `Projects.ts`의 `SKILL_ICONS`, 2026-11-30) | — | — | 2026-10-12 brand pill 한 개(기술을 공백으로 이어 붙임) → 칩 여러 개. surface 카드 안이라 canvas (§9 면 깊이 규칙), brand 면은 쓰지 않음 |
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
 | 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
-| 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg`, 안 여백 `p-5`(lg `p-3`) · 제목 pill `bg-brand text-brand-ink rounded-full`(왼쪽 정렬, `text-base`, lg `text-sm`) · 기간 `text-sm text-night-muted` 줄 아래 `border-b-2 border-night-muted/30`, 링크 아이콘은 기간 줄 오른쪽 · 설명 `text-base`(lg `text-sm`) | — | 링크 아이콘 `focus-visible:ring-2 ring-accent` | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로. lg 이상은 프로필 카드의 오른쪽 칸에 세로로 쌓고(`gap-3`), md는 한 줄에 셋, 그 아래는 세로 (2026-12-12) |
-| 프로필 카드 · 코멘트 | `Profile/ProfileCard.tsx` `Profile/Comment.tsx` | `bg-surface text-ink rounded-2xl shadow-lg` | — | — | 이름 밑줄 `border-b-[3px] border-line` (`dfeeac2`). 카드 한 장(2026-12-12): 맨 위에 한마디 줄(`text-xl md:text-2xl font-bold text-center`, 아래 `border-b border-line`), 그 아래 세 칸. lg 이상은 세 칸을 한 줄에 놓는다 — 사진과 기본 정보(`lg:w-56`), 방향과 기술 스택(남는 너비), 교육·협업 경험(`lg:w-72`), 칸 사이 `lg:gap-6`, 안 여백 `lg:p-6`. md는 앞의 두 칸(사진 쪽 `w-2/5`)이 한 줄, 경험이 `border-t border-line` 아래 한 줄. md 미만은 위에서 아래로 쌓는다. 칸 제목은 `text-xl md:text-2xl lg:text-xl font-bold`. 섹션은 lg 이상에서 `lg:min-h-screen`에 가운데 정렬(`lg:pt-6 lg:pb-22`, Projects와 같다). 뒤집지 않는다 (2026-12-01) |
-| 기술 칩 (프로필 카드) | `Profile/ProfileSkills.tsx` | 분류마다 한 줄(분류 사이 `gap-3`, lg `gap-2`). 분류 이름 `text-sm font-semibold text-ink-muted`(lg 이상은 칩 왼쪽 `w-24`, 그 아래는 칩 위) · 칩 `text-ink rounded-lg text-sm px-3 py-1` + 아이콘 `size-4`, 바탕은 그 기술의 색 `bg-tech-*/30`(검정 아이콘은 `bg-ink/10`, §2.1 기술 칩 색) | — | — | 탭 없이 모든 분류를 한꺼번에 보인다. 예전 배지(`Skills/SkillBadge.tsx`)와 분류 탭(`Skills/SkillCategory.tsx`)을 대신한다 (2026-12-01) |
+| 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg`, 안 여백 `p-5`, 안 간격 `gap-3` · 제목 pill `bg-brand text-brand-ink rounded-full`(카드 너비를 다 쓰고 글자는 가운데, `text-lg font-bold`) · 기간 `text-sm text-night-muted` 아래 `border-b-2 border-night-muted/30` · 설명 `text-base` · 링크 아이콘 `size-9`는 링크가 있을 때만 카드 오른쪽 아래 | — | 링크 아이콘 `focus-visible:ring-2 ring-accent` | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로. lg 이상은 프로필 묶음의 오른쪽 칸(`lg:w-88`)에 세로로 쌓고(`gap-7`), md는 한 줄에 나란히, 그 아래는 세로. 2026-12-12의 얇은 카드(왼쪽 pill, `lg:p-3`)에서 큰 카드로 되돌렸다 (2026-12-13 와이어프레임) |
+| 프로필 묶음 | `Profile/ProfileCard.tsx` `Profile/ProfileInfo.tsx` `Profile/ProfileImage.tsx` | 면 없음: 섹션 바닥(`bg-canvas`)에 바로 놓는다. `text-ink`, 좌우 여백 `px-4 md:px-8 lg:px-6` (2026-12-13, 그 전은 `bg-surface text-ink rounded-2xl shadow-lg` 카드) | — | — | 두 칸(2026-12-13 와이어프레임): 왼쪽에 소개, 오른쪽에 교육·협업 경험(`lg:w-88`), 칸 사이 `lg:gap-16`, 두 칸은 세로 가운데로 맞춘다. 소개는 사진(`md:w-48 md:h-52 rounded-2xl`, md 미만은 `w-3/4` 정사각형을 가운데) 옆에 이름(라벨 없이, `text-2xl md:text-3xl font-bold`, 밑줄 `border-b-[3px] border-line`, `dfeeac2`), 학력, 이메일(`text-base`), 방향 글(`text-base font-medium`, 제목 없음). lg 미만은 소개, 경험 순서로 쌓는다. 칸 제목은 `text-xl md:text-2xl font-bold`(경험 카드 제목 `text-lg`와 단계가 벌어지게 lg에서도 줄이지 않는다, `design:check`의 제목 크기 단계 발견). 섹션 위아래 여백은 `py-16 md:py-24`, lg 이상은 `lg:min-h-screen`에 가운데 정렬하고 `lg:pt-24 lg:pb-40`(아래가 헤더 높이만큼 더 길다). 한마디 줄, 연락처, 방향 제목은 없고 기술 스택은 Skills 섹션에 있다 |
+| Skills 섹션 (기술 타일 · 필터) | `Skills/index.tsx` | 배치와 타일 모양은 okojins.com의 기술 영역을 따르고 색, 글꼴, 문구는 이 사이트의 것을 쓴다(§9 2026-12-13). 섹션: 안쪽 칸 `max-w-7xl md:px-8`, 윗줄과 타일 사이 `gap-8`, lg 이상은 `lg:min-h-screen`에 가운데 정렬(`lg:pt-6 lg:pb-22`, Projects와 같다) · 윗줄: 왼쪽에 제목 `AnimatedLetters` `text-4xl lg:text-5xl font-bold`, 오른쪽에 필터, 아래에 밑줄 `border-b border-line pb-4`. md 미만은 제목 아래에 필터를 쌓는다 · 필터: All / Frontend / Backend / Tool을 `border border-line bg-surface p-1` 상자 안에 `gap-1.5`로 놓는다(자리가 모자라면 다음 줄로 넘긴다). 버튼 `px-2 md:px-3 py-1.5 text-xs font-bold tracking-widest uppercase`, 고른 것 `bg-ink text-canvas`, 나머지 `text-ink-muted` · 타일: `bg-surface border border-line`(둥근 모서리 없음) `min-h-32 p-4 lg:p-3 gap-3`, 위에 로고 `size-9`(왼쪽)와 번호(오른쪽, `text-xs font-bold tracking-widest text-ink-muted tabular-nums`), 아래에 이름 `text-lg lg:text-base font-extrabold leading-tight`와 분류 `text-xs font-bold tracking-widest uppercase text-ink-muted`. 칸 수는 너비에 맞춰 정해진다: 타일 하나가 적어도 spacing 32(128px)가 되게 채운다(`grid-cols-[repeat(auto-fill,minmax(--spacing(32),1fr))]`). 화면 너비 1280 이상은 여덟 칸, 1024는 여섯 칸, 768은 네 칸, 390은 두 칸이다. 사이 `gap-3` | 타일: `-translate-y-1`(`motion-safe:`만) + `shadow-lg`, 테두리와 아래 띠(`h-1`)가 `brand`로, 로고가 회색에서 제 색으로. 모두 200ms · 필터의 나머지 버튼 `text-ink` | 필터 `focus-visible:ring-2 ring-brand ring-offset-2`(오프셋 색 canvas) | 필터는 `<button aria-pressed>`이고 처음에는 All. 기술마다 묶음은 하나다(frontend, backend, tool). 번호는 보이는 순서대로 01부터 붙고 읽지 않게 `aria-hidden`이다. 분류 이름은 `Skills.ts`의 `SKILL_GROUP_LABELS`. 타일은 누르는 요소가 아니라서 포커스를 받지 않는다. 로고의 회색(`grayscale` + `opacity-85`)은 마우스를 쓰는 화면(`pointer-fine:`)에서만 걸고 터치 화면에서는 처음부터 제 색이다 — hover가 없으면 색을 볼 방법이 없다. All일 때 24개가 여덟 칸 세 줄이라 화면 너비 1280 이상에서는 헤더 아래 한 화면에 들어온다. lg 이상에서는 전체 목록을 보이지 않게 같은 칸에 깔아 필터를 바꿔도 높이가 변하지 않는다(섹션이 가운데 정렬이라 높이가 줄면 윗줄이 움직인다). 분류별 줄은 없다. 등장 효과는 제목에만 건다. 같은 날의 색 타일(가운데 정렬, `rounded-2xl`, 바탕 `bg-tech-*/30`, 둥근 탭 `bg-brand`)을 대신한다 (2026-12-13) |
 | 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
 | 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink overflow-hidden` · 배경 `public/images/pics/logo-code.webp`(로고의 코드 화면) `opacity-30` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 글자 `fill-code` (h1, 로고의 좌표 그대로) | 원에 커서를 올리면 배경이 `opacity-100` (200ms) | — | 로고(`MainLogo.svg`)를 그대로 옮긴 것. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다. 글자의 빛 번짐은 로고 그대로 SVG 필터로 둔다. 글자는 네온 사인처럼 가끔 깜빡인다(`motion-safe:animate-flicker`, 윗줄은 `-alt`) (2026-11-30) |
 | 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
@@ -341,6 +333,14 @@
 - [2026-12-12] 방방봐의 왼쪽 장은 화상 투어와 매물 지도를 놓는다(사용자 결정 — WebRTC가 이 프로젝트의 핵심이라 실시간 1:1 화상 화면을 보여 준다). 랜딩 캡처를 화상 투어로 바꿨다. 2026-12-11의 "사람이 나오는 캡처(화상 투어, 채팅)는 싣지 않는다"를 화상 투어에 한해 대체한다 — 싣는 캡처는 얼굴을 흐리게 가린 것이다. 채팅 캡처는 그대로 싣지 않는다. 나머지 세 프로젝트의 화면은 2026-12-11 그대로다
 - [2026-12-12] Profile 섹션은 lg 이상에서 한 화면에 들어오게 한다(사용자 요청, 세 가지 배치안 중 "세 칸 한 줄"을 고름). 따로 놓던 한마디 카드를 프로필 카드 맨 위 줄로 옮기고, 그 아래에 사진·기본 정보 / 방향·기술 스택 / 교육·협업 경험을 세 칸으로 나란히 놓는다. 2026-12-01의 "구분선 아래에 교육·협업 경험"을 lg 이상에서 대체한다(md는 그대로). 내용은 하나도 숨기지 않는다 — 탭이나 전환으로 줄이는 안은 2026-12-01에 탭을 없앤 이유(한 번에 하나만 보인다)와 부딪혀 고르지 않았다. 경험 카드는 오른쪽 칸에 얇게 세로로 쌓고, 제목 pill을 왼쪽에 붙이고 링크 아이콘을 기간 줄로 옮겼다. 고치기 전 섹션 높이는 1024×647 창에서 1,241px였다. 고친 뒤 카드 높이는 화면 너비 1100px 이상에서 534px, 1024px에서 566px이고, 헤더(59px) 아래 높이가 588px(창 높이 647px)이면 섹션 위 여백 22px까지 들어간다
 - [2026-12-12] 첫 화면 버튼을 "프로젝트 보기"(`#project`)에서 "블로그 가기"(`/blog`)로 바꾼다(사용자 결정). `/blog`는 분류를 가리지 않고 모든 글을 최근 날짜 순으로 보여 주는 새 주소이고, 분류 목록 화면(`CategoryPage`)을 그대로 쓴다. 분류 탭과 태그 필터는 넣지 않았다. 헤더 메뉴에는 더하지 않았다. 프로젝트로 가는 길은 헤더의 Project 메뉴다
+- [2026-12-13] Profile 섹션에서 흰 카드 면(`bg-surface rounded-2xl shadow-lg`)을 걷고 내용을 섹션 바닥(canvas)에 바로 놓는다(사용자 요청, 같은 날 사용자가 그린 와이어프레임도 면이 없다). 어두운 경험 카드(`bg-ink`)와 기술 타일은 canvas 위에 바로 놓인다 — 글자 대비는 §2.1에 다시 계산했다
+- [2026-12-13] Profile 섹션을 사용자가 고친 와이어프레임(Figma 와이어프레임 페이지의 "와이어프레임 2026-12 (지금 사이트)" 틀)대로 두 칸으로 바꾼다(사용자 결정). 2026-12-12의 "세 칸 한 줄"을 대체한다. 왼쪽은 사진 옆에 이름, 학력, 이메일, 방향 글, 오른쪽은 교육·협업 경험이다. 한마디 줄, 이름 앞 라벨, 연락처, "개발자로서의 방향" 제목, 우아한테크코스 프리코스 카드를 뺐다. 학력 줄은 졸업 연월 없이 "학사 졸업"으로 쓴다. 방향 글은 줄 수가 늘어나는 대로 둔다. 경험 카드는 2026-12-12 이전의 큰 카드(카드 너비 pill, 링크는 오른쪽 아래)로 되돌린다
+- [2026-12-13] 기술 스택을 Profile에서 꺼내 Skills 섹션으로 다시 둔다(사용자 결정: "다른 섹션에 크게"). 2026-12-01의 "Skills 섹션을 프로필 카드로 합쳤다"를 대체한다. 자리는 글 섹션 다음, Projects 앞이다(2026-11-23의 순서). 헤더 메뉴에는 더하지 않았다(요청에 없음). 분류별 줄과 분류 이름 없이 큰 아이콘 타일을 한 줄에 여섯 개씩 놓고, 제목 아래에 All / Frontend / Backend 탭을 둔다 — 2026-12-01의 "탭 없이 한꺼번에"를 대체하지만 처음 상태인 All은 모든 기술을 보인다. Lottie 타일을 빼고 Backend에 Spring Boot를 더했다(`tech-spring` 토큰, §2.1). 이 섹션에서만 React와 React Native를 한 타일로 합친다 — 프로젝트 칩은 2026-10-12의 "기술 하나에 칩 하나" 그대로다. Github은 공통으로 두어 어느 탭에서나 보이고, Vercel · Figma · Photoshop은 Frontend에 넣었다(Claude가 정함, 사용자 확인 전). 섹션 제목 옆 Lottie 아이콘은 두지 않았다 — 예전 `skills-icon.json`이 2026-12-01에 지워졌다
+- [2026-12-13] 모든 화면을 1.1배로 키운다(사용자 결정): 기준 글자 크기를 lg 이상 90% → 100%, lg 미만 100% → 110%로 올렸다(§4). 2026-12-01의 "lg 이상 90%"를 대체한다. 요소마다 크기 클래스를 바꾸지 않고 기준 글자 크기만 바꿨다. 1440×900 창에서는 첫 화면, Profile, Skills, Projects, Contact가 모두 한 화면(900px)에 들어온다. 1024×647 창에서는 섹션 높이가 첫 화면 665px, Profile 680px, Skills 832px, Projects 664px, Contact 864px이라 한 화면에 들어오지 않는다. 390 · 768 · 1024 · 1440 너비에서 가로로 넘치는 요소는 없다
+- [2026-12-13] Profile 섹션의 위아래 여백을 늘린다(사용자 요청: "너무 붙어있어"). `py-16 md:py-24`, lg 이상은 `lg:pt-24 lg:pb-40` — 화면이 낮아 가운데 정렬의 여유가 없을 때도 첫 화면과 다음 섹션에서 떨어진다
+- [2026-12-13] Skills 섹션의 배치와 타일 모양을 okojins.com의 기술 영역대로 바꾼다(사용자 요청: "스킬 창 디자인을 그대로 참고"). 윗줄 왼쪽에 제목, 오른쪽에 상자형 필터, 그 아래 밑줄을 긋고, 타일은 흰 면에 선 테두리를 두른 각진 카드로 둔다(위에 로고와 번호, 아래에 이름과 분류). 커서를 올리면 타일이 뜨고 테두리와 아래 띠가 그 기술의 색으로 바뀌며 회색 로고가 제 색을 낸다. 같은 날의 색 타일과 둥근 탭, "분류 이름 없이"를 대체한다. 이 섹션에 한해 2026-08-25의 "카드에 테두리를 두르지 않는다"와 2026-11-30의 "okojins.com은 구조만 참고"에서 벗어난다. 색, 글꼴, 문구는 가져오지 않았다: 주황 강조색 대신 기술 색과 `ink`, 고정폭 글꼴 없이 Paperlogy, 제목은 "Skills" 그대로다. 토큰에 없는 값은 가까운 기존 값으로 옮겼다 — 10px 글자는 `text-xs`, 자간 0.2em은 `tracking-widest`, 타일 높이 140px은 `min-h-36`, hover 0.28초는 200ms(§5). 가져오지 않은 것: 섹션 번호 줄("03 — Tech Stack"), Tool 필터, 타일이 차례로 나타나는 등장 효과(35ms 간격은 §5에 없는 값이다), 타일의 포커스(누를 수 없는 요소다). 공통 기술의 분류 이름 "Common"과 터치 화면에서 로고를 처음부터 제 색으로 두는 것은 Claude가 정했다(사용자 확인 전). 섹션 높이(빌드 미리보기에서 잰 값): 1440×900에서 900px(한 화면), 1024×647에서 909px, 768 너비에서 1,388px, 390 너비에서 2,301px(두 칸 열두 줄). 네 너비 모두 가로로 넘치는 요소와 잘리는 기술 이름은 없다
+- [2026-12-13] Skills 타일의 hover 색을 기술마다 다른 색에서 `brand` 하나로 바꾼다(사용자 결정, 화면을 본 뒤). 바로 위 항목의 "테두리와 아래 띠가 그 기술의 색"을 대체한다. 로고가 회색에서 제 색으로 바뀌는 것은 그대로다. 필터에 Tool을 더하고 Vercel, Figma, Photoshop을 Tool로 옮겼다(사용자 결정). Github도 Tool로 옮기고 공통 묶음과 "Common" 이름은 없앴다(Github은 Claude가 정하고 사용자가 확인함) — 같은 날의 "Github은 공통, Vercel · Figma · Photoshop은 Frontend"를 대체한다. Vite, JEST, RTL, Vitest는 Frontend 그대로다. Backend에 Java를 더했다(사용자 요청). 아이콘은 simple-icons의 OpenJDK를 주황(`#ED8B00`, 사용자 선택)으로 받은 파일이다. hover가 brand라서 `tech-java` 토큰은 만들지 않았다. All일 때 한 화면에 들어오게 한다(사용자 요청): 안쪽 칸을 `max-w-7xl`로 넓히고 칸 수를 너비에 맞춰 채워 24개를 여덟 칸 세 줄로 놓았다. 타일은 `min-h-32`, lg 이상 안 여백 `p-3`, 이름 `text-base`로 줄였다. 칸 수를 `md:` `lg:`로 나누지 않은 것은 여덟 칸이 1024 너비에서는 기술 이름보다 좁아지기 때문이다. 빌드 미리보기에서 잰 값(섹션 맨 위에서 마지막 타일 아래까지 / 헤더 아래 보이는 높이): 1440×900에서 678 / 835px, 1309×655에서 556 / 590px로 들어온다. 1024×647은 여섯 칸 네 줄이라 692 / 582px로 들어오지 않는다. 768 너비는 네 칸(섹션 1,335px), 390 너비는 두 칸(2,180px)이다. 다섯 너비 모두 가로로 넘치는 요소와 잘리는 기술 이름은 없다
+- [2026-12-13] 쓰는 곳이 없어진 기술 색 토큰 10개(`tech-vite` · `tech-framer` · `tech-lenis` · `tech-lottie` · `tech-jest` · `tech-testing-library` · `tech-vitest` · `tech-figma` · `tech-photoshop` · `tech-spring`)를 `@theme`과 §2.1에서 지웠다(사용자 결정) — Skills 타일이 색 바탕 대신 흰 면과 brand hover를 쓰면서 프로젝트 칩에 없는 기술의 색은 쓰이지 않는다. 남은 `tech-*` 13개는 프로젝트 칩이 쓴다. 다시 필요해지면 §2.1에 먼저 적는다
 -
 
 ---

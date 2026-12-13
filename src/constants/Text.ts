@@ -36,16 +36,17 @@ export const MESSAGE = Object.freeze({
     MENU_OPEN: "메뉴 열기",
     MENU_CLOSE: "메뉴 닫기",
     
-    // Profile 카드
-    NAME: "이름: 김재영",
-    CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 (2025.08 졸업)", 
-    PHONENUMBER: "연락처: 010-xxxx-xxxx",
+    // Profile 섹션
+    NAME: "김재영",
+    CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 졸업", 
     EMAIL: "이메일: gaza1268@naver.com",
-    COMMENT: "“사람들에게 도움을 주는 웹 서비스를 만들고 싶어요.”",
-    MY_DIRECTION_TITLE: "개발자로서의 방향",
-    MY_DIRECTION_COMMENT: "웹에서는 되던 기능이 React Native 앱에서는 동작하지 않는 부분을 찾습니다.\n최신화되지 않는 값, 키패드에 가려진 입력창, 앱에서 읽히지 않는 응답까지,\n원인을 코드에서 확인하고 공용 훅, 래퍼, API 모듈로 고쳐 왔습니다.",
+    MY_DIRECTION_COMMENT: "학과 모바일 프로그래밍 수업의 팀 과제 발표에서 건물 소방 앱을 봤습니다.\n불이 난 곳과 소화기, 소화전, 비상구의 위치를 직관적으로 알려 주는 UI였습니다.\n좋은 서비스를 제공하려면 좋은 UI/UX가 필요하다는 데 매력을 느껴 개발을 시작했습니다.\n지금은 만든 화면을 실제 기기에서 끝까지 확인합니다.",
     MY_EXPERIENCE_TITLE:"교육·협업 경험",
-    SKILLS_TITLE: "기술 스택",
+
+    // Skills 섹션
+    SKILLS_SECTION_TITLE: "Skills",
+    SKILLS_FILTER_LABEL: "기술 분류",
+    SKILLS_LIST_LABEL: "기술 목록",
 
     // Contact 폼
     FORM_SUCCESS_TITLE: "감사합니다!",

@@ -4,6 +4,7 @@ import Profile from './pages/main/Profile';
 import Projects from './pages/main/Projects';
 import Contact from './pages/main/Contact';
 import Posts from './pages/main/Posts';
+import Skills from './pages/main/Skills';
 import type { PostSummary } from './constants/Posts';
 
 import ScrollFadeIn from './components/common/ScrollFadeIn';
@@ -14,8 +15,8 @@ import { MESSAGE } from './constants/Text';
 
 type AppProps = { pinnedPosts: PostSummary[]; recentPosts: PostSummary[] };
 
-// 홈 한 페이지: 헤더 아래에 Title, Profile, Posts, Projects, Contact 순서로 섹션을 쌓는다.
-// Skills 섹션은 2026-12-01 Profile의 프로필 카드로 합쳤다 (DESIGN.md §9).
+// 홈 한 페이지: 헤더 아래에 Title, Profile, Posts, Skills, Projects, Contact 순서로 섹션을 쌓는다.
+// Skills 섹션은 2026-12-01 Profile로 합쳤다가 2026-12-13에 다시 꺼냈다. 자리는 글 섹션 다음이다 (DESIGN.md §9 2026-11-23, 2026-12-13).
 // 섹션 id는 헤더 메뉴의 앵커다. 위에 고정된 헤더에 가리지 않도록 헤더 높이만큼 scroll-mt를 둔다.
 function App({ pinnedPosts, recentPosts }: AppProps) {
   useSmoothScroll();
@@ -38,6 +39,10 @@ function App({ pinnedPosts, recentPosts }: AppProps) {
         <Posts pinned={pinnedPosts} recent={recentPosts} />
       </div>
  
+      <div id="skill" className="scroll-mt-16">
+        <Skills />
+      </div>
+
       {/* Projects는 모바일에서 뷰포트의 5배 이상 길어 섹션 래퍼 대신 카드 단위로 등장 (DESIGN.md §9 2026-08-21) */}
       <div id="project" className="scroll-mt-16">
         <Projects />
