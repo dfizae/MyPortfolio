@@ -11,12 +11,12 @@ const FILTER_CLASS =
 const TILE_LIST_CLASS = "col-start-1 row-start-1 grid-cols-[repeat(auto-fill,minmax(--spacing(32),1fr))] content-start gap-3";
 
 // 기술 타일: 위에 로고와 번호, 아래에 기술 이름과 분류.
-// 커서를 올리면 타일이 살짝 뜨고, 테두리와 아래 띠가 brand 색으로 바뀐다.
+// 커서를 올리면 타일이 살짝 뜨고, 테두리와 아래 띠가 그 기술의 색(skill.accent가 정하는 --tile-accent)으로 바뀐다.
 // 로고는 마우스를 쓰는 화면에서만 회색으로 두었다가 커서를 올리면 제 색을 낸다. 터치 화면에는 hover가 없어 처음부터 제 색이다.
 function SkillTile({ skill, order }: { skill: Skill; order: number }) {
   return (
     <li
-      className="group relative flex min-h-32 flex-col justify-between gap-3 overflow-hidden border border-line bg-surface p-4 text-ink lg:p-3 transition duration-200 before:absolute before:inset-x-0 before:bottom-0 before:h-0 before:bg-brand before:transition-[height] before:duration-200 hover:border-brand hover:shadow-lg hover:before:h-1 motion-safe:hover:-translate-y-1"
+      className={`group relative flex min-h-32 flex-col justify-between gap-3 overflow-hidden border border-line bg-surface p-4 text-ink lg:p-3 transition duration-200 before:absolute before:inset-x-0 before:bottom-0 before:h-0 before:bg-(--tile-accent) before:transition-[height] before:duration-200 hover:border-(--tile-accent) hover:shadow-lg hover:before:h-1 motion-safe:hover:-translate-y-1 ${skill.accent}`}
     >
       <div className="flex items-start justify-between gap-3">
         {/* 기술 이름이 바로 아래에 있어 로고는 장식으로 둔다. */}
