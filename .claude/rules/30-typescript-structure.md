@@ -26,7 +26,7 @@ paths:
 | --- | --- |
 | 여러 화면이 쓰는 UI | `src/components/common/` |
 | 커스텀 훅 | `src/hooks/` |
-| 순수 함수, 빌드 때 쓰는 읽기 코드 | `src/utils/` |
+| 순수 함수, 서버에서 쓰는 읽기 코드 | `src/utils/` |
 | 데이터, 문구, 공용 타입 | `src/constants/` |
 | 홈 섹션 | `src/pages/main/<Section>/` |
 | 블로그 화면 | `src/pages/blog/` |

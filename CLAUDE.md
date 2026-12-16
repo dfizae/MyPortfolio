@@ -1,7 +1,7 @@
 # MyPortfolio
 
-Vite 7 + React Router 8(프레임워크 모드, `ssr: false` + 빌드 때 HTML 미리 생성) + React 19 + TypeScript + Tailwind v4 로 만든 원페이지 스크롤 포트폴리오.
-framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · lottie-react(섹션 아이콘) · @formspree/react(Contact 폼). Vercel 배포.
+Vite 7 + React Router 8(프레임워크 모드, `ssr: true`. 홈만 빌드 때 HTML을 미리 만들고 글 목록과 글 상세는 요청 때 서버에서 렌더링) + React 19 + TypeScript + Tailwind v4 로 만든 원페이지 스크롤 포트폴리오.
+framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · lottie-react(섹션 아이콘) · lucide-react(화면 아이콘) · @formspree/react(Contact 폼). Vercel 배포.
 
 하네스 지침(규칙·스킬 적용, 시작 전에 물을 것, 완료 보고)은 `AGENTS.md`에 있고 아래 줄로 함께 불러온다. 사람용 구성 설명은 `docs/harness.md`.
 
@@ -9,23 +9,23 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 
 ## 명령
 
-- `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client`) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run`
+- `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client` 정적 파일, `build/server` 서버 번들) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run`
 - 스타일·문구 변경 후 최소 `pnpm run lint && pnpm exec vitest run`. 레이아웃·의존성 변경은 `pnpm run build`까지.
 - 하네스: `pnpm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`) · `pnpm run design:check`(빌드된 페이지의 디자인 안티패턴, `pnpm run build` 뒤에) · `pnpm run harness:check` · `pnpm run harness:sync`. 언제 돌리는지는 `AGENTS.md` "완료와 보고".
-- 로컬 `pnpm run preview`는 끝에 `/`가 없는 주소(`/posts/x`)에 미리 만든 HTML 대신 홈 HTML을 돌려준다. 로컬에서 글 페이지를 확인할 때는 `/posts/x/`처럼 `/`를 붙인다. Vercel은 `/`가 없어도 미리 만든 HTML을 준다 (2026-11-23 미리보기 배포의 `/retrospect` 소스로 확인).
+- 로컬 `pnpm run preview`는 서버 렌더링까지 돌린다(`/blog`, `/posts/x`를 요청 때 렌더링해 응답한다). 홈(`/`)도 미리 만든 파일 대신 요청 때 렌더링해 응답한다. Vercel에서는 홈이 미리 만든 파일로 나가고 `/blog`는 함수가 렌더링한다 (2026-12-15 미리보기 배포의 `x-vercel-cache`로 확인: `/` HIT, `/blog` MISS).
 
 ## 구조
 
-- `src/root.tsx`(html 뼈대) · `src/routes.ts`(경로 목록) · `src/routes/`(라우트 모듈, `meta`) — React Router 프레임워크 모드. `react-router.config.ts`의 `prerender`에 넣은 경로만 빌드 때 HTML이 만들어진다. Vercel은 `vercel.json`의 `build/client`를 배포한다.
-- `content/posts/<slug>.md` — 블로그 글. 형식은 `_template.md`(frontmatter: title, date, category, summary, pinned, draft). `draft: true`는 `pnpm run dev`에서만 보인다. 읽는 코드는 `src/utils/posts.server.ts`(빌드 때만 실행, 브라우저 번들에 안 들어감), 분류와 홈 섹션 개수는 `src/constants/Posts.ts`
+- `src/root.tsx`(html 뼈대) · `src/routes.ts`(경로 목록) · `src/routes/`(라우트 모듈, `meta`) — React Router 프레임워크 모드. `react-router.config.ts`의 `prerender`에 넣은 경로(지금은 `/`)만 빌드 때 HTML이 만들어지고, 나머지는 요청 때 서버(Vercel 함수)가 렌더링한다. `vercel.json`은 프레임워크를 `react-router`로 지정한다.
+- `content/posts/<slug>.md` — 블로그 글. 형식은 `_template.md`(frontmatter: title, date, category, summary, pinned, draft). `draft: true`는 `pnpm run dev`에서만 보인다. 읽는 코드는 `src/utils/posts.server.ts`(서버에서만 실행, 브라우저 번들에 안 들어감. md 원문은 서버 번들에 들어간다), 분류와 홈 섹션 개수는 `src/constants/Posts.ts`
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Projects · Posts · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
 - `src/components/common/` — 공용 (Gnb: 모든 페이지 위에 고정된 헤더, ScrollFadeIn, AnimatedLetters, LottieIcon)
-- `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `Experience.ts` `HyperLink.ts` `ImageInfo.ts`
+- `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `HyperLink.ts` `ImageInfo.ts`
 - `src/styles/App.css` — 전역 CSS, 폰트(@font-face), `@theme` 토큰
 - `src/tests/` — vitest + React Testing Library (jsdom, IntersectionObserver 모킹은 `setup.ts`)
 - `tailwind.config.js` — v3 잔재. Tailwind v4에선 읽지 않음. 토큰은 `@theme`에만 둔다.
-- `.agents/` — 하네스 정본(`rules/` 00~60, `skills/` 4종). `.claude/`는 그 미러와 `settings.json`(권한, 편집 직후 훅)이다. `.claude/`의 rules·skills는 직접 고치지 않는다.
+- `.agents/` — 하네스 정본(`rules/` 00~70, `skills/` 4종). `.claude/`는 그 미러와 `settings.json`(권한, 편집 직후 훅)이다. `.claude/`의 rules·skills는 직접 고치지 않는다.
 - `scripts/` — 토큰·디자인·하네스 검사(`check-tokens.cjs`, `token-allowlist.json`, `check-design.cjs`, `design-baseline.json`, `check-harness.cjs`, `sync-harness.cjs`, `hooks/post-edit-check.cjs`)
 
 ## 디자인 규칙 — 상세·단일 소스는 `docs/DESIGN.md`

@@ -1,8 +1,8 @@
 // 사용자에게 보이는 모든 문구. 컴포넌트에 직접 쓰지 않고 여기서 가져온다.
 export const MESSAGE = Object.freeze({
-    // 페이지 메타 (<title>, description, OG). OG 설명은 제출 PDF 소개 첫 문장 (DESIGN.md §6)
-    META_TITLE: "김재영 | 프론트엔드 개발자",
-    META_DESCRIPTION: "웹에서는 되던 기능이 React Native 앱에서는 동작하지 않는 부분을 찾습니다.",
+    // 페이지 메타 (<title>, description, OG). 설명은 첫 화면 부제목(TITLE_SUB_DESKTOP)과 같은 문장이다 (DESIGN.md §6)
+    META_TITLE: "Dfizae's blog & portfolio",
+    META_DESCRIPTION: "사용자가 불편한 곳을 꼼꼼히 찾는 신입 프론트엔드 개발자 김재영",
     META_NAME: "김재영",
 
     // 블로그 (글 분류, 홈의 글 섹션, 글 목록과 상세)
@@ -36,16 +36,39 @@ export const MESSAGE = Object.freeze({
     MENU_OPEN: "메뉴 열기",
     MENU_CLOSE: "메뉴 닫기",
     
-    // Profile 카드
-    NAME: "이름: 김재영",
-    CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 (2025.08 졸업)", 
-    PHONENUMBER: "연락처: 010-xxxx-xxxx",
+    // Profile 섹션
+    NAME: "김재영",
+    HANDLE: "dfizae", // 사원증의 닉네임. 도입 애니메이션의 마지막 글자(ProfileIntro.ts)와 같아야 한다
+    HANDLE_MEANING: ["definition + zae", "= 나(김재영)를 정의하다"], // 닉네임의 뜻. 좁은 화면에서는 두 덩어리 사이에서 줄을 바꾼다
+    INTRO_SKIP: "Skip",
+    CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 졸업", 
     EMAIL: "이메일: gaza1268@naver.com",
-    COMMENT: "“사람들에게 도움을 주는 웹 서비스를 만들고 싶어요.”",
-    MY_DIRECTION_TITLE: "개발자로서의 방향",
-    MY_DIRECTION_COMMENT: "웹에서는 되던 기능이 React Native 앱에서는 동작하지 않는 부분을 찾습니다.\n최신화되지 않는 값, 키패드에 가려진 입력창, 앱에서 읽히지 않는 응답까지,\n원인을 코드에서 확인하고 공용 훅, 래퍼, API 모듈로 고쳐 왔습니다.",
-    MY_EXPERIENCE_TITLE:"교육·협업 경험",
-    SKILLS_TITLE: "기술 스택",
+    MY_DIRECTION_COMMENT: "학과 모바일 프로그래밍 수업의 팀 과제 발표에서 건물 소방 앱을 봤습니다.\n불이 난 곳과 소화기, 소화전, 비상구의 위치를 직관적으로 알려 주는 UI였습니다.\n좋은 서비스를 제공하려면 좋은 UI/UX가 필요하다는 데 매력을 느껴 개발을 시작했습니다.",
+    // 핵심 역량: 역량마다 소제목 한 줄과 설명 한두 문장. 프로젝트 이름과 수치는 넣지 않는다 (DESIGN.md §9 2026-12-16)
+    MY_STRENGTHS_TITLE: "핵심 역량",
+    MY_STRENGTHS: [
+        {
+            title: "실기기 확인",
+            description: "화면을 만든 뒤 실기기에서 직접 확인해봅니다.",
+        },
+        {
+            title: "기준과 측정",
+            description: "기준을 먼저 정하고 재 본 숫자로 결정합니다.\n 렌더링 시간, fps, Lighthouse 지표를 활용합니다.",
+        },
+        {
+            title: "디자인 토큰",
+            description: "색, 글자 크기, 간격은 토큰으로만 씁니다. 정해진 값 밖의 스타일은 코드를 고칠 때마다 자동 검사로 걸러냅니다.",
+        },
+        {
+            title: "AI 도구와 기준",
+            description: "AI 도구에는 규칙과 명세를 먼저 줍니다. 나온 코드는 화면과 테스트로 직접 확인합니다.",
+        },
+    ],
+
+    // Skills 섹션
+    SKILLS_SECTION_TITLE: "Skills",
+    SKILLS_FILTER_LABEL: "기술 분류",
+    SKILLS_LIST_LABEL: "기술 목록",
 
     // Contact 폼
     FORM_SUCCESS_TITLE: "감사합니다!",

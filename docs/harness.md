@@ -14,7 +14,7 @@
 AGENTS.md            # 하네스 지침 — 규칙·스킬 적용, 승인, 완료와 보고 (CLAUDE.md가 @AGENTS.md로 불러온다)
 CLAUDE.md            # 프로젝트 정보 — 명령, 구조, 디자인·콘텐츠 규칙, 작업 관례
 docs/DESIGN.md       # 디자인 값과 의도의 단일 소스
-.agents/             # 하네스 정본 — rules/(00~60), skills/(4종)
+.agents/             # 하네스 정본 — rules/(00~70), skills/(4종)
 .claude/             # Claude Code 미러(rules, skills) + settings.json(권한, 편집 직후 훅)
 scripts/             # check-tokens · token-allowlist.json · check-design · design-baseline.json · sync-harness · check-harness · hooks/post-edit-check
 skills-lock.json     # 스킬 출처 기록
@@ -24,7 +24,7 @@ skills-lock.json     # 스킬 출처 기록
 
 ```bash
 pnpm run tokens:check    # src 코드의 토큰 위반 + DESIGN.md ↔ @theme + 허용 목록 정리 여부
-pnpm run design:check    # 빌드된 페이지(build/client)의 디자인 안티패턴. pnpm run build 뒤에 실행한다
+pnpm run design:check    # 빌드된 페이지(build/client)의 디자인 안티패턴. pnpm run build 뒤에 실행한다. 지금은 미리 만드는 홈만 본다
                         # 기준 목록에 없는 새 발견만 실패로 알린다. --verbose로 기준 목록의 발견까지 (pnpm run design:check --verbose)
 pnpm run harness:sync    # .agents → .claude 미러 동기화
 pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatter, CLAUDE.md → AGENTS.md, 문서가 가리키는 경로
@@ -36,19 +36,20 @@ pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatt
 | 파일 | 적용 경로 | 핵심 |
 | --- | --- | --- |
 | `00-baseline` | src, content, 빌드 설정 | 범위 준수, 기존 구조 우선, 토큰·문구 위치, 코드 품질 4기준 |
-| `10-react-state` | 라우트, 화면, 공용 컴포넌트, 훅 | 상태 5분류(빌드 때 데이터·주소·폼·로컬 UI·파생), Hook 선택 |
-| `20-routing-content` | routes, root, posts.server, 설정, content | 경로 등록, prerender, 빌드 멈춤 조건, 서버 전용 모듈 경계, frontmatter 변경 범위 |
+| `10-react-state` | 라우트, 화면, 공용 컴포넌트, 훅 | 상태 5분류(loader 데이터·주소·폼·로컬 UI·파생), Hook 선택 |
+| `20-routing-content` | routes, root, posts.server, 설정, content | 경로 등록, 서버 렌더링과 prerender, 서버 전용 모듈 경계, frontmatter 변경 범위 |
 | `30-typescript-structure` | src | strict, 생성 타입, 컨테이너·프레젠터, 파일 배치 표, 주석은 역할 한 줄과 "왜" |
 | `40-styling-accessibility` | 화면, 공용 컴포넌트, styles | DESIGN.md 단일 소스, tokens:check와 허용 목록, 모션 재사용, 마크업·포커스·링크 |
 | `50-error-security` | src, content, env | 오류 UX, 빈 상태, 공개 사이트 개인정보, VITE_ 변수, HTML 주입 범위 |
 | `60-dependencies-tests` | package, 설정, 테스트 | pnpm 전용, 승인 대상, Vitest 범위와 형식 |
+| `70-profile-copy` | Text.ts, Profile 화면과 테스트 | 사실만 쓰기, 핵심 역량의 형식, 문장 기준, 고치는 순서 |
 
 ## 스킬
 
 | 스킬 | 용도 |
 | --- | --- |
 | `portfolio-ui-patterns` | 화면 패턴과 완성 체크리스트. 읽을 DESIGN.md 절과 빠뜨리기 쉬운 상태를 정한다 |
-| `new-page-route` | 새 주소를 더하는 순서와 `build/client` HTML·OG 확인 명령 |
+| `new-page-route` | 새 주소를 더하는 순서와 응답 HTML·OG 확인 명령 |
 | `post-check` | 사용자가 쓴 글의 배포 전 점검. 본문은 고치지 않는다 |
 | `web-design-guidelines` | UI 코드를 Vercel Web Interface Guidelines로 점검한다. 규칙 원문은 스킬 폴더에 커밋과 해시를 적어 고정해 두었고(MIT), 건너뛰는 영역과 DESIGN.md와 겹칠 때의 처리는 이 저장소에서 썼다 (2026-11-30) |
 

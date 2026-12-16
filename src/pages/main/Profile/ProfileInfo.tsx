@@ -1,22 +1,35 @@
+import type { Ref } from "react";
+import { motion } from "framer-motion";
 import { MESSAGE } from "../../../constants/Text";
+import { cascade, riseVariants } from "./introVariants";
 
-// 프로필 카드 앞면의 기본 정보: 이름, 학력, 연락처, 이메일.
-export default function ProfileInfo(){
-    const messages = [MESSAGE.CERTIFICATE, MESSAGE.PHONENUMBER, MESSAGE.EMAIL];
-    return(
-        <>
-            <div className="flex flex-col text-left gap-4 lg:gap-3">
-                <p className="font-bold text-2xl md:text-3xl lg:text-2xl border-b-[3px] border-line text-ink pb-3 lg:pb-2">
-                    {MESSAGE.NAME}
-                </p>
-                <ul className="flex flex-col gap-3 lg:gap-2">
-                    {messages.map((message, i) => (
-                        <li key={i} className="text-base lg:text-sm font-normal leading-[1.35] text-ink">
-                            {message}
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        </>
-    );
+// 사원증 옆의 소개: 닉네임의 뜻, 학력, 이메일, 개발을 시작한 계기. 도입이 끝나면 위에서부터 한 줄씩 나타난다.
+// 닉네임의 뜻은 도입에서 글자가 날아와 앉으므로 움직이지 않고 바로 보인다.
+// 이름은 사원증에 있다. 연락처는 2026-12-13에 뺐다 (DESIGN.md §9).
+type ProfileInfoProps = { isShown: boolean; meaningRef?: Ref<HTMLParagraphElement> };
+
+export default function ProfileInfo({ isShown, meaningRef }: ProfileInfoProps) {
+  return (
+    <motion.div
+      variants={cascade()}
+      initial={false}
+      animate={isShown ? "visible" : "hidden"}
+      className="flex min-w-0 flex-col gap-5 md:flex-1"
+    >
+      <p ref={meaningRef} className={`flex flex-wrap gap-x-1.5 text-lg font-bold lg:text-xl ${isShown ? "" : "opacity-0"}`}>
+        {MESSAGE.HANDLE_MEANING.map((part) => <span key={part}>{part}</span>)}
+      </p>
+      <ul className="flex flex-col gap-2">
+        {[MESSAGE.CERTIFICATE, MESSAGE.EMAIL].map((message) => (
+          <motion.li key={message} variants={riseVariants} className="text-base">{message}</motion.li>
+        ))}
+      </ul>
+      <motion.div aria-hidden="true" variants={riseVariants} className="h-px bg-line" />
+      <p className="flex flex-col gap-2 text-lg font-medium">
+        {MESSAGE.MY_DIRECTION_COMMENT.split("\n").map((sentence) => (
+          <motion.span key={sentence} variants={riseVariants} className="block">{sentence}</motion.span>
+        ))}
+      </p>
+    </motion.div>
+  );
 }

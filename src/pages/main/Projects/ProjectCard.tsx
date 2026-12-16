@@ -8,7 +8,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const cases = project.cases ?? [];
 
   return (
-    <div className="bg-surface flex flex-col p-6 md:p-8 rounded-2xl shadow-lg w-full md:max-w-md text-ink">
+    <div className="bg-surface flex flex-col p-6 md:p-8 rounded-2xl border border-line shadow-lg w-full md:max-w-md text-ink">
       {/* 이름, 로고 */}
       <div className="flex justify-between items-center mb-2">
         <span className="text-2xl font-bold text-ink">{project.name}</span>
