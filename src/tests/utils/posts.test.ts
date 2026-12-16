@@ -45,6 +45,8 @@ describe('posts.server', () => {
     const post = await getPost('table-post', { dir })
     expect(post?.html).toContain('<h2>소제목</h2>')
     expect(post?.html).toContain('<table>')
+    // 복사 버튼이 쓰는 원문에는 frontmatter가 없다
+    expect(post?.markdown).toBe('## 소제목\n\n| a | b |\n|---|---|\n| 1 | 2 |')
     expect(await getPost('missing', { dir })).toBeNull()
   })
 

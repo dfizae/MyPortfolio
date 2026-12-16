@@ -107,12 +107,12 @@ export function getNavCategoryIds(options: ReadOptions = {}): PostCategory[] {
   return POST_CATEGORIES.filter((c) => posts.filter((p) => p.category === c.id).length >= c.minPostsForNav).map((c) => c.id)
 }
 
-// 글 하나를 본문 HTML과 함께 돌려준다. 없으면 null.
+// 글 하나를 본문 HTML, md 원문과 함께 돌려준다. 없으면 null.
 export async function getPost(slug: string, options: ReadOptions = {}): Promise<Post | null> {
   const found = readAll(options).find((post) => post.summary.slug === slug)
   if (!found) return null
   const html = String(
     await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeStringify).process(found.body),
   )
-  return { ...found.summary, html }
+  return { ...found.summary, html, markdown: found.body.trim() }
 }

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css"; /* shadcn/ui 부품의 여닫기 모션 클래스 (animate-in, slide-in-from-right 등) */
 
 /* 하네스 문서(규칙·스킬과 그 미러)에 적힌 클래스 문자열로 쓰지 않는 유틸리티가 빌드 CSS에 생기지 않게 스캔에서 뺀다.
    docs/ 는 아직 빼지 않았다 (DESIGN.md §10). */

@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, it, expect } from 'vitest';
 import { MemoryRouter, useLocation } from 'react-router';
 import Gnb from '../../components/common/Gnb';
@@ -99,28 +100,44 @@ describe('Gnb 컴포넌트 테스트', () => {
     }
   });
 
-  it('메뉴 버튼을 누르면 펼친 메뉴가 열리고, 메뉴를 고르면 닫힌다.', () => {
+  it('메뉴 버튼을 누르면 메뉴가 열리고, 메뉴를 고르면 닫힌다.', () => {
     // Given
     renderGnb({ menus: ['Profile', 'Contact'] });
     const openButton = screen.getByRole('button', { name: MESSAGE.MENU_OPEN });
     expect(openButton).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+    expect(screen.queryByRole('dialog')).toBeNull();
 
     // When
     fireEvent.click(openButton);
 
-    // Then
-    const closeButton = screen.getByRole('button', { name: MESSAGE.MENU_CLOSE });
-    expect(closeButton).toHaveAttribute('aria-expanded', 'true');
-    const [, mobileMenu] = screen.getAllByRole('navigation');
-    const contactLink = within(mobileMenu).getByText('Contact');
+    // Then: 메뉴가 열려 있는 동안 뒤 화면은 스크린리더에서 가려진다
+    expect(openButton).toHaveAttribute('aria-expanded', 'true');
+    const menu = screen.getByRole('dialog', { name: MESSAGE.NAV_LABEL });
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+    const contactLink = within(menu).getByText('Contact');
     expect(contactLink.closest('a')).toHaveAttribute('href', '/#contact');
 
     // When
     fireEvent.click(contactLink);
 
     // Then
-    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('열린 메뉴는 닫기 버튼과 Esc로 닫히고, 포커스가 메뉴 버튼으로 돌아간다.', async () => {
+    const user = userEvent.setup();
+    renderGnb({ menus: ['Profile'] });
+    const openButton = screen.getByRole('button', { name: MESSAGE.MENU_OPEN });
+
+    await user.click(openButton);
+    await user.click(screen.getByRole('button', { name: MESSAGE.MENU_CLOSE }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    await user.click(openButton);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(openButton).toHaveFocus());
   });
 
 });

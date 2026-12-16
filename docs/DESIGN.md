@@ -228,6 +228,7 @@
 - 첫 화면 점 격자(`TitleDotGrid`, 2026-11-30): 평소에는 멈춰 있고 마우스 커서가 움직일 때만 다시 그린다. 커서에서 120px 안의 점이 가까울수록 커지고(반지름 1.5px → 최대 4.5px) 밝아진다. 터치 입력과 `prefers-reduced-motion`에서는 반응하지 않는다
 - 프로젝트 책 넘기기(`ProjectBook`, 2026-12-11): 책의 좌우 버튼을 누르면 펼침이 바로 바뀌고, 새 펼침의 내용은 0.2초 `easeOut`으로 불투명해진다(hover 전환과 같은 길이). 장(종이)과 책등 선은 그대로 있고 장 안의 내용만 나타난다. 처음 그릴 때는 효과 없이 바로 보인다. 진행 막대의 칸은 200ms 동안 색이 바뀐다. `prefers-reduced-motion`에서는 전환 없이 바로 바뀐다. 2026-11-30의 책장 벗기기와 아래 모서리를 대체한다 (§9 2026-12-11)
 - 프로젝트 책의 오른쪽 칸(2026-12-06): 소개 면과 사례 면을 같은 자리에 겹쳐 두고 보이는 면만 불투명하게 둔다. 바뀔 때는 200ms 동안 불투명도가 서로 엇갈린다(hover 전환과 같은 값). 마우스 커서를 올리면 사례 면으로 바뀌고 벗어나면 소개 면으로 돌아온다. 칸을 누르면 사례 면을 고정하고 다시 누르면 푼다. `prefers-reduced-motion`에서는 전환 없이 바로 바뀐다
+- 모바일 메뉴(`ui/sheet.tsx`, 2026-12-17): 판은 오른쪽 밖에서 밀려 들어오고 뒤 화면 덮개는 불투명해진다. 여닫기 모두 200ms(hover 전환과 같은 값) `ease-out`. `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 바로 열리고 닫힌다
 - `prefers-reduced-motion`: ___ (현재 미대응. 대응 시 Lenis 비활성 + framer 등장 생략)
 - 하지 않을 것: ___
 
@@ -262,7 +263,8 @@
 
 | 컴포넌트 | 위치 | 기본 | hover | focus-visible | 비고 |
 |---|---|---|---|---|---|
-| 헤더 | `common/Gnb.tsx` | `sticky top-0 bg-night border-b border-night-muted/30`, 높이 `h-16`. 왼쪽 로고 글자(`text-xl font-extrabold text-night-ink`, 홈으로), 가운데 메뉴, 오른쪽 외부 링크. lg 미만은 메뉴 버튼으로 `bg-ink` 펼침 메뉴(`text-xl font-bold`)를 연다 | — | 버튼 · 로고 `focus-visible:ring-2 ring-accent` | 홈, 글 상세, 분류 목록이 같은 헤더를 쓴다. 홈 섹션에는 헤더 높이만큼 `scroll-mt-16` (2026-11-30. 그 전의 오른쪽 위 메뉴 + `mix-blend-difference`를 대신한다) |
+| 헤더 | `common/Gnb.tsx` | `sticky top-0 bg-night border-b border-night-muted/30`, 높이 `h-16`. 왼쪽 로고 글자(`text-xl font-extrabold text-night-ink`, 홈으로), 가운데 메뉴, 오른쪽 외부 링크. lg 미만은 메뉴 버튼(`Menu` 아이콘 `size-6`)으로 모바일 메뉴(아래 행)를 연다 | — | 버튼 · 로고 `focus-visible:ring-2 ring-accent` | 홈, 글 상세, 분류 목록이 같은 헤더를 쓴다. 홈 섹션에는 헤더 높이만큼 `scroll-mt-16` (2026-11-30. 그 전의 오른쪽 위 메뉴 + `mix-blend-difference`를 대신한다) |
+| 모바일 메뉴 | `ui/sheet.tsx` `common/Gnb.tsx` | shadcn/ui Sheet. 화면 오른쪽에 붙는 `bg-ink` 판(`w-3/4 max-w-sm`, `px-5 pb-5`)에 메뉴(`text-xl font-bold`, `gap-5`), 구분선, 외부 링크를 세로로 놓는다. 뒤 화면은 `bg-night/60`으로 덮는다. 닫기 버튼(`X` 아이콘 `size-6`)은 메뉴 버튼이 있던 자리에 둔다 | — | 닫기 버튼 `focus-visible:ring-2 ring-accent` | lg 미만에서만. 닫기 버튼, 뒤 화면 누르기, Esc, 메뉴 고르기로 닫힌다. 열려 있는 동안 뒤 화면은 스크롤되지 않고 포커스는 메뉴 안에 머문다. 닫으면 포커스가 메뉴 버튼으로 돌아간다. 모션은 §5 (2026-12-17) |
 | 내비 링크 | `common/Gnb.tsx` | `text-night-ink`, 언더라인 0 | `before:bg-night-ink` 언더라인이 늘어난다(굵기는 바꾸지 않는다 — 옆 메뉴가 밀린다) | `focus-visible:ring-2 ring-accent` | 섹션 메뉴 뒤 구분선(`bg-night-muted/40`) 다음에 글 분류 링크(`NavLink`, 현재 페이지에 `aria-current`). 홈 밖에서는 섹션 메뉴가 `/#id` (2026-11-30 헤더로 옮김) |
 | 버튼(primary) | `Contact/ContactForm.tsx` | `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-ink` | disabled `opacity-60 cursor-not-allowed` (`103f90b`). 2026-11-26 어두운 폼 카드 위로 옮기며 hover·링 색 변경 |
 | 텍스트 인풋 | `Contact/ContactForm.tsx` | `bg-night border border-night-muted/40 text-night-ink rounded py-3 px-4` | — | `focus-visible:ring-2 ring-accent` | 라벨 `text-night-muted text-sm font-bold`, 입력 오류 문구 `text-night-ink text-sm` (`FIELD_CLASS`/`LABEL_CLASS` 상수). 2026-11-26 어두운 면으로 |
@@ -272,6 +274,8 @@
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
 | 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
 | 핵심 역량 카드 | `Profile/ProfileStrengths.tsx` | 사용자가 Figma에 그린 카드("색 시안 2026-11 (섞기)" 페이지의 "SSAFY 15기-2", 300:76). `bg-surface rounded-2xl`, 점선 테두리는 SVG `rect`(`stroke-code`, 보이는 두께 3px, 선과 간격이 같은 길이로 둘레에 160쌍이라 한 쌍이 약 6px, `motion-safe:animate-dash`), 안 여백 `p-5.75`(테두리 3px + 20px), 안 간격 `gap-3` · 머리: 번호 원 `size-11`(열린 검정 원과 점, 카드 안 여백보다 `-ml-2` 왼쪽) 안에 번호 `text-4xl font-bold text-code-line`, 그 옆에 소제목 `text-lg font-bold text-ink`을 `<소제목 />` 모양으로 · 구분선 `h-0.5 bg-code` · 설명 `text-base text-ink` · 빗금 장식 `w-10`을 위쪽 테두리의 오른쪽(`right-16.75`)과 아래쪽 테두리의 왼쪽(`left-18.75`, 180도 돌림)에 붙인다(카드 밖으로 약 12px 나온다). 그림은 `public/images/icons/strength/`의 SVG 3개 | — | — | lg 이상은 네 칸 한 줄, md는 두 칸씩, 그 아래는 세로로 쌓는다. 사이는 가로 `gap-x-4`, 세로 `gap-y-8`(빗금이 옆 카드에 닿지 않게). 번호, 꺾쇠, 원, 빗금은 장식이라 읽지 않게 한다(`aria-hidden`, 빈 `alt`). 누르는 요소가 없어 hover와 포커스가 없다. 항목이 없으면 칸 제목까지 그리지 않는다 (2026-12-16) |
+| 마크다운 복사 버튼 | `blog/CopyMarkdownButton.tsx` | 글 상세의 분류·날짜 줄 오른쪽 끝. 바탕 없는 글자 버튼 `text-sm text-ink-muted` 앞에 `Copy` 아이콘 `size-5` | `text-brand` | `focus-visible:ring-2 ring-brand` | frontmatter를 뺀 md 원문을 복사하고 결과를 토스트로 알린다 (2026-12-17) |
+| 토스트 | `ui/sonner.tsx` | shadcn/ui Sonner. 화면 아래 가운데에 `bg-ink text-night-ink rounded-lg shadow-lg px-4 py-3 text-base`, 앞에 아이콘 `size-5`(성공 `CircleCheck`, 실패 `CircleX`) | — | — | 짧은 결과 알림에만 쓴다. 색으로만 알리지 않고 문구와 아이콘을 함께 둔다. 같은 알림은 겹쳐 쌓지 않고 바꿔 보인다. 나타나고 사라지는 모션과 시간은 Sonner 기본값이고 `prefers-reduced-motion`에서는 전환이 없다 (2026-12-17) |
 | 아이콘 | `lucide-react` | 글자 옆 `size-5`, 아이콘만 있는 버튼 `size-5`~`size-6`, 색은 글자색을 따른다. 선 두께는 기본값(2) | 글자색과 함께 바뀐다 | 버튼의 포커스 표시를 따른다 | 회사와 기술 로고, Figma 장식은 예외. 고르는 기준은 `.agents/rules/40` "아이콘" (2026-12-16) |
 | 건너뛰기 버튼 | `Profile/ProfileIntroSkip.tsx` | 동그라미 `size-12 rounded-full border border-line bg-surface text-ink` 안에 `SkipForward` 아이콘 | `border-brand text-brand`에 초록 네온 그림자 `shadow-neon`, 왼쪽에 글자 "Skip"(`text-base font-bold text-brand`). 모두 0.5초 동안 서서히 나타난다 | hover와 같고 `ring-2 ring-brand`를 더한다 | 터치 화면은 hover가 없어 아이콘만 보인다. 도입을 재생하는 동안에만 화면 오른쪽 아래에 보인다 (2026-12-16) |
 | 사원증 | `Profile/ProfileBadge.tsx` `Profile/ProfileImage.tsx` | `w-56 rounded-2xl border border-line bg-surface p-4 shadow-lg`, 세로로 사진(`h-52 w-48 rounded-lg`), 이름(`text-2xl font-bold`), 닉네임(`text-xl font-bold text-brand`) | — | — | 위 가운데에 목걸이 줄(`w-5 bg-brand`)과 집게(`h-4 w-8 bg-ink`)를 두고 줄은 섹션 위 끝에서 잘린다. 나타나는 모션은 §5 Profile 도입 (2026-12-16) |
@@ -385,6 +389,8 @@
 - [2026-12-17] Skills 제목 왼쪽에 예전 Lottie 아이콘(원 안의 공구 그림, 커밋 `d4e5a5c`의 `skills-icon.json`)을 다시 둔다(사용자 요청). 2026-12-13의 "섹션 제목 옆 Lottie 아이콘은 두지 않았다"를 대체한다. 크기와 간격은 Projects 제목의 아이콘과 같게 맞췄다
 - [2026-12-17] Skills에 Next.js와 shadcn/ui를 더하고 Lenis를 뺀다(사용자 결정). 두 로고는 검정이라 칩 바탕은 `bg-ink/10`이고, 쓰는 곳이 없어진 `tech-lenis` 토큰은 지웠다. 스무스 스크롤은 그대로 lenis 패키지가 맡는다
 - [2026-12-17] 모달, 드롭다운처럼 포커스와 키보드 조작이 까다로운 부품은 shadcn/ui에서 가져오고, 모양은 이 문서의 토큰으로 바꿔 쓴다(사용자 결정) — 접근성을 직접 구현하다 빠뜨리는 일을 줄이면서 색 체계는 하나로 둔다. 이미 있는 칩, 버튼, 카드는 그대로 쓴다. 쓸 부품이 생길 때 설치한다. 기준은 `.agents/rules/40` "shadcn/ui"
+- [2026-12-17] shadcn/ui를 설치하고 모바일 메뉴를 Sheet로, 글 상세의 마크다운 복사 알림을 Sonner로 만든다(사용자 결정) — 전의 펼침 메뉴는 Esc나 바깥을 눌러 닫을 수 없었고 열린 채로 뒤 화면이 스크롤됐다. 색 변수 묶음은 넣지 않고 클래스를 이 문서의 토큰으로 바꿨다. 다크모드가 없어 `next-themes`는 넣지 않는다. 모바일 메뉴의 `z-30`은 헤더와 같은 값이고, 문서 끝에 그려져 헤더 위에 놓인다. 홈이 첫 로드에 받는 js·css는 gzip 202.6KB에서 218.6KB가 됐다(빌드 결과에서 계산). 클래스를 합치는 `cn`은 쓸 곳이 없어 뺐다
+- [2026-12-17] Lenis는 스크롤 잠금을 모르므로 화면을 덮는 부품(덮개와 판)에는 `data-lenis-prevent`를 둔다 — 없으면 메뉴가 열려 있어도 휠로 뒤 화면이 움직인다
 
 ---
 
