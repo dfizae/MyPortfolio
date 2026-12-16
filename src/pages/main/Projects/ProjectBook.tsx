@@ -20,7 +20,7 @@ function ScreenPage({ project }: { project: Project }) {
   const isStacked = project.screenLayout === "stack";
 
   return (
-    <div className={`flex min-h-0 flex-1 items-center justify-center gap-4 rounded-2xl bg-canvas p-6 ${isStacked ? "flex-col" : ""}`}>
+    <div className={`flex min-h-0 flex-1 items-center justify-center gap-4 rounded-2xl bg-ink/5 p-6 ${isStacked ? "flex-col" : ""}`}>
       {screens.map((screen, i) => (
         <img
           key={screen}
@@ -151,7 +151,7 @@ const segmentColor = (index: number, currentIndex: number) => {
 // label은 진행 막대에서 이 펼침으로 가는 버튼의 이름이다.
 type Spread = { key: string; label: string; left: ReactNode; right: ReactNode };
 
-// 펼침 한 장: 왼쪽 장, 오른쪽 장, 가운데 책등 선.
+// 펼침 한 장: 왼쪽 장, 오른쪽 장, 가운데 책등 선, 책 테두리.
 // fadesIn이면 장의 내용이 불투명해지며 나타난다. 펼침마다 내용을 새로 만들어야 넘길 때마다 다시 나타난다.
 function SpreadSheet({ spread, fadesIn }: { spread: Spread; fadesIn: boolean }) {
   const pages = [
@@ -175,6 +175,8 @@ function SpreadSheet({ spread, fadesIn }: { spread: Spread; fadesIn: boolean }) 
         </div>
       ))}
       <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-line" />
+      {/* 책 테두리. 바닥과 장이 모두 흰색이라 그림자만으로는 위쪽 경계가 보이지 않는다. */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl border border-line" />
     </div>
   );
 }
@@ -272,7 +274,7 @@ export default function ProjectBook({ mainProjects, publishingProjects }: Projec
           aria-label={label}
           aria-disabled={isAtEnd}
           onClick={() => turn(step)}
-          className={`absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${sideClass} ${isAtEnd ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:text-brand"}`}
+          className={`absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${sideClass} ${isAtEnd ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:text-brand"}`}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-2">
             <path d={arrowPath} strokeLinecap="round" strokeLinejoin="round" />

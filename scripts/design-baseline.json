@@ -4,7 +4,7 @@
     {
       "rule": "border-accent-on-rounded",
       "snippet": "border-b-2",
-      "why": "오탐. 한 줄로 압축된 빌드 js·css에서 정규식이 border-b-2와 rounded를 한 요소로 본 것이다. src를 직접 훑으면 나오지 않는다. 실제로는 제목 아래 2px 구분선 3곳(ProfileBackInfo, ProjectCard, PostArticle)이고 둥근 요소에 붙은 것은 없다(2026-11-30 확인)"
+      "why": "오탐. 한 줄로 압축된 빌드 js·css에서 정규식이 border-b-2와 rounded를 한 요소로 본 것이다. src를 직접 훑으면 나오지 않는다. 실제로는 제목 아래 2px 구분선 2곳(ProjectCard, PostArticle)이고 둥근 요소에 붙은 것은 없다(2026-11-30 확인)"
     },
     {
       "rule": "gray-on-color",

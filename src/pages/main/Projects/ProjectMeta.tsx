@@ -18,7 +18,7 @@ export function ProjectSkills({ project }: { project: Project }) {
       {project.skill.map((skill) => {
         const badge = SKILL_BADGES[skill];
         return (
-          <li key={skill} className={`flex items-center gap-1.5 text-ink rounded-lg text-sm px-3 py-1 ${badge?.tint ?? "bg-canvas"}`}>
+          <li key={skill} className={`flex items-center gap-1.5 text-ink rounded-lg text-sm px-3 py-1 ${badge?.tint ?? "bg-ink/5"}`}>
             {/* 기술 이름이 바로 옆에 있어 아이콘은 장식으로 둔다. */}
             {badge?.icon && <img src={badge.icon} alt="" loading="lazy" className="size-4" />}
             {skill}

@@ -1,7 +1,7 @@
 // 사용자에게 보이는 모든 문구. 컴포넌트에 직접 쓰지 않고 여기서 가져온다.
 export const MESSAGE = Object.freeze({
     // 페이지 메타 (<title>, description, OG). 설명은 첫 화면 부제목(TITLE_SUB_DESKTOP)과 같은 문장이다 (DESIGN.md §6)
-    META_TITLE: "김재영 | 프론트엔드 개발자",
+    META_TITLE: "Dfizae's blog & portfolio",
     META_DESCRIPTION: "사용자가 불편한 곳을 꼼꼼히 찾는 신입 프론트엔드 개발자 김재영",
     META_NAME: "김재영",
 
@@ -41,23 +41,26 @@ export const MESSAGE = Object.freeze({
     CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 졸업", 
     EMAIL: "이메일: gaza1268@naver.com",
     MY_DIRECTION_COMMENT: "학과 모바일 프로그래밍 수업의 팀 과제 발표에서 건물 소방 앱을 봤습니다.\n불이 난 곳과 소화기, 소화전, 비상구의 위치를 직관적으로 알려 주는 UI였습니다.\n좋은 서비스를 제공하려면 좋은 UI/UX가 필요하다는 데 매력을 느껴 개발을 시작했습니다.",
-    // 핵심 역량: 역량마다 제목 한 줄과 근거 한 줄. 사진과 소개 글 아래에 가로로 나란히 놓는다
+    // 핵심 역량: 역량마다 소제목 한 줄과 설명 한두 문장. 프로젝트 이름과 수치는 넣지 않는다 (DESIGN.md §9 2026-12-16)
     MY_STRENGTHS_TITLE: "핵심 역량",
     MY_STRENGTHS: [
         {
-            title: "실제 기기에서 끝까지 확인합니다",
-            evidence: "KeyFin에서 Android 키패드가 입력창을 덮는 것을 발견해 입력 화면 7개를 공용 래퍼로 바꿨습니다.",
+            title: "실기기 확인",
+            description: "화면을 만든 뒤 실기기에서 직접 확인해봅니다.",
         },
         {
-            title: "기준을 먼저 정하고 숫자로 판단합니다",
-            evidence: "여기록에서 핀 2000개 기준(1초, 50fps, 50ms)을 재기 전에 정하고, Galaxy S10에서 335ms, 51fps, 33ms를 확인했습니다.",
+            title: "기준과 측정",
+            description: "기준을 먼저 정하고 재 본 숫자로 결정합니다.\n 렌더링 시간, fps, Lighthouse 지표를 활용합니다.",
         },
         {
-            title: "AI 도구에 기준을 세우고 결과를 검수합니다",
-            evidence: "KeyFin에서 규칙 10개와 편집 직후 토큰 검사를 두었고, AI가 틀리게 낸 결과 3건은 직접 확인해 바로잡았습니다.",
+            title: "디자인 토큰",
+            description: "색, 글자 크기, 간격은 토큰으로만 씁니다. 정해진 값 밖의 스타일은 코드를 고칠 때마다 자동 검사로 걸러냅니다.",
+        },
+        {
+            title: "AI 도구와 기준",
+            description: "AI 도구에는 규칙과 명세를 먼저 줍니다. 나온 코드는 화면과 테스트로 직접 확인합니다.",
         },
     ],
-    MY_EXPERIENCE_TITLE:"교육·협업 경험",
 
     // Skills 섹션
     SKILLS_SECTION_TITLE: "Skills",

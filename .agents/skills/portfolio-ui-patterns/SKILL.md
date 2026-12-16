@@ -28,7 +28,7 @@ metadata:
 
 - [ ] 문구는 전부 `Text.ts`의 `MESSAGE`. 새 문구의 톤, 한영 혼용, 이모지 여부는 DESIGN.md §6
 - [ ] 색·글자·간격은 토큰만. `pnpm run tokens:check` 통과
-- [ ] 면의 깊이는 canvas → surface → canvas 순서로 번갈아 쌓고, 카드에 테두리를 두르지 않는다(§9 2026-08-25)
+- [ ] canvas와 surface가 모두 흰색이다. canvas 위의 흰 카드는 `border border-line`으로, 흰 카드 안의 들어간 면은 `bg-ink/5`로 나눈다(§9 2026-12-16)
 - [ ] 브랜드색은 §2.3의 허용 면적(버튼, pill, 언더라인, 링크 hover, 포커스 링)에서만
 - [ ] 링크는 값이 있는 것만 그린다. 새 탭 외부 링크는 `rel="noopener noreferrer"`
 - [ ] 등장 효과는 `ScrollFadeIn`·`AnimatedLetters` 재사용, 뷰포트보다 긴 영역은 카드 단위(§9 2026-08-21)

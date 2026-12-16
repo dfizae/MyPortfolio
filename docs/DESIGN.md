@@ -37,40 +37,40 @@
 
 ### 2.1 역할 토큰 (2026-11-26 팔레트 교체 — 밝은 면과 어두운 면을 섞는다)
 
-검정 2 · 빨강 4 · 밝은 무채색 4, 모두 10색 팔레트에서 고른다. 시안은 Figma "색 시안 2026-11 (섞기)" 페이지. 2026-08-21 확정값(slate + indigo)은 git 기록에 있다.
+검정 2 · 초록 4 · 밝은 무채색 4에서 고른다. 초록은 2026-12-16에 빨강 4를 대신했다: Figma의 "팔레트 밖 색" 3색(`#15803d` · `#399b59` · `#89e4a7`)과 hover용 `#127136`. 시안은 Figma "색 시안 2026-11 (섞기)" 페이지. 2026-08-21 확정값(slate + indigo)은 git 기록에 있다.
 
 **밝은 면** (Profile · Posts · Projects, 블로그 화면)
 
 | 역할 | 토큰 | 값 | 용도 |
 |---|---|---|---|
-| 페이지 배경 | `--color-canvas` | `#f5f3f4` | body·밝은 섹션 바닥 |
+| 페이지 배경 | `--color-canvas` | `#ffffff` | body·밝은 섹션 바닥 (2026-12-16, 그 전은 `#f5f3f4`) |
 | 서피스 | `--color-surface` | `#ffffff` | 카드 / 배지 배경 |
 | 본문 글자 | `--color-ink` | `#161a1d` | 제목·본문 모두. 위계는 굵기로. 어두운 면에서는 카드 배경으로도 쓴다 |
 | 보조 글자 | `--color-ink-muted` | `#161a1db3` | 설명, 캡션, 기간. ink를 70% 불투명도로 — 팔레트의 회색(`#b1a7a6`)은 밝은 바닥에서 대비 2.1이라 글자로 못 쓴다 |
-| 브랜드 | `--color-brand` | `#ba181b` | 버튼, pill, 선택된 탭, 분류 라벨 같은 작은 강조 글자 |
-| 브랜드 hover | `--color-brand-hover` | `#a4161a` | brand 버튼의 hover |
+| 브랜드 | `--color-brand` | `#15803d` | 버튼, pill, 선택된 탭, 분류 라벨 같은 작은 강조 글자 |
+| 브랜드 hover | `--color-brand-hover` | `#127136` | brand 버튼의 hover. 빨강일 때와 같은 비율(0.88)로 brand를 어둡게 한 값 |
 | 브랜드 위 글자 | `--color-brand-ink` | `#ffffff` | brand 배경 위 텍스트 |
 | 선 | `--color-line` | `#d3d3d3` | 보더, 구분선 (장식선이라 대비 기준 없음) |
-| 성공 | `--color-success` | `#15803d` | Contact 전송 완료. 팔레트에 초록이 없어 그대로 둔다. surface 카드 위에서만 쓴다 |
+| 성공 | `--color-success` | `#15803d` | Contact 전송 완료. brand와 같은 값이지만 역할이 달라 토큰을 따로 둔다. surface 카드 위에서만 쓴다 |
 
-**어두운 면** (Title · Contact 섹션, 경험 카드, 글 본문의 코드 블록)
+**어두운 면** (Title · Contact 섹션, 글 본문의 코드 블록)
 
 | 역할 | 토큰 | 값 | 용도 |
 |---|---|---|---|
 | 어두운 바닥 | `--color-night` | `#0b090a` | 어두운 섹션 바닥, 어두운 카드 안의 입력칸 |
 | 어두운 면 글자 | `--color-night-ink` | `#f5f3f4` | night · ink 배경 위 제목·본문 |
 | 어두운 면 보조 글자 | `--color-night-muted` | `#b1a7a6` | night · ink 배경 위 라벨, 기간. 테두리는 `/40`, 구분선은 `/30` |
-| 강조 | `--color-accent` | `#e5383b` | night 바닥 위 강조 글자(첫 화면 부제목의 낱말), 어두운 면의 포커스 링 |
-| 로고 글자 | `--color-code` | `#89e4a7` | 첫 화면 로고 원 안의 픽셀 글자. 로고(`MainLogo.svg`)의 글자색. 윗줄은 `/70` (2026-11-30) |
-| 로고 테두리 | `--color-code-line` | `#399b59` | 첫 화면 로고 원의 점선 테두리. 로고의 점선색 (2026-11-30) |
+| 강조 | `--color-accent` | `#399b59` | night 바닥 위 강조 글자(첫 화면 부제목의 낱말), 어두운 면의 포커스 링 |
+| 로고 글자 | `--color-code` | `#89e4a7` | 첫 화면 로고 원 안의 픽셀 글자. 로고(`MainLogo.svg`)의 글자색. Profile 핵심 역량 카드의 점선 테두리와 구분선(2026-12-16). 윗줄은 `/70` (2026-11-30) |
+| 로고 테두리 | `--color-code-line` | `#399b59` | 첫 화면 로고 원의 점선 테두리. 로고의 점선색. Profile 핵심 역량 카드의 번호와 모서리 장식(2026-12-16) (2026-11-30) |
 
 - 어두운 면의 카드는 새 토큰 없이 `bg-ink`(`#161a1d`)를 쓴다 — night 바닥 위에 한 단계 밝은 면.
-- 팔레트의 `#660708`은 아직 쓰는 곳이 없어 토큰으로 두지 않았다.
+- 빨강 4색(`#660708` · `#a4161a` · `#ba181b` · `#e5383b`)은 2026-12-16에 초록으로 바꾸며 더 쓰지 않는다.
 - 토큰 이름은 `--color-bg` 대신 `--color-canvas` — Tailwind v4 유틸리티가 `bg-canvas` / `bg-surface` / `text-ink` / `text-ink-muted` / `bg-brand` / `text-brand-ink` / `border-line` / `text-success` 로 생김.
-- 대비 검사 (WCAG, 2026-11-26 계산). 밝은 면: ink/canvas **15.8** · ink/surface **17.5** · ink-muted/canvas **6.2** · ink-muted/surface **6.5** · brand-ink/brand **6.5** · brand-ink/brand-hover **7.8** · brand(글자로)/canvas **5.9** · brand/surface **6.5** · success/surface **5.0**. 어두운 면: night-ink/night **18.0** · night-ink/ink **15.8** · night-muted/night **8.5** · night-muted/ink **7.5** · accent/night **4.7** · brand-ink/brand **6.5** — 본문 4.5:1 통과.
-- 쓰면 안 되는 조합: accent 글자를 ink 카드 위에 (**4.1**, 큰 글자만 가능) · accent 배경에 흰 글자 (**4.2**) · success를 canvas 바닥 위에 (**4.5**) 또는 어두운 면 위에 (**4.0**) · night-muted를 밝은 면에 (**2.1**).
+- 대비 검사 (WCAG, 2026-11-26 계산). 밝은 면(2026-12-16부터 canvas도 surface와 같은 흰색): ink/surface **17.5** · ink-muted/surface **6.5** · brand-ink/brand **5.0** · brand-ink/brand-hover **6.1** · brand/surface **5.0** · success/surface **5.0**. 어두운 면: night-ink/night **18.0** · night-ink/ink **15.8** · night-muted/night **8.5** · night-muted/ink **7.5** · accent/night **5.7** · accent/ink **5.0** · brand-ink/brand **5.0** — 본문 4.5:1 통과.
+- 쓰면 안 되는 조합: accent · code-line 글자를 흰 바닥에 (**3.5**, 24px 이상 큰 글자만 가능) · code 글자를 흰 바닥에 (**1.5**) · accent 배경에 흰 글자 (**3.5**) · brand 글자를 어두운 면에 (**4.0**) · success를 어두운 면 위에 (**4.0**) · night-muted를 밝은 면에 (**2.1**).
 - 현재 코드 → 토큰 매핑: `bg-slate-200`→`bg-canvas` · `bg-white`→`bg-surface` · `text-slate-900`/`text-slate-700`/`text-black`→`text-ink` · `text-slate-600`/`text-gray-700`→`text-ink-muted` · `bg-indigo-800`/`bg-indigo-900`/`text-indigo-900`/`before:bg-indigo-900`→`brand` · `text-slate-50`/`text-white`(인디고 위)→`text-brand-ink` · `border-slate-300`/`border-slate-700`→`border-line` · `text-green-600`→`text-success`. 그 외(`bg-slate-900/600`, `bg-indigo-200`, `bg-gray-400`, `text-slate-100/300`, `border-slate-50`)는 교체 시 역할을 보고 위 8개 중 하나로 — 새 토큰 추가는 여기 먼저.
-- 밝은 틴트가 필요하면 `bg-brand/10`처럼 토큰에 투명도 수식자(color-mix)로.
+- 밝은 틴트가 필요하면 `bg-brand/10`처럼 토큰에 투명도 수식자(color-mix)로. 흰 면 안의 들어간 면(프로젝트 화면 자리, 색 없는 기술 칩, 인라인 코드)은 `bg-ink/5` (2026-12-16)
 
 **기술 칩 색** (프로젝트 기술 칩의 바탕과 Skills 타일의 hover 색, 2026-12-01. Skills 타일에만 쓰는 9개는 2026-12-13에 지웠다가 같은 날 되살렸고 java를 더했다)
 
@@ -102,7 +102,7 @@
 
 - 값은 그 기술 아이콘의 색이다(아이콘 파일에서 읽었고, PNG 아이콘과 아이콘이 없는 기술은 그 기술의 대표색. 2026-12-01 프로필 카드용으로 더한 9개는 아이콘을 그려 가장 많이 쓰인 색을 셌다). 칩 바탕에는 `/30`(30% 불투명도)으로 연하게 쓴다: `bg-tech-react/30`.
 - 대비(2026-12-13 계산, canvas 위 30% 바탕과 `ink` 글자, 프로필 묶음의 타일 23개): 가장 낮은 것이 framer **9.0**, 가장 높은 것이 javascript **14.7**, spring **12.5**, `ink/10`은 **13.0** — 모두 본문 4.5:1 통과. 프로필 묶음이 흰 카드 없이 canvas에 놓이면서 다시 쟀다. 같은 날 Skills 타일을 흰 면(`bg-surface`)과 선 테두리로 바꿔 이 색 바탕은 프로젝트 칩에만 남았다. 타일의 글자는 `ink`와 `ink-muted`를 surface 위에 쓰는 기존 조합이고, 고른 필터는 `ink` 바탕에 `canvas` 글자(값이 `night-ink`와 같다)다
-- 아이콘이 검정 계열인 기술(Expo, Zustand, WebRTC, Vercel, Github)은 새 토큰 없이 `bg-ink/10`을 쓴다. 표에 없는 기술(WebSocket 등)은 `bg-canvas`.
+- 아이콘이 검정 계열인 기술(Expo, Zustand, WebRTC, Vercel, Github)은 새 토큰 없이 `bg-ink/10`을 쓴다. 표에 없는 기술(WebSocket 등)은 `bg-ink/5`.
 - 대비(2026-12-01 계산, surface 위 30% 바탕과 `ink` 글자): 가장 낮은 것이 css · jenkins **11.5**, 가장 높은 것이 kakao **16.0** — 모두 본문 4.5:1 통과. 같은 날 더한 9개와 swiper: 가장 낮은 것이 framer **9.7**, 가장 높은 것이 vitest **15.2**, swiper **10.7**. `ink/10`은 **14.3**
 
 ### 2.2 현재 코드에서 쓰이는 색 (매핑용)
@@ -125,11 +125,11 @@
 ### 2.3 규칙
 
 - 위 토큰 외의 색 사용 금지 — Tailwind 팔레트 직접 사용(`slate-*`, `indigo-*`, `gray-*`), 임의 hex 모두 포함.
-- 브랜드색 면적: **버튼 · pill · 선택된 탭 · 작은 강조 글자(분류 라벨, 사례 제목)만.** 섹션·카드 같은 큰 면의 배경으로 쓰지 않는다 (2026-08-21 확정, 2026-11-26 빨강으로 바뀐 뒤에도 유지 — 빨강은 면적이 커지면 경고색으로 읽힌다). Profile 핵심 역량 칸에 커서를 올렸을 때의 테두리(1px)와 아래 띠(4px)도 brand다 — 선이라 면적이 작다 (2026-12-13 사용자 결정. Skills 타일의 hover는 같은 날 기술 색으로 되돌렸다)
+- 브랜드색 면적: **버튼 · pill · 선택된 탭 · 작은 강조 글자(분류 라벨, 사례 제목)만.** 섹션·카드 같은 큰 면의 배경으로 쓰지 않는다 (2026-08-21 확정, 2026-11-26 빨강으로 바뀐 뒤에도 유지, 2026-12-16 초록으로 바뀐 뒤에도 유지 — 면적이 커지면 작은 강조가 묻힌다)
 - `accent`는 night 바닥 위의 강조 글자와 어두운 면의 포커스 링에만 쓴다. 배경으로 쓰지 않는다 (2026-11-26)
 - `tech-*`는 프로젝트 기술 칩의 바탕(`/30`)과, Skills 타일에 커서를 올렸을 때의 테두리와 아래 띠에만 쓴다. 글자색이나 다른 면에는 쓰지 않는다 (2026-12-01, Skills 타일은 2026-12-13)
-- `code` · `code-line`(초록)은 첫 화면 로고 원에서만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
-- 어두운 면은 정해진 자리에만: Title · Contact 섹션, Profile 뒷면 경험 카드, 글 본문의 코드 블록. 바닥 `night` → 카드 `ink` 순서로 쌓고 글자는 `night-ink`, 보조는 `night-muted` (2026-11-26)
+- `code` · `code-line`(초록)은 첫 화면 로고 원과 Profile 핵심 역량 카드에서만 쓴다(카드는 2026-12-16 사용자 디자인). 흰 바닥에서는 장식과 큰 번호에만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
+- 어두운 면은 정해진 자리에만: Title · Contact 섹션, 글 본문의 코드 블록. 바닥 `night` → 카드 `ink` 순서로 쌓고 글자는 `night-ink`, 보조는 `night-muted` (2026-11-26)
 - 다크모드: **지원 안 함** (2026-08-21 확정). 어두운 섹션은 사용자 설정에 따라 바뀌는 다크모드가 아니라 고정된 배치다 (2026-11-26)
 
 ---
@@ -169,7 +169,7 @@
 | 글 안 h2 | 24px(`text-2xl`) bold | 사용자 선택. 카드 제목과 같은 크기라 단계가 늘지 않는다 |
 | 글 안 h3 | 20px(`text-xl`) bold | 사용자 선택 |
 | 코드 블록 | `bg-ink` + `text-surface`, 14px(`text-sm`) 시스템 고정폭 글꼴(`--font-mono`, 추가 다운로드 없음), `rounded-2xl`, 문법 색 강조 없음 | 사용자 선택. §2.1 어두운 면 규칙을 그대로 써서 새 색 토큰이 없다 |
-| 인라인 코드 | `bg-surface`, 0.875em, 고정폭, `rounded`, 안 여백 0.15em 0.35em | 코드 블록과 같은 글꼴 |
+| 인라인 코드 | `bg-ink/5`, 0.875em, 고정폭, `rounded`, 안 여백 0.15em 0.35em | 코드 블록과 같은 글꼴 |
 
 파생 값. 본문 글자 크기 기준 em이고, 2026-11-23에 정한 제안값이라 글을 올려 보며 조정한다.
 
@@ -257,20 +257,20 @@
 | 내비 링크 | `common/Gnb.tsx` | `text-night-ink`, 언더라인 0 | `before:bg-night-ink` 언더라인이 늘어난다(굵기는 바꾸지 않는다 — 옆 메뉴가 밀린다) | `focus-visible:ring-2 ring-accent` | 섹션 메뉴 뒤 구분선(`bg-night-muted/40`) 다음에 글 분류 링크(`NavLink`, 현재 페이지에 `aria-current`). 홈 밖에서는 섹션 메뉴가 `/#id` (2026-11-30 헤더로 옮김) |
 | 버튼(primary) | `Contact/ContactForm.tsx` | `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-ink` | disabled `opacity-60 cursor-not-allowed` (`103f90b`). 2026-11-26 어두운 폼 카드 위로 옮기며 hover·링 색 변경 |
 | 텍스트 인풋 | `Contact/ContactForm.tsx` | `bg-night border border-night-muted/40 text-night-ink rounded py-3 px-4` | — | `focus-visible:ring-2 ring-accent` | 라벨 `text-night-muted text-sm font-bold`, 입력 오류 문구 `text-night-ink text-sm` (`FIELD_CLASS`/`LABEL_CLASS` 상수). 2026-11-26 어두운 면으로 |
-| 카드 | `Projects/ProjectCard.tsx`, `blog/PostListItem.tsx` | `bg-surface rounded-2xl shadow-lg text-ink` | ___ (현재 없음) | — | 구분선 `border-line`, 보조 텍스트 `text-ink-muted` (`103f90b`). 글 항목의 분류 이름은 `font-medium text-brand` (2026-11-26) |
+| 카드 | `Projects/ProjectCard.tsx`, `blog/PostListItem.tsx` | `bg-surface border border-line rounded-2xl shadow-lg text-ink` | ___ (현재 없음) | — | 구분선 `border-line`, 보조 텍스트 `text-ink-muted` (`103f90b`). 글 항목의 분류 이름은 `font-medium text-brand` (2026-11-26) |
 | 문의 폼 카드 (어두운 면) | `Contact/ContactForm.tsx` | `bg-ink rounded-2xl shadow-lg` | — | — | night 섹션 위의 카드. 전송 완료 문구는 `bg-surface` 카드에 `text-success` 제목 + `text-ink-muted` 본문 (2026-11-26) |
-| 기술 칩 | `Projects/ProjectCard.tsx` | 칩 하나에 기술 하나: `text-ink rounded-lg text-sm px-3 py-1`, 바탕은 그 기술의 색 `bg-tech-*/30`(§2.1 기술 칩 색, 없으면 `bg-canvas`) + 앞에 기술 아이콘 `size-4`(있는 기술만, `Projects.ts`의 `SKILL_ICONS`, 2026-11-30) | — | — | 2026-10-12 brand pill 한 개(기술을 공백으로 이어 붙임) → 칩 여러 개. surface 카드 안이라 canvas (§9 면 깊이 규칙), brand 면은 쓰지 않음 |
+| 기술 칩 | `Projects/ProjectCard.tsx` | 칩 하나에 기술 하나: `text-ink rounded-lg text-sm px-3 py-1`, 바탕은 그 기술의 색 `bg-tech-*/30`(§2.1 기술 칩 색, 없으면 `bg-ink/5`) + 앞에 기술 아이콘 `size-4`(있는 기술만, `Projects.ts`의 `SKILL_ICONS`, 2026-11-30) | — | — | 2026-10-12 brand pill 한 개(기술을 공백으로 이어 붙임) → 칩 여러 개. brand 면은 쓰지 않음 |
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
 | 외부 링크 (헤더) | `common/Gnb.tsx` | `bg-surface rounded-full size-9`, 아이콘 `size-5` | `ring-2 ring-accent` | `focus-visible:ring-2 ring-accent` | GitHub · velog · Naver 블로그. 새 탭, `rel="noopener noreferrer"`. 2026-11-30 왼쪽 아래 Quickmenu를 없애고 헤더 오른쪽으로 옮김 |
-| 경험 카드 (어두운 면) | `Profile/ProfileBackInfo.tsx` | `bg-ink text-night-ink rounded-2xl shadow-lg`, 안 여백 `p-5`, 안 간격 `gap-3` · 제목 pill `bg-brand text-brand-ink rounded-full`(카드 너비를 다 쓰고 글자는 가운데, `text-lg font-bold`) · 기간 `text-sm text-night-muted` 아래 `border-b-2 border-night-muted/30` · 설명 `text-base` · 링크 아이콘 `size-9`는 링크가 있을 때만 카드 오른쪽 아래 | — | 링크 아이콘 `focus-visible:ring-2 ring-accent` | github 아이콘은 `bg-surface` 원형 (`dfeeac2`). 2026-11-26 글자를 어두운 면 토큰으로. lg 이상은 프로필 묶음의 오른쪽 칸(`lg:w-88`)에 세로로 쌓고(`gap-7`), md는 한 줄에 나란히, 그 아래는 세로. 2026-12-12의 얇은 카드(왼쪽 pill, `lg:p-3`)에서 큰 카드로 되돌렸다 (2026-12-13 와이어프레임) |
-| 프로필 묶음 | `Profile/ProfileCard.tsx` `Profile/ProfileInfo.tsx` `Profile/ProfileImage.tsx` `Profile/ProfileStrengths.tsx` | 면 없음: 섹션 바닥(`bg-canvas`)에 바로 놓는다. `text-ink`, 좌우 여백 `px-4 md:px-8 lg:px-6` (2026-12-13, 그 전은 `bg-surface text-ink rounded-2xl shadow-lg` 카드) | — | — | 두 칸(2026-12-13 와이어프레임): 왼쪽에 소개, 오른쪽에 교육·협업 경험(`lg:w-88`), 칸 사이 `lg:gap-16`, 두 칸은 세로 가운데로 맞춘다. 소개는 사진(`md:w-48 md:h-52 rounded-2xl`, md 미만은 `w-3/4` 정사각형을 가운데) 옆에 이름(라벨 없이, `text-2xl md:text-3xl font-bold`, 밑줄 `border-b-[3px] border-line`, `dfeeac2`), 학력, 이메일(`text-base`), 소개 글(`text-base font-medium`, 제목 없음). 소개 아래(`gap-6`)에 핵심 역량을 왼쪽 칸 전체 폭으로 놓는다: 칸 제목 "핵심 역량"(교육·협업 경험과 같은 `text-xl md:text-2xl font-bold`) 아래(`gap-4`)에 역량 셋을 md 이상은 가로 세 칸(`md:grid-cols-3`), 그 아래에서는 세로로 쌓는다. 세 칸 사이는 `gap-3`이다. 역량마다 Skills 타일과 같은 칸(`bg-surface border border-line`, 둥근 모서리 없음, `p-4 lg:p-3`)에 제목 `font-semibold text-ink`와 근거 `text-sm text-ink-muted`(`gap-1`)를 담는다. 커서를 올리면 칸이 `-translate-y-1`(`motion-safe:`만) + `shadow-lg`로 뜨고 테두리와 아래 띠(`h-1`)가 `brand`로 바뀐다(200ms). 누르는 요소가 없어 포커스를 받지 않고, 항목이 없으면 칸 제목까지 그리지 않는다(2026-12-13). lg 미만은 소개, 핵심 역량, 경험 순서로 쌓는다. 칸 제목은 `text-xl md:text-2xl font-bold`(경험 카드 제목 `text-lg`와 단계가 벌어지게 lg에서도 줄이지 않는다, `design:check`의 제목 크기 단계 발견). 섹션 위아래 여백은 `py-16 md:py-24`, lg 이상은 `lg:min-h-screen`에 가운데 정렬하고 `lg:pt-24 lg:pb-40`(아래가 헤더 높이만큼 더 길다). 한마디 줄, 연락처, 방향 제목은 없고 기술 스택은 Skills 섹션에 있다 |
+| 핵심 역량 카드 | `Profile/ProfileStrengths.tsx` | 사용자가 Figma에 그린 카드("색 시안 2026-11 (섞기)" 페이지의 300:14). `bg-surface border-3 border-dashed border-code rounded-2xl`, 안 여백 `p-5`, 안 간격 `gap-3` · 머리: 번호 원 `size-11`(열린 검정 원과 점, 카드 안 여백보다 `-ml-2` 왼쪽) 안에 번호 `text-4xl font-bold text-code-line`, 그 옆에 소제목 `text-lg font-bold text-ink`을 `<소제목 />` 모양으로 · 구분선 `h-0.5 bg-code` · 설명 `text-base text-ink` · 오른쪽 위와 왼쪽 아래 모서리에 장식 `size-9`(테두리 위에 겹친다). 그림은 `public/images/icons/strength/`의 SVG 4개 | — | — | lg 이상은 네 칸 한 줄, md는 두 칸씩, 그 아래는 세로로 쌓는다. 사이 `gap-4`. 번호, 꺾쇠, 원, 모서리는 장식이라 읽지 않게 한다(`aria-hidden`, 빈 `alt`). 누르는 요소가 없어 hover와 포커스가 없다. 항목이 없으면 칸 제목까지 그리지 않는다 (2026-12-16) |
+| 프로필 묶음 | `Profile/ProfileCard.tsx` `Profile/ProfileInfo.tsx` `Profile/ProfileImage.tsx` `Profile/ProfileStrengths.tsx` | 바깥 면 없음: 섹션 바닥(`bg-canvas`)에 바로 놓는다. `max-w-6xl text-ink`, 좌우 여백 `px-4 md:px-8 lg:px-6` | — | — | 위에 소개, 그 아래(`gap-10`) 전체 폭으로 핵심 역량(2026-12-16). 소개는 사진(`md:w-48 md:h-52 rounded-2xl`, md 미만은 `w-3/4` 정사각형을 가운데) 옆에 이름(라벨 없이, `text-2xl md:text-3xl font-bold`, 밑줄 `border-b-[3px] border-line`, `dfeeac2`), 학력, 이메일(`text-base`), 소개 글(`text-base font-medium`, 제목 없음). 칸 제목 "핵심 역량"은 `text-xl md:text-2xl font-bold`이고 아래(`gap-4`)에 핵심 역량 카드 넷을 놓는다. 섹션 위아래 여백은 `py-16 md:py-24`, lg 이상은 `lg:min-h-screen`에 가운데 정렬하고 `lg:pt-24 lg:pb-40`(아래가 헤더 높이만큼 더 길다). 한마디 줄, 연락처, 방향 제목, 교육·협업 경험은 없고 기술 스택은 Skills 섹션에 있다 |
 | Skills 섹션 (기술 타일 · 필터) | `Skills/index.tsx` | 배치와 타일 모양은 okojins.com의 기술 영역을 따르고 색, 글꼴, 문구는 이 사이트의 것을 쓴다(§9 2026-12-13). 섹션: 안쪽 칸 `max-w-7xl md:px-8`, 윗줄과 타일 사이 `gap-8`, lg 이상은 `lg:min-h-screen`에 가운데 정렬(`lg:pt-6 lg:pb-22`, Projects와 같다) · 윗줄: 왼쪽에 제목 `AnimatedLetters` `text-4xl lg:text-5xl font-bold`, 오른쪽에 필터, 아래에 밑줄 `border-b border-line pb-4`. md 미만은 제목 아래에 필터를 쌓는다 · 필터: All / Frontend / Backend / Tool을 `border border-line bg-surface p-1` 상자 안에 `gap-1.5`로 놓는다(자리가 모자라면 다음 줄로 넘긴다). 버튼 `px-2 md:px-3 py-1.5 text-xs font-bold tracking-widest uppercase`, 고른 것 `bg-ink text-canvas`, 나머지 `text-ink-muted` · 타일: `bg-surface border border-line`(둥근 모서리 없음) `min-h-32 p-4 lg:p-3 gap-3`, 위에 로고 `size-9`(왼쪽)와 번호(오른쪽, `text-xs font-bold tracking-widest text-ink-muted tabular-nums`), 아래에 이름 `text-lg lg:text-base font-extrabold leading-tight`와 분류 `text-xs font-bold tracking-widest uppercase text-ink-muted`. 칸 수는 너비에 맞춰 정해진다: 타일 하나가 적어도 spacing 32(128px)가 되게 채운다(`grid-cols-[repeat(auto-fill,minmax(--spacing(32),1fr))]`). 화면 너비 1280 이상은 여덟 칸, 1024는 여섯 칸, 768은 네 칸, 390은 두 칸이다. 사이 `gap-3` | 타일: `-translate-y-1`(`motion-safe:`만) + `shadow-lg`, 테두리와 아래 띠(`h-1`)가 그 기술의 색으로(`tech-*`, 검정 아이콘은 `ink`. `Skills.ts`의 `accent`가 `--tile-accent`를 정한다), 로고가 회색에서 제 색으로. 모두 200ms · 필터의 나머지 버튼 `text-ink` | 필터 `focus-visible:ring-2 ring-brand ring-offset-2`(오프셋 색 canvas) | 필터는 `<button aria-pressed>`이고 처음에는 All. 기술마다 묶음은 하나다(frontend, backend, tool). 번호는 보이는 순서대로 01부터 붙고 읽지 않게 `aria-hidden`이다. 분류 이름은 `Skills.ts`의 `SKILL_GROUP_LABELS`. 타일은 누르는 요소가 아니라서 포커스를 받지 않는다. 로고의 회색(`grayscale` + `opacity-85`)은 마우스를 쓰는 화면(`pointer-fine:`)에서만 걸고 터치 화면에서는 처음부터 제 색이다 — hover가 없으면 색을 볼 방법이 없다. All일 때 24개가 여덟 칸 세 줄이라 화면 너비 1280 이상에서는 헤더 아래 한 화면에 들어온다. lg 이상에서는 전체 목록을 보이지 않게 같은 칸에 깔아 필터를 바꿔도 높이가 변하지 않는다(섹션이 가운데 정렬이라 높이가 줄면 윗줄이 움직인다). 분류별 줄은 없다. 등장 효과는 제목에만 건다. 같은 날의 색 타일(가운데 정렬, `rounded-2xl`, 바탕 `bg-tech-*/30`, 둥근 탭 `bg-brand`)을 대신한다 (2026-12-13) |
-| 외부 링크 | `ProjectCard`, `Quickmenu`, `ProfileBackInfo` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음, ProfileBackInfo 미적용. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
+| 외부 링크 | `ProjectCard`, `Quickmenu` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
 | 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink overflow-hidden` · 배경 `public/images/pics/logo-code.webp`(로고의 코드 화면) `opacity-30` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 글자 `fill-code` (h1, 로고의 좌표 그대로) | 원에 커서를 올리면 배경이 `opacity-100` (200ms) | — | 로고(`MainLogo.svg`)를 그대로 옮긴 것. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다. 글자의 빛 번짐은 로고 그대로 SVG 필터로 둔다. 글자는 네온 사인처럼 가끔 깜빡인다(`motion-safe:animate-flicker`, 윗줄은 `-alt`) (2026-11-30) |
 | 점 격자 | `main/TitleDotGrid.tsx` | canvas. 간격 32px, 점 반지름 1.5px, `night-muted` 35% | 커서 근처만 `night-ink`로 커진다 (§5) | — | 장식이라 `aria-hidden`, `pointer-events-none`. 색은 CSS 변수에서 읽는다 (2026-11-30) |
 | 특징 띠 | `main/Title.tsx` | `bg-ink border-t border-night-muted/30 py-1.5` · 글자 `text-sm lg:text-base font-extrabold uppercase text-night-ink`(2026-11-30 사용자 요청으로 띠 높이를 절반으로 줄임) · 구분 기호 `⛦` `text-accent`(2026-12-11, 그 전에는 `*`) | — | — | `motion-safe:animate-marquee`. 문구는 `Text.ts`의 `TITLE_TRAITS`. 흐르는 되풀이는 `aria-hidden`, 읽는 내용은 `sr-only`로 한 번 (2026-11-30) |
 | 첫 화면 버튼 | `main/Title.tsx` | 버튼(primary)과 같은 `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-night` | 전체 글 목록(`/blog`)으로 가는 링크(`Link`), 문구 "블로그 가기" (2026-12-12. 그 전에는 Projects 섹션 `#project`로 가는 "프로젝트 보기", 2026-11-30) |
-| 프로젝트 책 | `Projects/ProjectBook.tsx` | lg 이상에서만. 섹션은 `lg:min-h-screen`에 가운데 정렬, 섹션 제목은 lg에서 `text-5xl` · 아이콘 `size-12`, 제목과 책 사이 40px(`lg:gap-10`). 책 `h-116 max-w-5xl rounded-2xl shadow-lg overflow-hidden` · 장 `bg-surface text-ink p-6` · 책등 선 `w-px bg-line` · 쪽수 `text-ink-muted tabular-nums`(책 오른쪽 위, 섹션 제목과 같은 줄) · 진행 막대(쪽수 바로 왼쪽, `gap-4`): 펼침 수만큼 칸 `h-1.5 w-8 rounded-full`을 `gap-1.5`로 놓고 지금 펼침은 `bg-brand`, 지나온 펼침은 `bg-ink`, 나머지는 `bg-line`. 칸마다 버튼(누르는 영역 높이 `h-6`, 이름은 그 펼침의 프로젝트 이름, 지금 펼침에 `aria-current`)이라 누르면 그 펼침으로 간다 · 넘기는 버튼: 책의 좌우 가장자리 가운데에 반씩 걸친 `size-10 rounded-full bg-surface text-ink shadow-lg`, 화살표 `size-5` (2026-12-11) | 넘기는 버튼 `text-brand` · 진행 막대의 칸 `bg-brand` | 넘기는 버튼 · 진행 막대의 칸 `focus-visible:ring-2 ring-brand` | 펼침 하나에 프로젝트 하나. 왼쪽 장은 화면을 놓는 자리(`bg-canvas rounded-2xl p-6`, `Projects.ts`의 `screens` 이미지를 나란히 놓고, 가로로 긴 화면은 `screenLayout: "stack"`으로 위아래로 쌓는다. 없으면 로고 `size-24 rounded-2xl`). 오른쪽 장은 칸 하나: 위에 이름·로고, 그 아래 줄에 기간과 링크, 그 아래에 소개 면(한 줄 소개·맡은 일·기술)과 사례 면(문제 해결 사례)을 겹쳐 두고 커서를 올리거나 칸을 누르면 사례 면으로 바뀐다(§5). 칸 전체가 버튼(`aria-pressed`는 눌러서 고정했는지, 포커스 `focus-visible:ring-2 ring-inset ring-brand`)이고 링크만 그 위에서 따로 눌린다. 링크는 면이 바뀌어도 보이도록 기간 줄 오른쪽에 둔다. 장을 넘기면 칸은 소개 면으로 돌아간다 (2026-12-06). 마지막 펼침은 퍼블리싱 4종(양쪽 장에 두 건씩, 같은 줄에 맞춘다). 첫 프로젝트가 펼쳐진 채로 시작한다. 지금 펼침만 그린다. 좌우 버튼과 좌우 화살표 키로 넘기고, 진행 막대의 칸을 누르면 그 펼침으로 바로 간다(§5). 넘길 수 없는 쪽 버튼은 `aria-disabled`에 `opacity-60 cursor-not-allowed`로 둔다 (2026-12-11). lg 미만은 기존 세로 카드 목록 그대로 (2026-11-30) |
+| 프로젝트 책 | `Projects/ProjectBook.tsx` | lg 이상에서만. 섹션은 `lg:min-h-screen`에 가운데 정렬, 섹션 제목은 lg에서 `text-5xl` · 아이콘 `size-12`, 제목과 책 사이 40px(`lg:gap-10`). 책 `h-116 max-w-5xl rounded-2xl shadow-lg overflow-hidden` · 장 `bg-surface text-ink p-6` · 책 테두리 `rounded-2xl border border-line`(내용 위에 얹는 장식 선, 2026-12-16) · 책등 선 `w-px bg-line` · 쪽수 `text-ink-muted tabular-nums`(책 오른쪽 위, 섹션 제목과 같은 줄) · 진행 막대(쪽수 바로 왼쪽, `gap-4`): 펼침 수만큼 칸 `h-1.5 w-8 rounded-full`을 `gap-1.5`로 놓고 지금 펼침은 `bg-brand`, 지나온 펼침은 `bg-ink`, 나머지는 `bg-line`. 칸마다 버튼(누르는 영역 높이 `h-6`, 이름은 그 펼침의 프로젝트 이름, 지금 펼침에 `aria-current`)이라 누르면 그 펼침으로 간다 · 넘기는 버튼: 책의 좌우 가장자리 가운데에 반씩 걸친 `size-10 rounded-full border border-line bg-surface text-ink shadow-lg`, 화살표 `size-5` (2026-12-11) | 넘기는 버튼 `text-brand` · 진행 막대의 칸 `bg-brand` | 넘기는 버튼 · 진행 막대의 칸 `focus-visible:ring-2 ring-brand` | 펼침 하나에 프로젝트 하나. 왼쪽 장은 화면을 놓는 자리(`bg-ink/5 rounded-2xl p-6`, `Projects.ts`의 `screens` 이미지를 나란히 놓고, 가로로 긴 화면은 `screenLayout: "stack"`으로 위아래로 쌓는다. 없으면 로고 `size-24 rounded-2xl`). 오른쪽 장은 칸 하나: 위에 이름·로고, 그 아래 줄에 기간과 링크, 그 아래에 소개 면(한 줄 소개·맡은 일·기술)과 사례 면(문제 해결 사례)을 겹쳐 두고 커서를 올리거나 칸을 누르면 사례 면으로 바뀐다(§5). 칸 전체가 버튼(`aria-pressed`는 눌러서 고정했는지, 포커스 `focus-visible:ring-2 ring-inset ring-brand`)이고 링크만 그 위에서 따로 눌린다. 링크는 면이 바뀌어도 보이도록 기간 줄 오른쪽에 둔다. 장을 넘기면 칸은 소개 면으로 돌아간다 (2026-12-06). 마지막 펼침은 퍼블리싱 4종(양쪽 장에 두 건씩, 같은 줄에 맞춘다). 첫 프로젝트가 펼쳐진 채로 시작한다. 지금 펼침만 그린다. 좌우 버튼과 좌우 화살표 키로 넘기고, 진행 막대의 칸을 누르면 그 펼침으로 바로 간다(§5). 넘길 수 없는 쪽 버튼은 `aria-disabled`에 `opacity-60 cursor-not-allowed`로 둔다 (2026-12-11). lg 미만은 기존 세로 카드 목록 그대로 (2026-11-30) |
 | 섹션 제목 | 각 `pages/main/*/index.tsx` | `text-ink font-bold` (전 섹션 교체 완료, 크기는 §3.2에서) | — | — | |
 
 ---
@@ -355,6 +355,12 @@
 - [2026-12-13] Profile의 소개 아래에 핵심 역량 세 가지를 목록으로 더한다(사용자 요청, 자리는 사용자가 정함: 사진 아래 남는 공간). 역량마다 제목 한 줄과 근거 한 줄이고, 근거의 숫자와 프로젝트 이름은 사용자가 준 그대로다. 새 토큰, 버튼, 아이콘, 애니메이션 없이 문제 해결 사례 목록의 모양을 다시 썼다. 옆으로 세 칸을 고르지 않은 것은 칸 하나가 약 213px이 되어 근거 문장이 네댓 줄로 쪼개지기 때문이다. 소개 글의 마지막 문장("지금은 만든 화면을 실제 기기에서 끝까지 확인합니다.")은 첫 역량의 제목과 같은 말이라 뺐다. 빌드 미리보기에서 잰 Profile 섹션 높이(더하기 전 → 뒤): 1440×900에서 900 → 900px(한 화면 그대로, 왼쪽 칸 457px이 오른쪽 경험 칸 424px보다 길어졌다), 1309×655에서 680 → 713px, 1024×647에서 680 → 822px, 768 너비에서 862 → 1,119px, 390 너비에서 1,363 → 1,709px. 근거는 1440 너비에서 한 줄, 두 줄, 한 줄이고 390 너비에서는 세 줄씩이다. 다섯 너비 모두 가로로 넘치는 요소는 없다
 - [2026-12-13] 핵심 역량을 가로 세 칸으로 놓고 칸 제목 "핵심 역량"을 교육·협업 경험과 같은 모양으로 붙인다(사용자 결정, 세로 목록을 화면에서 본 뒤). 바로 위 항목의 "세로로 쌓는다", "보이는 제목은 없다"를 대체한다. md 미만은 세로 그대로다. 빌드 미리보기에서 잰 Profile 섹션 높이: 1440×900에서 900px(한 화면, 왼쪽 칸 439px · 오른쪽 칸 424px), 1309×655에서 695px, 1024×647에서 804px, 768 너비에서 1,100px, 390 너비에서 1,757px. 칸 폭은 1440 너비에서 213px(근거 3 · 4 · 4줄), 1024 너비에서 155px(5 · 6 · 5줄), 768 너비에서 199px(4 · 5 · 4줄)이다 — 좁은 칸에서 근거가 여러 줄로 나뉘는 것은 가로 배치를 고르며 받아들였다. 다섯 너비 모두 가로로 넘치는 요소는 없다. SSAFY 15기의 기간을 "2026.01 - 현재"에서 "2026.01 - 2026.12"로 고쳤다(사용자가 알려 준 값)
 - [2026-12-13] Skills 타일의 hover 색을 `brand`에서 다시 기술마다 다른 색으로 되돌리고, 핵심 역량은 Skills 타일처럼 테두리 칸에 담아 hover에 `brand`를 쓴다(사용자 결정). 같은 날의 "hover 색을 `brand` 하나로"와 "토큰 10개 삭제"를 대체한다: Skills 타일에만 쓰는 토큰 9개(`tech-vite` · `tech-framer` · `tech-lenis` · `tech-jest` · `tech-testing-library` · `tech-vitest` · `tech-figma` · `tech-photoshop` · `tech-spring`)를 같은 값으로 되살렸고, Java 타일용 `tech-java`(`#ed8b00`, 아이콘의 주황)를 더했다. 쓰는 타일이 없는 `tech-lottie`는 되살리지 않았다. 핵심 역량의 "항목마다 위쪽 선"도 대체한다 — 칸으로 감싸면서 칸 사이를 `gap-3`으로 두었다. 빌드 미리보기에서 잰 값: Profile 섹션 높이는 1440×900에서 900px(한 화면, 왼쪽 칸 468px · 오른쪽 칸 424px), 1309×655에서 724px, 1024×647에서 837px, 768 너비에서 1,141px, 390 너비에서 1,888px. 역량 칸은 1440 너비에서 221×178px(제목 두 줄씩, 근거 4 · 5 · 4줄), 1024 너비에서 163×222px(근거 5 · 7 · 6줄)이다. Skills의 높이는 그대로다(1440×900에서 678 / 835px). 다섯 너비 모두 가로로 넘치는 요소는 없다
+- [2026-12-16] Profile 핵심 역량의 문구는 역량마다 소제목 한 줄과 설명 한두 문장("~합니다")으로 쓰고, 설명에 프로젝트 이름과 수치를 넣지 않는다(사용자 결정). 2026-12-13의 "근거의 숫자와 프로젝트 이름은 사용자가 준 그대로다"를 대체한다 — 근거는 Projects 섹션의 문제 해결 사례가 맡고, Profile은 무엇을 잘 다루는지만 말한다. 설명에 쓰는 기술 용어는 사용자가 직접 설명할 수 있는 것만 쓴다. 소개 글과 역량 설명에서는 가운뎃점으로 낱말을 잇지 않고, "A가 아니라 B" 식의 대비 문장과 다짐으로 끝나는 선언문, 근거 없는 수식어를 쓰지 않는다(사용자가 자기 글에 두는 기준). 절차는 `.agents/rules/70-profile-copy.md`
+- [2026-12-16] Profile 핵심 역량을 넷(실기기 확인, 기준과 측정, 디자인 토큰, AI 도구와 기준)으로 늘리고 md 이상은 두 칸씩 두 줄로 놓는다. 소제목은 한글로 쓰고 번호를 붙이지 않는다(사용자 결정). 2026-12-13의 "가로 세 칸"을 대체한다 — 칸이 넓어져 두 문장 설명이 덜 쪼개지고, 역량 사이에 순서가 없어 번호가 전하는 것이 없다. 빌드 미리보기에서 같은 방법으로 잰 Profile 섹션 높이(바꾸기 전 → 뒤): 1440×900에서 900 → 900px(한 화면 그대로, 왼쪽 칸 468 → 510px · 오른쪽 칸 424px), 1309×655에서 724 → 766px, 1024×647에서 838 → 876px, 768 너비에서 1,119 → 1,218px, 390 너비에서 1,899 → 2,019px. 칸 폭은 1440 너비에서 221 → 338px(설명 3 · 3 · 2 · 2줄), 1024 너비에서 168 → 258px(4 · 4 · 3 · 3줄), 768 너비에서 212 → 325px이다. 다섯 너비 모두 가로로 넘치는 요소는 없다
+- [2026-12-16] 밝은 바닥(`canvas`)을 `#f5f3f4`에서 흰색(`#ffffff`)으로 바꾼다(사용자 결정: "너무 어둡고 칙칙해 보인다"). 첫 화면, 헤더, Contact의 어두운 면은 그대로다. canvas와 surface가 같은 색이 되어 2026-08-25의 "canvas → surface → canvas로 번갈아 쌓는다"와 "카드에 테두리를 두르지 않는다"를 대체한다: 바닥 위의 흰 카드(프로젝트 책과 넘기는 버튼, 프로젝트 카드, 글 항목)는 `border-line` 1px 선을 두르고, 흰 카드 안의 들어간 면(프로젝트 화면 자리, 색 없는 기술 칩)과 인라인 코드는 `bg-ink/5`로 둔다. 새 토큰은 없다
+- [2026-12-16] Profile에서 교육·협업 경험을 빼고(사용자 결정), 그 카드의 모양을 핵심 역량에 쓴다. 핵심 역량은 사진과 소개 아래에 네 칸 한 줄로 놓는다(사용자 결정). 같은 날의 "두 칸씩 두 줄"과 2026-12-13의 두 칸 배치, 테두리 칸과 brand hover를 대체한다. md에서 두 칸씩 놓는 것은 네 칸이면 카드가 너무 좁아지기 때문이다(Claude가 정함). 빌드 미리보기에서 잰 Profile 섹션 높이: 1440×900에서 900px(한 화면), 1309×655와 1024×647에서 784px, 768 너비에서 1,014px, 390 너비에서 1,691px. 다섯 너비 모두 가로로 넘치는 요소는 없다
+- [2026-12-16] 브랜드 톤을 빨강에서 초록으로 바꾼다(사용자 결정, Figma "팔레트 밖 색"). 빨강 4색이 맡던 자리를 같은 역할끼리 옮겼다: `brand` `#ba181b` → `#15803d`, `accent` `#e5383b` → `#399b59`, `brand-hover` `#a4161a` → `#127136`. 2026-11-26의 "빨강 4"와 2026-11-30의 "초록은 첫 화면 렌즈 안에서만", "강조 낱말은 빨강"을 대체한다. `#399b59`를 brand로 쓰지 않은 것은 흰 글자와의 대비가 3.5라 버튼 글자 기준(4.5)에 못 미치기 때문이다. hover는 팔레트 밖 색에 맞는 값이 없어 Claude가 정했다(사용자 확인 전)
+- [2026-12-16] Profile 핵심 역량 카드를 사용자가 Figma에 직접 그린 카드로 바꾼다(사용자 결정). 흰 면, 초록 점선 테두리, 번호 원, `<소제목 />`, 모서리 장식을 쓴다. 같은 날의 "교육·협업 경험 카드의 모양을 쓴다"와 "번호를 붙이지 않는다"를 대체한다. 설명의 줄바꿈(`\n`)은 화면에 그대로 보인다(`whitespace-pre-line`). 모서리 SVG는 내보낸 파일의 display-p3 색이 번호보다 진하게 보여 sRGB 값만 남겼다. 빌드 미리보기에서 잰 Profile 섹션 높이: 1440×900에서 900px(한 화면), 1309×655에서 764px, 1024×647에서 788px, 768 너비에서 1,048px, 390 너비에서 1,759px. 다섯 너비 모두 가로로 넘치는 요소는 없다
 -
 
 ---
@@ -370,4 +376,5 @@
 - Tailwind v4 자동 소스 스캔이 `docs/*.md`·`README.md`의 클래스 문자열까지 읽어 `bg-slate-900/600`, `text-slate-100/300` 같은 **쓰이지 않는 유틸리티를 빌드 CSS에 생성**(2026-08-21 발견). 해롭진 않지만 "토큰 외 색 금지" 감사 때 노이즈 → `App.css`에 `@source not "../../docs"` 추가 검토. **선행 조건(Skills 배치 완료 + `src/**` raw 색 클래스 0)은 2026-08-25에 충족** — 이제 넣기만 하면 됨. 단 테스트 파일(`src/tests/**`)에도 클래스 문자열이 남아 있으므로 감사 스크립트를 만든다면 그쪽도 제외 대상.
 - ~~`Skills/SkillCategory.tsx`의 탭이 `<li onClick>` — 키보드 포커스·엔터가 안 되고 role도 없음~~ — **닫힘 (2026-12-01)**: Skills 섹션을 Profile로 합치면서 탭을 없애고 모든 분류를 한꺼번에 보인다. 누르는 요소가 남지 않았다.
 - ~~1024px 미만에는 위쪽 메뉴가 없다~~ — **닫힘 (2026-11-30)**: 헤더를 위에 고정하고 lg 미만에서는 메뉴 버튼으로 펼치는 메뉴를 뒀다 (§7 헤더).
+- ~~Profile 핵심 역량의 항목 수, 번호 표기, 소제목 언어~~ — **닫힘 (2026-12-16)**: 넷을 가로 한 줄로(md는 두 칸씩), 번호를 붙이고 한글 소제목으로 쓴다 (§7 프로필 묶음, §9).
 -
