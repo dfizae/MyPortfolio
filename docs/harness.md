@@ -14,7 +14,7 @@
 AGENTS.md            # 하네스 지침 — 규칙·스킬 적용, 승인, 완료와 보고 (CLAUDE.md가 @AGENTS.md로 불러온다)
 CLAUDE.md            # 프로젝트 정보 — 명령, 구조, 디자인·콘텐츠 규칙, 작업 관례
 docs/DESIGN.md       # 디자인 값과 의도의 단일 소스
-.agents/             # 하네스 정본 — rules/(00~60), skills/(4종)
+.agents/             # 하네스 정본 — rules/(00~70), skills/(4종)
 .claude/             # Claude Code 미러(rules, skills) + settings.json(권한, 편집 직후 훅)
 scripts/             # check-tokens · token-allowlist.json · check-design · design-baseline.json · sync-harness · check-harness · hooks/post-edit-check
 skills-lock.json     # 스킬 출처 기록
@@ -42,6 +42,7 @@ pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatt
 | `40-styling-accessibility` | 화면, 공용 컴포넌트, styles | DESIGN.md 단일 소스, tokens:check와 허용 목록, 모션 재사용, 마크업·포커스·링크 |
 | `50-error-security` | src, content, env | 오류 UX, 빈 상태, 공개 사이트 개인정보, VITE_ 변수, HTML 주입 범위 |
 | `60-dependencies-tests` | package, 설정, 테스트 | pnpm 전용, 승인 대상, Vitest 범위와 형식 |
+| `70-profile-copy` | Text.ts, Profile 화면과 테스트 | 사실만 쓰기, 핵심 역량의 형식, 문장 기준, 고치는 순서 |
 
 ## 스킬
 

@@ -21,11 +21,11 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Projects · Posts · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
 - `src/components/common/` — 공용 (Gnb: 모든 페이지 위에 고정된 헤더, ScrollFadeIn, AnimatedLetters, LottieIcon)
-- `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `Experience.ts` `HyperLink.ts` `ImageInfo.ts`
+- `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `HyperLink.ts` `ImageInfo.ts`
 - `src/styles/App.css` — 전역 CSS, 폰트(@font-face), `@theme` 토큰
 - `src/tests/` — vitest + React Testing Library (jsdom, IntersectionObserver 모킹은 `setup.ts`)
 - `tailwind.config.js` — v3 잔재. Tailwind v4에선 읽지 않음. 토큰은 `@theme`에만 둔다.
-- `.agents/` — 하네스 정본(`rules/` 00~60, `skills/` 4종). `.claude/`는 그 미러와 `settings.json`(권한, 편집 직후 훅)이다. `.claude/`의 rules·skills는 직접 고치지 않는다.
+- `.agents/` — 하네스 정본(`rules/` 00~70, `skills/` 4종). `.claude/`는 그 미러와 `settings.json`(권한, 편집 직후 훅)이다. `.claude/`의 rules·skills는 직접 고치지 않는다.
 - `scripts/` — 토큰·디자인·하네스 검사(`check-tokens.cjs`, `token-allowlist.json`, `check-design.cjs`, `design-baseline.json`, `check-harness.cjs`, `sync-harness.cjs`, `hooks/post-edit-check.cjs`)
 
 ## 디자인 규칙 — 상세·단일 소스는 `docs/DESIGN.md`

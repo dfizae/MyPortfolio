@@ -18,6 +18,7 @@
   | 40 | 토큰·모션·접근성, `tokens:check`와 허용 목록 |
   | 50 | 오류 처리, 공개 사이트 개인정보, 환경 변수와 HTML 주입 |
   | 60 | pnpm, 설정 변경 승인, Vitest 테스트 범위 |
+  | 70 | Profile 소개 글과 핵심 역량 문구: 사실만 쓰기, 형식, 고치는 순서 |
 
 - `.claude/`의 `rules/`, `skills/`는 Claude Code용 미러다. `.agents/`를 고치고 `pnpm run harness:sync`로 미러를 갱신한다. `.claude/rules`, `.claude/skills`를 직접 고치지 않는다(편집 직후 훅이 `.agents/` 변경을 자동으로 동기화한다).
 - 디자인 값과 의도의 단일 소스는 `docs/DESIGN.md`다. 규칙·스킬·이 파일에 디자인 값을 옮겨 적지 않는다.
