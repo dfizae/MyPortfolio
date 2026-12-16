@@ -19,7 +19,8 @@ type AppProps = { pinnedPosts: PostSummary[]; recentPosts: PostSummary[] };
 // Skills 섹션은 2026-12-01 Profile로 합쳤다가 2026-12-13에 다시 꺼냈다. 자리는 글 섹션 다음이다 (DESIGN.md §9 2026-11-23, 2026-12-13).
 // 섹션 id는 헤더 메뉴의 앵커다. 위에 고정된 헤더에 가리지 않도록 헤더 높이만큼 scroll-mt를 둔다.
 function App({ pinnedPosts, recentPosts }: AppProps) {
-  useSmoothScroll();
+  // 첫 화면에서 아래로 스크롤하면 Profile까지 한 번에 내려간다
+  useSmoothScroll('profile');
   const categories = useNavCategories();
 
   return (

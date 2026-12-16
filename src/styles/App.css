@@ -54,6 +54,7 @@
 
   --animate-ring: ring-turn 24s linear infinite;         /* 로고 원의 점선 테두리 (DESIGN.md §5) → animate-ring */
   --animate-dash: dash-turn 24s linear infinite;         /* 핵심 역량 카드의 점선 테두리가 둘레를 따라 흐른다 → animate-dash */
+  --animate-caret: caret-blink 1s steps(1) infinite;     /* Profile 도입의 입력 커서 → animate-caret */
   --animate-marquee: marquee-slide 28s linear infinite;  /* 첫 화면 아래 띠 → animate-marquee */
   --animate-flicker: neon-flicker 5s linear infinite;      /* 로고 원의 제목 글자 깜빡임 → animate-flicker */
   --animate-glint: letter-glint 3s linear infinite;        /* 첫 화면 부제목 글자가 차례로 밝아졌다 돌아온다 → animate-glint */
@@ -70,6 +71,9 @@
 /* 둘레가 1인 선(pathLength=1)의 점선을 한 바퀴 옮긴다. */
 @keyframes dash-turn {
   to { stroke-dashoffset: -1; }
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
 }
 @keyframes marquee-slide {
   to { transform: translateX(-50%); }

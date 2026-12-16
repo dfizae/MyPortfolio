@@ -1,5 +1,7 @@
 import { useId } from "react";
+import { motion } from "framer-motion";
 import { MESSAGE } from "../../../constants/Text";
+import { riseVariants } from "./introVariants";
 
 export type Strength = {
   title: string;
@@ -49,10 +51,10 @@ export default function ProfileStrengths({ strengths }: { strengths: readonly St
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 id={titleId} className="text-xl font-bold md:text-2xl">{MESSAGE.MY_STRENGTHS_TITLE}</h2>
+      <motion.h2 id={titleId} variants={riseVariants} className="text-xl font-bold md:text-2xl">{MESSAGE.MY_STRENGTHS_TITLE}</motion.h2>
       <ul aria-labelledby={titleId} className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
         {strengths.map(({ title, description }, i) => (
-          <li key={title} className="relative flex flex-col gap-3 rounded-2xl bg-surface p-5.75 text-ink">
+          <motion.li key={title} variants={riseVariants} className="relative flex flex-col gap-3 rounded-2xl bg-surface p-5.75 text-ink">
             <DashedBorder />
             <div className="flex items-center gap-3">
               <NumberMark number={i + 1} />
@@ -67,7 +69,7 @@ export default function ProfileStrengths({ strengths }: { strengths: readonly St
             {/* 위아래 테두리에 붙는 빗금 장식. 밑변이 점선 위에 겹치게 테두리 두께(3px)만큼 안으로 넣는다. */}
             <img src={`${DECOR_DIR}/edge-slash.svg`} alt="" className="absolute right-16.75 bottom-full w-10 translate-y-0.75" />
             <img src={`${DECOR_DIR}/edge-slash.svg`} alt="" className="absolute top-full left-18.75 w-10 -translate-y-0.75 rotate-180" />
-          </li>
+          </motion.li>
         ))}
       </ul>
     </div>

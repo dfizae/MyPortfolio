@@ -38,6 +38,7 @@ export const MESSAGE = Object.freeze({
     
     // Profile 섹션
     NAME: "김재영",
+    HANDLE: "dfizae", // 사원증의 닉네임. 도입 애니메이션의 마지막 글자(ProfileIntro.ts)와 같아야 한다
     CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 졸업", 
     EMAIL: "이메일: gaza1268@naver.com",
     MY_DIRECTION_COMMENT: "학과 모바일 프로그래밍 수업의 팀 과제 발표에서 건물 소방 앱을 봤습니다.\n불이 난 곳과 소화기, 소화전, 비상구의 위치를 직관적으로 알려 주는 UI였습니다.\n좋은 서비스를 제공하려면 좋은 UI/UX가 필요하다는 데 매력을 느껴 개발을 시작했습니다.",
