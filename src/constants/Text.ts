@@ -68,8 +68,6 @@ export const MESSAGE = Object.freeze({
 
     // Skills 섹션
     SKILLS_SECTION_TITLE: "Skills",
-    SKILLS_FILTER_LABEL: "기술 분류",
-    SKILLS_LIST_LABEL: "기술 목록",
 
     // Contact 폼
     FORM_SUCCESS_TITLE: "감사합니다!",

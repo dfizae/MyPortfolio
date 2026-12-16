@@ -2,6 +2,7 @@ import { SKILL_BADGES } from "../../../constants/Projects";
 import type { Project, ProjectLinks } from "../../../constants/Projects";
 import { MESSAGE } from "../../../constants/Text";
 import { IMAGE_INFO } from "../../../constants/ImageInfo";
+import SkillChip from "../../../components/common/SkillChip";
 
 // 링크 아이콘 순서. 값이 있는 링크만 그린다 (DESIGN.md §9 2026-10-12).
 const LINK_ICONS: { key: keyof ProjectLinks; icon: string; alt: string }[] = [
@@ -15,16 +16,9 @@ const LINK_ICONS: { key: keyof ProjectLinks; icon: string; alt: string }[] = [
 export function ProjectSkills({ project }: { project: Project }) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label={MESSAGE.PROJECT_STACK}>
-      {project.skill.map((skill) => {
-        const badge = SKILL_BADGES[skill];
-        return (
-          <li key={skill} className={`flex items-center gap-1.5 text-ink rounded-lg text-sm px-3 py-1 ${badge?.tint ?? "bg-ink/5"}`}>
-            {/* 기술 이름이 바로 옆에 있어 아이콘은 장식으로 둔다. */}
-            {badge?.icon && <img src={badge.icon} alt="" loading="lazy" className="size-4" />}
-            {skill}
-          </li>
-        );
-      })}
+      {project.skill.map((skill) => (
+        <SkillChip key={skill} name={skill} {...SKILL_BADGES[skill]} />
+      ))}
     </ul>
   );
 }

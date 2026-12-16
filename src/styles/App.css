@@ -27,7 +27,7 @@
   --color-code: #89e4a7;         /* 첫 화면 로고 원의 픽셀 글자 (로고 글자색), 핵심 역량 카드의 점선 테두리와 구분선 */
   --color-code-line: #399b59;    /* 첫 화면 로고 원의 점선 테두리 (로고 점선색), 핵심 역량 카드의 번호 */
 
-  /* 기술 색 (DESIGN.md §2.1 기술 칩 색). 프로젝트 기술 칩 바탕에 /30으로 연하게 쓰고(bg-tech-react/30), Skills 타일의 hover 테두리와 아래 띠에 쓴다 */
+  /* 기술 색 (DESIGN.md §2.1 기술 칩 색). Projects와 Skills의 기술 칩 바탕에 /30으로 연하게 쓴다(bg-tech-react/30) */
   --color-tech-react: #61dafb;
   --color-tech-typescript: #3178c6;
   --color-tech-javascript: #f7df1e;
@@ -43,7 +43,6 @@
   --color-tech-jenkins: #d24939;
   --color-tech-vite: #8877fe;
   --color-tech-framer: #6706ff;
-  --color-tech-lenis: #ff98a2;
   --color-tech-jest: #c63d14;
   --color-tech-testing-library: #fb4444;
   --color-tech-vitest: #00ff74;
