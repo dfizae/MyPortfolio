@@ -41,7 +41,7 @@ function DashedBorder() {
 }
 
 // 핵심 역량: 칸 제목 아래에 역량 카드를 lg 이상은 네 칸 한 줄, md는 두 칸씩, 그 아래에서는 위에서 아래로 쌓는다.
-// 카드는 사용자가 Figma에 그린 모양이다: 흰 면에 초록 점선 테두리, 번호 원, <소제목 />, 두 모서리의 장식 (DESIGN.md §7 핵심 역량 카드).
+// 카드는 사용자가 Figma에 그린 모양이다: 흰 면에 초록 점선 테두리, 번호 원, <소제목 />, 위아래 테두리의 빗금 장식 (DESIGN.md §7 핵심 역량 카드).
 // 항목이 없으면 제목까지 그리지 않는다.
 export default function ProfileStrengths({ strengths }: { strengths: readonly Strength[] }) {
   const titleId = useId();
@@ -50,7 +50,7 @@ export default function ProfileStrengths({ strengths }: { strengths: readonly St
   return (
     <div className="flex flex-col gap-4">
       <h2 id={titleId} className="text-xl font-bold md:text-2xl">{MESSAGE.MY_STRENGTHS_TITLE}</h2>
-      <ul aria-labelledby={titleId} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <ul aria-labelledby={titleId} className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
         {strengths.map(({ title, description }, i) => (
           <li key={title} className="relative flex flex-col gap-3 rounded-2xl bg-surface p-5.75 text-ink">
             <DashedBorder />
@@ -64,9 +64,9 @@ export default function ProfileStrengths({ strengths }: { strengths: readonly St
             </div>
             <div aria-hidden="true" className="h-0.5 bg-code" />
             <p className="text-base whitespace-pre-line">{description}</p>
-            {/* 테두리 위에 겹치는 모서리 장식 */}
-            <img src={`${DECOR_DIR}/corner-top-right.svg`} alt="" className="absolute top-0 right-0 size-9" />
-            <img src={`${DECOR_DIR}/corner-bottom-left.svg`} alt="" className="absolute bottom-0 left-0 size-9" />
+            {/* 위아래 테두리에 붙는 빗금 장식. 밑변이 점선 위에 겹치게 테두리 두께(3px)만큼 안으로 넣는다. */}
+            <img src={`${DECOR_DIR}/edge-slash.svg`} alt="" className="absolute right-16.75 bottom-full w-10 translate-y-0.75" />
+            <img src={`${DECOR_DIR}/edge-slash.svg`} alt="" className="absolute top-full left-18.75 w-10 -translate-y-0.75 rotate-180" />
           </li>
         ))}
       </ul>
