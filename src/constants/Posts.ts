@@ -31,4 +31,5 @@ export type PostSummary = {
   pinned: boolean
 }
 
-export type Post = PostSummary & { html: string }
+// markdown은 복사 버튼이 쓰는 원문(frontmatter 제외)이다.
+export type Post = PostSummary & { html: string; markdown: string }

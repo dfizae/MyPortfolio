@@ -14,7 +14,7 @@ export default function Skills() {
     <section className="flex w-full flex-col items-center justify-center bg-canvas px-4 py-16 md:py-24 lg:min-h-screen lg:pt-6 lg:pb-22">
       <div className="flex w-full max-w-6xl flex-col gap-4 md:px-8 lg:px-6">
         <ScrollFadeIn direction="down" className="flex items-center gap-4">
-          <LottieIcon animationData={skillsAnimationData} className="w-20 h-20 md:w-24 md:h-24 lg:w-12 lg:h-12" />
+          <LottieIcon animationData={skillsAnimationData} className="size-21 md:size-25 lg:size-13" />
           <AnimatedLetters text={MESSAGE.SKILLS_SECTION_TITLE} className="text-4xl font-bold text-ink lg:text-5xl" />
         </ScrollFadeIn>
 

@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { Menu } from 'lucide-react'
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
 import type { NavCategory } from '../../hooks/useNavCategories'
 import { MESSAGE } from '../../constants/Text'
 import { IMAGE_INFO } from '../../constants/ImageInfo'
@@ -69,15 +71,23 @@ function ExternalLinks() {
 }
 
 // 모든 페이지 위에 고정된 헤더 (어두운 면): 로고, 메뉴, 외부 링크 (DESIGN.md §7 헤더, §9 2026-11-30).
-// lg 이상은 한 줄에 다 보이고, 그 아래에서는 메뉴 버튼으로 펼친다.
+// lg 이상은 한 줄에 다 보이고, 그 아래에서는 메뉴 버튼으로 오른쪽에서 여는 메뉴(shadcn/ui Sheet)에 담는다.
 export default function Gnb({ menus, anchorPrefix = '', categories = [] }: GnbProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const closeMenu = () => setIsMenuOpen(false);
 
+    // 메뉴를 연 채로 화면이 lg 이상으로 넓어지면 닫는다. 메뉴 버튼이 사라져 뒤 화면의 잠금만 남기 때문이다.
+    useEffect(() => {
+        if (!isMenuOpen) return;
+        const desktop = window.matchMedia?.('(min-width: 64rem)');
+        desktop?.addEventListener('change', closeMenu);
+        return () => desktop?.removeEventListener('change', closeMenu);
+    }, [isMenuOpen]);
+
     return (
         <header className="sticky top-0 z-30 w-full border-b border-night-muted/30 bg-night">
             <div className="relative flex h-16 items-center justify-between px-5 lg:px-8">
-                <Link to="/" className={`text-xl font-extrabold text-night-ink ${FOCUS_CLASS}`} onClick={closeMenu}>
+                <Link to="/" className={`text-xl font-extrabold text-night-ink ${FOCUS_CLASS}`}>
                     {MESSAGE.TITLE}
                 </Link>
 
@@ -89,29 +99,24 @@ export default function Gnb({ menus, anchorPrefix = '', categories = [] }: GnbPr
                     <ExternalLinks />
                 </div>
 
-                {/* lg 미만: 메뉴 버튼 */}
-                <button
-                    type="button"
-                    aria-expanded={isMenuOpen}
-                    aria-controls="mobile-menu"
-                    aria-label={isMenuOpen ? MESSAGE.MENU_CLOSE : MESSAGE.MENU_OPEN}
-                    onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
-                    className={`flex size-10 items-center justify-center text-night-ink lg:hidden ${FOCUS_CLASS}`}
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-none stroke-current stroke-2">
-                        <path strokeLinecap="round" d={isMenuOpen ? 'M5 5l14 14M19 5L5 19' : 'M4 7h16M4 12h16M4 17h16'} />
-                    </svg>
-                </button>
+                {/* lg 미만: 메뉴 버튼과 오른쪽에서 열리는 메뉴 */}
+                <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+                    <SheetTrigger
+                        aria-label={MESSAGE.MENU_OPEN}
+                        className={`flex size-10 items-center justify-center text-night-ink lg:hidden ${FOCUS_CLASS}`}
+                    >
+                        <Menu aria-hidden="true" className="size-6" />
+                    </SheetTrigger>
+                    <SheetContent closeLabel={MESSAGE.MENU_CLOSE}>
+                        <SheetTitle className="sr-only">{MESSAGE.NAV_LABEL}</SheetTitle>
+                        <nav aria-label={MESSAGE.NAV_LABEL} className="flex flex-col gap-5 text-xl font-bold">
+                            <MenuList menus={menus} anchorPrefix={anchorPrefix} categories={categories} className="flex flex-col gap-5" onNavigate={closeMenu} />
+                            <div aria-hidden="true" className="h-px w-full bg-night-muted/40" />
+                            <ExternalLinks />
+                        </nav>
+                    </SheetContent>
+                </Sheet>
             </div>
-
-            {/* lg 미만: 펼친 메뉴 */}
-            {isMenuOpen && (
-                <nav id="mobile-menu" aria-label={MESSAGE.NAV_LABEL} className="absolute left-0 top-full flex w-full flex-col gap-5 bg-ink p-5 text-xl font-bold lg:hidden">
-                    <MenuList menus={menus} anchorPrefix={anchorPrefix} categories={categories} className="flex flex-col gap-5" onNavigate={closeMenu} />
-                    <div aria-hidden="true" className="h-px w-full bg-night-muted/40" />
-                    <ExternalLinks />
-                </nav>
-            )}
         </header>
     );
 }

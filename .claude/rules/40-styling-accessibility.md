@@ -39,8 +39,9 @@ paths:
 
 - 모달, 드롭다운, 선택 상자, 콤보박스, 토스트처럼 포커스 이동과 키보드 조작을 직접 만들기 까다로운 부품이 필요하면 shadcn/ui에서 맞는 것을 골라 쓰고, 무엇을 골랐는지 보고에 적는다.
 - 칩, 버튼, 카드, 입력칸처럼 DESIGN.md §7에 이미 있는 요소는 기존 것을 쓴다. shadcn/ui 것으로 바꾸지 않는다.
-- 아직 설치하지 않았다(`components.json`이 없다). 처음 필요해졌을 때 들어올 패키지와 바뀔 설정 파일을 알리고 확인받은 뒤 설치한다(규칙 60). 설치한 뒤에는 이미 있는 패키지로 되는 부품은 묻지 않고 더한다.
-- 설치 방법은 기억에 기대지 말고 공식 문서(https://ui.shadcn.com/docs/installation/react-router)를 확인한다. 명령은 pnpm으로 바꿔 실행한다.
+- 설치돼 있다(`components.json`, 2026-12-17). 부품은 `src/components/ui/`에 두고 지금은 `sheet`(모바일 메뉴)와 `sonner`(토스트)가 있다. 더할 때는 `pnpm dlx shadcn@latest add <이름> --dry-run`으로 바뀔 파일과 패키지를 먼저 본다. 이미 있는 패키지로 되는 부품은 묻지 않고 더하고, 새 패키지가 들어오면 먼저 묻는다(규칙 60).
+- 사용법은 기억에 기대지 말고 공식 문서(https://ui.shadcn.com/docs/components)를 확인한다. 다크모드가 없으니 `next-themes`가 따라 들어오면 지운다.
+- 가져온 파일에서 쓰지 않는 하위 부품은 지운다. 클래스를 밖에서 덮어쓸 일이 없으면 `cn`도 뺀다(모든 페이지가 받는 파일이 gzip 12KB 커진다, 2026-12-17 측정). 화면을 덮는 부품에는 `data-lenis-prevent`를 둔다(DESIGN.md §9 2026-12-17).
 - 가져온 코드는 이 프로젝트의 코드로 본다. 색, 모서리, 그림자, 모션 클래스(`bg-primary`, `text-muted-foreground` 등)를 `@theme` 토큰으로 바꾸고, `dark:`와 `md:` `lg:` 밖의 반응형 클래스는 지운다. shadcn/ui의 색 변수 묶음을 `App.css`에 남기지 않는다. 설치 명령이 `App.css`를 고치면 diff를 보고 되돌린다.
 - 새로 들인 부품은 DESIGN.md §7에 행을 더하고 `pnpm run tokens:check`를 통과시킨다. 문구는 `Text.ts`에 둔다.
 

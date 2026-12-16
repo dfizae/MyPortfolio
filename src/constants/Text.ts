@@ -15,6 +15,10 @@ export const MESSAGE = Object.freeze({
     POSTS_RECENT_TITLE: "최근 글",
     POSTS_EMPTY: "아직 글이 없습니다.",
     POSTS_BACK_HOME: "홈으로",
+    POST_COPY: "마크다운 복사",
+    POST_COPY_DONE: "마크다운을 복사했습니다.",
+    POST_COPY_FAILED: "복사하지 못했습니다. 다시 눌러 주세요.",
+    TOAST_LABEL: "알림",
     // 위쪽 메뉴의 글 분류 링크 (메뉴 라벨은 영문, DESIGN.md §6)
     NAV_STUDY: "Study",
     NAV_RETROSPECT: "Retrospective",
