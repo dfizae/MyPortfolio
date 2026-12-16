@@ -16,8 +16,9 @@ export default function ProfileInfo({ isShown, meaningRef }: ProfileInfoProps) {
       animate={isShown ? "visible" : "hidden"}
       className="flex min-w-0 flex-col gap-5 md:flex-1"
     >
-      <p ref={meaningRef} className={`flex flex-wrap gap-x-1.5 text-lg font-bold lg:text-xl ${isShown ? "" : "opacity-0"}`}>
-        {MESSAGE.HANDLE_MEANING.map((part) => <span key={part}>{part}</span>)}
+      <p ref={meaningRef} className={`flex flex-wrap gap-x-1.5 text-2xl font-bold ${isShown ? "" : "opacity-0"}`}>
+        <span className="text-brand">{MESSAGE.HANDLE}</span>
+        <span>{MESSAGE.HANDLE_MEANING}</span>
       </p>
       <ul className="flex flex-col gap-2">
         {[MESSAGE.CERTIFICATE, MESSAGE.EMAIL].map((message) => (

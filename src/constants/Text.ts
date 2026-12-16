@@ -38,8 +38,9 @@ export const MESSAGE = Object.freeze({
     
     // Profile 섹션
     NAME: "김재영",
-    HANDLE: "dfizae", // 사원증의 닉네임. 도입 애니메이션의 마지막 글자(ProfileIntro.ts)와 같아야 한다
-    HANDLE_MEANING: ["definition + zae", "= 나(김재영)를 정의하다"], // 닉네임의 뜻. 좁은 화면에서는 두 덩어리 사이에서 줄을 바꾼다
+    HANDLE: "Dfizae", // 사원증의 닉네임. 도입 애니메이션의 마지막 글자(ProfileIntro.ts)와 같아야 한다
+    HANDLE_ORIGIN: "Definition + zae", // 닉네임을 만든 낱말. 도입에서 닉네임에 쓰인 글자만 남아 HANDLE이 된다
+    HANDLE_MEANING: "= 나(김재영)를 정의하다.", // 닉네임 뒤에 이어지는 뜻. 좁은 화면에서는 이 앞에서 줄을 바꾼다
     INTRO_SKIP: "Skip",
     CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 졸업", 
     EMAIL: "이메일: gaza1268@naver.com",

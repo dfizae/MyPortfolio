@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { INTRO_FRAMES } from '../../../constants/ProfileIntro';
+import { INTRO_FRAMES, ORIGIN_LETTERS } from '../../../constants/ProfileIntro';
 import { MESSAGE } from '../../../constants/Text';
 
 type ObserverCallback = (entries: Partial<IntersectionObserverEntry>[]) => void;
@@ -44,6 +44,10 @@ describe('Profile 도입 애니메이션', () => {
     expect(INTRO_FRAMES.at(-1)?.letters.map(({ char }) => char).join('')).toBe(MESSAGE.HANDLE);
   });
 
+  it('Definition + zae에서 남는 글자를 이으면 닉네임이어야 한다.', () => {
+    expect(ORIGIN_LETTERS.filter(({ isKept }) => isKept).map(({ char }) => char).join('')).toBe(MESSAGE.HANDLE);
+  });
+
   it('화면에 들어오면 타이핑을 시작하고, 끝나면 닉네임을 사원증에 보여야 한다.', async () => {
     const { container } = await renderProfile();
     act(() => notify([BELOW_SCREEN]));
@@ -81,13 +85,14 @@ describe('Profile 도입 애니메이션', () => {
   it('닉네임이 완성되면 뜻을 아래에 보이고, 끝나면 소개에 남겨야 한다.', async () => {
     const { container } = await renderProfile();
     act(() => notify([ON_SCREEN]));
-    INTRO_FRAMES.slice(0, -1).forEach(({ hold }) => act(() => { vi.advanceTimersByTime(hold); }));
-    expect(getStage(container)).toHaveTextContent(MESSAGE.HANDLE_MEANING[0]);
+    INTRO_FRAMES.slice(0, -2).forEach(({ hold }) => act(() => { vi.advanceTimersByTime(hold); }));
+    expect(getStage(container)).toHaveTextContent(`${MESSAGE.HANDLE_ORIGIN}${MESSAGE.HANDLE_MEANING}`);
 
+    act(() => { vi.advanceTimersByTime(INTRO_FRAMES.at(-2)!.hold); });
     act(() => { vi.advanceTimersByTime(INTRO_FRAMES.at(-1)!.hold); });
     act(() => { vi.advanceTimersByTime(3000); });
     expect(getStage(container)).toBeEmptyDOMElement();
-    expect(screen.getByText(MESSAGE.HANDLE_MEANING[0])).toBeInTheDocument();
+    expect(screen.getByText(MESSAGE.HANDLE_MEANING)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: MESSAGE.INTRO_SKIP })).not.toBeInTheDocument();
   });
 

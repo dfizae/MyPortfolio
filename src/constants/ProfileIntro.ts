@@ -1,3 +1,5 @@
+import { MESSAGE } from './Text';
+
 // Profile 도입 애니메이션의 타이핑 장면들 (DESIGN.md §5 Profile 도입).
 // 같은 id의 글자는 장면이 바뀌어도 같은 글자로 보고 자리만 옮긴다.
 export type IntroLetter = { id: string; char: string };
@@ -5,6 +7,7 @@ export type IntroFrame = {
   letters: IntroLetter[];
   caret: number;      // 커서 앞에 있는 글자 수
   hold: number;       // 다음 장면까지 머무는 시간(ms)
+  meaning?: 'origin' | 'handle'; // 아래에 보이는 닉네임의 뜻. origin은 Definition + zae, handle은 Dfizae로 줄어든 모습
   isMorph?: boolean;  // 치거나 지우는 대신 글자가 위아래로 바뀌는 장면
 };
 
@@ -35,9 +38,16 @@ export const INTRO_FRAMES: IntroFrame[] = [
   // ro를 지워 zae만 남긴다
   typeLatin('zaer', 140),
   typeLatin('zae', 350),
-  // 커서를 맨 앞에 두고 dfi를 친다
-  typeLatin('dzae', 120, 1),
-  typeLatin('dfzae', 120, 2),
-  // 닉네임이 완성되면 아래에 뜻이 나타난다. 읽을 시간을 둔다
-  typeLatin('dfizae', 1800, 3),
+  // 커서를 맨 앞에 두고 Dfi를 친다
+  typeLatin('Dzae', 120, 1),
+  typeLatin('Dfzae', 120, 2),
+  // 닉네임이 완성되면 아래에 뜻이 나타나고, 닉네임에 쓰인 글자만 초록으로 남아 Dfizae로 모인다
+  { ...typeLatin('Dfizae', 1600, 3), meaning: 'origin' },
+  { ...typeLatin('Dfizae', 1500, 3), meaning: 'handle' },
 ];
+
+// Definition + zae에서 닉네임에 쓰인 글자를 앞에서부터 찾아 표시한다: [D]e[f][i]nition + [z][a][e]
+export const ORIGIN_LETTERS = Array.from(MESSAGE.HANDLE_ORIGIN).reduce<{ char: string; isKept: boolean }[]>((letters, char) => {
+  const keptCount = letters.filter(({ isKept }) => isKept).length;
+  return [...letters, { char, isKept: char === MESSAGE.HANDLE[keptCount] }];
+}, []);

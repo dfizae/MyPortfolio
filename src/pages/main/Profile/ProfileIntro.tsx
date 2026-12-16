@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { INTRO_FRAMES } from "../../../constants/ProfileIntro";
+import { INTRO_FRAMES, ORIGIN_LETTERS } from "../../../constants/ProfileIntro";
 import { MESSAGE } from "../../../constants/Text";
 import type { IntroPhase } from "../../../hooks/useProfileIntro";
 
@@ -10,9 +10,11 @@ const FLIGHT = { delay: 0.7, stagger: 0.08, duration: 0.5 };
 const MEANING_DELAY = FLIGHT.delay + FLIGHT.stagger * (MESSAGE.HANDLE.length - 1);
 // 바뀌는 장면(jae0 → zaero)의 글자는 위아래로 엇갈리고, 치고 지우는 장면은 바로 바뀐다.
 const MORPH_SECONDS = 0.3;
+// 닉네임의 뜻이 Dfizae로 줄어드는 시간(초). 남는 글자가 초록으로 바뀌며 모인다.
+const GATHER_SECONDS = 0.6;
 
 const TEXT_CLASS = "text-6xl leading-none font-bold text-ink";
-const MEANING_CLASS = "text-lg font-bold text-ink md:text-2xl";
+const MEANING_CLASS = "text-2xl font-bold";
 
 const letterVariants: Variants = {
   enter: (isMorph: boolean) => ({ opacity: isMorph ? 0 : 1, y: isMorph ? 20 : 0 }),
@@ -67,6 +69,7 @@ export default function ProfileIntro({ phase, stageRef, sectionRef, handleRef, m
   const captionRef = useRef<HTMLParagraphElement>(null);
   const frame = INTRO_FRAMES[frameIndex];
   const isMorph = frame.isMorph ?? false;
+  const isGathered = frame.meaning === "handle";
   const isLastFrame = frameIndex === INTRO_FRAMES.length - 1;
 
   useEffect(() => {
@@ -124,15 +127,32 @@ export default function ProfileIntro({ phase, stageRef, sectionRef, handleRef, m
         </div>
       )}
       {/* 닉네임의 뜻. 나타날 때 타이핑 줄이 밀리지 않도록 줄 아래에 띄운다. */}
-      {phase === "typing" && isLastFrame && (
+      {phase === "typing" && frame.meaning && (
         <motion.p
           ref={captionRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: MORPH_SECONDS, ease: "easeOut" }}
-          className={`absolute inset-x-4 top-1/2 mt-8 flex flex-wrap justify-center gap-x-1.5 ${MEANING_CLASS}`}
+          className={`absolute inset-x-4 top-1/2 mt-8 flex flex-wrap justify-center gap-x-1.5 text-ink ${MEANING_CLASS}`}
         >
-          {MESSAGE.HANDLE_MEANING.map((part) => <span key={part} data-piece>{part}</span>)}
+          <span data-piece className="inline-flex whitespace-pre">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {ORIGIN_LETTERS.map(({ char, isKept }, i) => (isKept || !isGathered) && (
+                <motion.span
+                  key={i}
+                  layout="position"
+                  animate={{ color: isGathered ? "var(--color-brand)" : "var(--color-ink)" }}
+                  exit={{ opacity: 0, transition: { duration: GATHER_SECONDS / 2 } }}
+                  transition={{ duration: GATHER_SECONDS, ease: "easeInOut" }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </AnimatePresence>
+          </span>
+          <motion.span data-piece layout="position" transition={{ duration: GATHER_SECONDS, ease: "easeInOut" }}>
+            {MESSAGE.HANDLE_MEANING}
+          </motion.span>
         </motion.p>
       )}
       {phase === "badge" && flights.map(({ text, left, top, x, y, scale }, i) => (
@@ -147,14 +167,14 @@ export default function ProfileIntro({ phase, stageRef, sectionRef, handleRef, m
           {text}
         </motion.span>
       ))}
-      {phase === "badge" && meaningFlights.map(({ text, left, top, x, y, scale }) => (
+      {phase === "badge" && meaningFlights.map(({ text, left, top, x, y, scale }, i) => (
         <motion.span
-          key={text}
+          key={i}
           initial={{ x: 0, y: 0, scale: 1 }}
           animate={{ x, y, scale }}
           transition={{ delay: MEANING_DELAY, duration: FLIGHT.duration, ease: "easeInOut" }}
           style={{ left, top, originX: 0, originY: 0 }}
-          className={`absolute whitespace-nowrap ${MEANING_CLASS}`}
+          className={`absolute whitespace-nowrap ${MEANING_CLASS} ${i === 0 ? "text-brand" : "text-ink"}`}
         >
           {text}
         </motion.span>
