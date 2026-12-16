@@ -69,6 +69,7 @@ export default function ProfileIntro({ phase, stageRef, sectionRef, handleRef, m
   const captionRef = useRef<HTMLParagraphElement>(null);
   const frame = INTRO_FRAMES[frameIndex];
   const isMorph = frame.isMorph ?? false;
+  const isLastLetterKept = INTRO_FRAMES[frameIndex - 1]?.letters.at(-1)?.id === frame.letters.at(-1)?.id;
   const isGathered = frame.meaning === "handle";
   const isLastFrame = frameIndex === INTRO_FRAMES.length - 1;
 
@@ -93,20 +94,12 @@ export default function ProfileIntro({ phase, stageRef, sectionRef, handleRef, m
     return () => window.clearTimeout(timer);
   }, [phase, onLanded]);
 
-  const caret = (
-    <span key="caret" className="relative h-15 w-0">
-      {/* 글자가 바뀔 때마다 새로 그려, 치는 동안에는 켜져 있고 멈추면 깜빡인다. */}
-      <span key={frameIndex} className="absolute inset-y-0 left-1 w-1 animate-caret bg-brand" />
-    </span>
-  );
-
   return (
     <div ref={stageRef} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-svh items-center justify-center pb-16">
       {phase === "typing" && (
         <div ref={lineRef} className={`flex h-15 items-center ${TEXT_CLASS}`}>
           <AnimatePresence mode="popLayout" initial={false} custom={isMorph}>
-            {frame.letters.flatMap((letter, i) => [
-              ...(i === frame.caret ? [caret] : []),
+            {frame.letters.map((letter) => (
               <motion.span
                 key={letter.id}
                 data-piece
@@ -116,14 +109,22 @@ export default function ProfileIntro({ phase, stageRef, sectionRef, handleRef, m
                 initial="enter"
                 animate="rest"
                 exit="exit"
-                transition={{ duration: isMorph ? MORPH_SECONDS : 0.1, ease: "easeOut" }}
+                transition={{ duration: isMorph ? MORPH_SECONDS : 0, ease: "easeOut" }}
                 className="inline-block"
               >
                 {letter.char}
-              </motion.span>,
-            ])}
+              </motion.span>
+            ))}
           </AnimatePresence>
-          {frame.caret === frame.letters.length && caret}
+          {/* 커서는 언제나 글자의 오른쪽 끝에 있다. 마지막 글자가 옆으로 밀리면 같은 속도로 따라가고, 새로 생기면 바로 그 뒤로 옮긴다. */}
+          <motion.span
+            layout="position"
+            transition={{ duration: isMorph && isLastLetterKept ? MORPH_SECONDS : 0, ease: "easeOut" }}
+            className="relative h-15 w-0"
+          >
+            {/* 글자가 바뀔 때마다 새로 그려, 치는 동안에는 켜져 있고 멈추면 깜빡인다. */}
+            <span key={frameIndex} className="absolute inset-y-0 left-1 w-1 animate-caret bg-brand" />
+          </motion.span>
         </div>
       )}
       {/* 닉네임의 뜻. 나타날 때 타이핑 줄이 밀리지 않도록 줄 아래에 띄운다. */}

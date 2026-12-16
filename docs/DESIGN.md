@@ -219,7 +219,7 @@
 - 핵심 역량 카드의 점선 테두리 (2026-12-16, §1): `--animate-dash` = `dash-turn 24s linear infinite`. 점선이 카드 둘레를 시계 방향으로 24초에 한 바퀴 흐른다(로고 원과 같은 주기). 카드와 글자는 움직이지 않는다. `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 멈춘 점선으로 보인다
 - Profile 도입 (2026-12-16, 사용자 요청): 페이지를 열고 Profile에 처음 내려왔을 때 한 번만 재생한다. 새로고침하면 다시 재생하고, 글을 보고 홈으로 돌아왔을 때는 재생하지 않는다. 시작부터 소개 글이 나오기까지 약 9초
   - 내려가기: 첫 화면에서 아래로 스크롤하면 Profile까지 한 번에 내려간다(Lenis 1.2s와 같은 easing). 내려가는 동안과 도착 뒤 0.4초는 스크롤을 잠가 남은 휠 관성이 화면을 밀지 않게 한다
-  - 타이핑: 빈 화면 가운데에 `text-6xl font-bold` 글자와 `brand` 커서. 재영 → 영, 재 순서로 지움 → jae0 → zaero → zae → Dfizae. 글자마다 110~140ms, 낱말이 완성되면 350~850ms 머문다. 순서와 시간은 `constants/ProfileIntro.ts`. jae0 → zaero만 글자가 0.3초 동안 위아래로 엇갈리며 바뀐다
+  - 타이핑: 빈 화면 가운데에 `text-6xl font-bold` 글자와 `brand` 커서. 재영 → 영, 재 순서로 지움 → jae0 → zaero → zae → Dfizae. 글자마다 110~140ms, 낱말이 완성되면 350~850ms 머문다. 순서와 시간은 `constants/ProfileIntro.ts`. jae0 → zaero는 글자가 0.3초 동안 위아래로 엇갈리며 바뀌고, zae → Dfizae는 D, f, i가 0.16초 간격으로 앞에 떠오른다. 커서는 언제나 글자의 오른쪽 끝에 있다
   - 커서 `--animate-caret` = `caret-blink 1s steps(1) infinite`: 치는 동안에는 켜져 있고 멈추면 0.5초마다 깜빡인다. 타이핑이 끝나면 사라진다
   - 닉네임의 뜻: Dfizae가 완성되면 아래에 "Definition + zae = 나(김재영)를 정의하다."가 0.3초 동안 나타나고 1.6초 머문다. 그 뒤 닉네임에 쓰인 글자(D, f, i, zae)만 `brand`로 바뀌며 0.6초 동안 모여 "Dfizae = 나(김재영)를 정의하다."가 되고, 사원증이 내려온 뒤 Dfizae의 마지막 글자와 함께 학력 위 자리로 옮겨 간다(0.5초). 글자는 다른 섹션의 h3와 같은 `text-2xl font-bold`
   - 사원증: 위에서 줄에 매달려 내려온다(spring damping 12, stiffness 100, 기울기 -6°에서 0°). 사진, 이름이 0.2초 간격으로 나타나고, 0.7초 뒤 Dfizae가 한 글자씩(0.08초 간격, 0.5초) 사원증의 자리로 옮겨 가며 `ink`에서 `brand`로 바뀐다
