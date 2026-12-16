@@ -1,7 +1,7 @@
 # MyPortfolio
 
 Vite 7 + React Router 8(프레임워크 모드, `ssr: true`. 홈만 빌드 때 HTML을 미리 만들고 글 목록과 글 상세는 요청 때 서버에서 렌더링) + React 19 + TypeScript + Tailwind v4 로 만든 원페이지 스크롤 포트폴리오.
-framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · lottie-react(섹션 아이콘) · @formspree/react(Contact 폼). Vercel 배포.
+framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · lottie-react(섹션 아이콘) · lucide-react(화면 아이콘) · @formspree/react(Contact 폼). Vercel 배포.
 
 하네스 지침(규칙·스킬 적용, 시작 전에 물을 것, 완료 보고)은 `AGENTS.md`에 있고 아래 줄로 함께 불러온다. 사람용 구성 설명은 `docs/harness.md`.
 

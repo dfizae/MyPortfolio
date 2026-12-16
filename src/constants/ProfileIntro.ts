@@ -38,5 +38,6 @@ export const INTRO_FRAMES: IntroFrame[] = [
   // 커서를 맨 앞에 두고 dfi를 친다
   typeLatin('dzae', 120, 1),
   typeLatin('dfzae', 120, 2),
-  typeLatin('dfizae', 450, 3),
+  // 닉네임이 완성되면 아래에 뜻이 나타난다. 읽을 시간을 둔다
+  typeLatin('dfizae', 1800, 3),
 ];

@@ -16,6 +16,7 @@ class ManualIntersectionObserver {
 
 const BELOW_SCREEN = { isIntersecting: false, intersectionRatio: 0, boundingClientRect: { top: 900 } as DOMRect };
 const ON_SCREEN = { isIntersecting: true, intersectionRatio: 0.9, boundingClientRect: { top: 64 } as DOMRect };
+const PASSED = { isIntersecting: false, intersectionRatio: 0, boundingClientRect: { top: -1800 } as DOMRect };
 const TYPING_MS = INTRO_FRAMES.reduce((sum, frame) => sum + frame.hold, 0);
 
 const getStage = (container: HTMLElement) => container.querySelector('section > [aria-hidden="true"]') as HTMLElement;
@@ -58,11 +59,11 @@ describe('Profile 도입 애니메이션', () => {
     expect(getHandle()).not.toHaveClass('opacity-0');
   });
 
-  it('재생 중에 화면을 누르면 끝 장면으로 건너뛰고, 남은 타이머가 되돌리지 않아야 한다.', async () => {
+  it('재생 중에 건너뛰기 버튼을 누르면 끝 장면으로 건너뛰고, 남은 타이머가 되돌리지 않아야 한다.', async () => {
     const { container } = await renderProfile();
     act(() => notify([BELOW_SCREEN]));
     act(() => notify([ON_SCREEN]));
-    fireEvent.pointerDown(container.querySelector('section')!);
+    fireEvent.click(screen.getByRole('button', { name: MESSAGE.INTRO_SKIP }));
 
     expect(getStage(container)).toBeEmptyDOMElement();
     expect(getHandle()).not.toHaveClass('opacity-0');
@@ -70,9 +71,29 @@ describe('Profile 도입 애니메이션', () => {
     expect(getStage(container)).toBeEmptyDOMElement();
   });
 
-  it('처음부터 화면에 보이면 재생하지 않고 내용을 그대로 보여야 한다.', async () => {
+  it('새로고침처럼 처음부터 화면에 보여도 재생해야 한다.', async () => {
+    await renderProfile();
+    act(() => notify([ON_SCREEN]));
+    expect(screen.getByRole('button', { name: MESSAGE.INTRO_SKIP })).toBeInTheDocument();
+    expect(getHandle()).toHaveClass('opacity-0');
+  });
+
+  it('닉네임이 완성되면 뜻을 아래에 보이고, 끝나면 소개에 남겨야 한다.', async () => {
     const { container } = await renderProfile();
     act(() => notify([ON_SCREEN]));
+    INTRO_FRAMES.slice(0, -1).forEach(({ hold }) => act(() => { vi.advanceTimersByTime(hold); }));
+    expect(getStage(container)).toHaveTextContent(MESSAGE.HANDLE_MEANING[0]);
+
+    act(() => { vi.advanceTimersByTime(INTRO_FRAMES.at(-1)!.hold); });
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(getStage(container)).toBeEmptyDOMElement();
+    expect(screen.getByText(MESSAGE.HANDLE_MEANING[0])).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: MESSAGE.INTRO_SKIP })).not.toBeInTheDocument();
+  });
+
+  it('이미 지나친 자리에서 열리면 재생하지 않고 내용을 그대로 보여야 한다.', async () => {
+    const { container } = await renderProfile();
+    act(() => notify([PASSED]));
     playTyping();
 
     expect(getStage(container)).toBeEmptyDOMElement();
