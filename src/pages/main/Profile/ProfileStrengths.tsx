@@ -19,6 +19,27 @@ function NumberMark({ number }: { number: number }) {
   );
 }
 
+// 둘레를 채우는 점선의 수(선 하나와 빈칸 하나가 한 쌍). 정수라야 한 바퀴 돌아도 시작점에서 끊기지 않는다.
+const DASH_PAIRS = 160;
+
+// 카드의 점선 테두리. 첫 화면 로고 원의 점선처럼 둘레를 따라 흐른다 (DESIGN.md §5).
+// 선은 카드 가장자리에 걸쳐 그리고 바깥 절반을 둥근 모서리로 잘라, 보이는 두께가 3px이다.
+function DashedBorder() {
+  return (
+    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-hidden rounded-2xl">
+      <rect
+        width="100%"
+        height="100%"
+        rx="1rem"
+        pathLength={1}
+        strokeWidth={6}
+        strokeDasharray={1 / (DASH_PAIRS * 2)}
+        className="fill-none stroke-code motion-safe:animate-dash"
+      />
+    </svg>
+  );
+}
+
 // 핵심 역량: 칸 제목 아래에 역량 카드를 lg 이상은 네 칸 한 줄, md는 두 칸씩, 그 아래에서는 위에서 아래로 쌓는다.
 // 카드는 사용자가 Figma에 그린 모양이다: 흰 면에 초록 점선 테두리, 번호 원, <소제목 />, 두 모서리의 장식 (DESIGN.md §7 핵심 역량 카드).
 // 항목이 없으면 제목까지 그리지 않는다.
@@ -31,7 +52,8 @@ export default function ProfileStrengths({ strengths }: { strengths: readonly St
       <h2 id={titleId} className="text-xl font-bold md:text-2xl">{MESSAGE.MY_STRENGTHS_TITLE}</h2>
       <ul aria-labelledby={titleId} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {strengths.map(({ title, description }, i) => (
-          <li key={title} className="relative flex flex-col gap-3 rounded-2xl border-3 border-dashed border-code bg-surface p-5 text-ink">
+          <li key={title} className="relative flex flex-col gap-3 rounded-2xl bg-surface p-5.75 text-ink">
+            <DashedBorder />
             <div className="flex items-center gap-3">
               <NumberMark number={i + 1} />
               <h3 className="min-w-0 text-lg leading-tight font-bold">
@@ -42,9 +64,9 @@ export default function ProfileStrengths({ strengths }: { strengths: readonly St
             </div>
             <div aria-hidden="true" className="h-0.5 bg-code" />
             <p className="text-base whitespace-pre-line">{description}</p>
-            {/* 테두리 위에 겹치는 모서리 장식. 테두리 두께만큼 바깥으로 뺀다. */}
-            <img src={`${DECOR_DIR}/corner-top-right.svg`} alt="" className="absolute -top-0.75 -right-0.75 size-9" />
-            <img src={`${DECOR_DIR}/corner-bottom-left.svg`} alt="" className="absolute -bottom-0.75 -left-0.75 size-9" />
+            {/* 테두리 위에 겹치는 모서리 장식 */}
+            <img src={`${DECOR_DIR}/corner-top-right.svg`} alt="" className="absolute top-0 right-0 size-9" />
+            <img src={`${DECOR_DIR}/corner-bottom-left.svg`} alt="" className="absolute bottom-0 left-0 size-9" />
           </li>
         ))}
       </ul>
