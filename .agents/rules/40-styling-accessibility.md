@@ -35,6 +35,15 @@ paths:
 - 글자와 함께 쓰는 아이콘은 `aria-hidden="true"`, 아이콘만 있는 버튼은 버튼에 `aria-label`(문구는 `Text.ts`)을 둔다.
 - 예외: 회사와 기술 로고(GitHub, velog, 기술 칩)는 `public/images/icons/`의 파일을, 사용자가 Figma에 그린 장식은 그 SVG를 쓴다. 손으로 그린 기존 `<svg>` 아이콘은 그 파일을 고칠 때만 바꾼다.
 
+## shadcn/ui
+
+- 모달, 드롭다운, 선택 상자, 콤보박스, 토스트처럼 포커스 이동과 키보드 조작을 직접 만들기 까다로운 부품이 필요하면 shadcn/ui에서 맞는 것을 골라 쓰고, 무엇을 골랐는지 보고에 적는다.
+- 칩, 버튼, 카드, 입력칸처럼 DESIGN.md §7에 이미 있는 요소는 기존 것을 쓴다. shadcn/ui 것으로 바꾸지 않는다.
+- 아직 설치하지 않았다(`components.json`이 없다). 처음 필요해졌을 때 들어올 패키지와 바뀔 설정 파일을 알리고 확인받은 뒤 설치한다(규칙 60). 설치한 뒤에는 이미 있는 패키지로 되는 부품은 묻지 않고 더한다.
+- 설치 방법은 기억에 기대지 말고 공식 문서(https://ui.shadcn.com/docs/installation/react-router)를 확인한다. 명령은 pnpm으로 바꿔 실행한다.
+- 가져온 코드는 이 프로젝트의 코드로 본다. 색, 모서리, 그림자, 모션 클래스(`bg-primary`, `text-muted-foreground` 등)를 `@theme` 토큰으로 바꾸고, `dark:`와 `md:` `lg:` 밖의 반응형 클래스는 지운다. shadcn/ui의 색 변수 묶음을 `App.css`에 남기지 않는다. 설치 명령이 `App.css`를 고치면 diff를 보고 되돌린다.
+- 새로 들인 부품은 DESIGN.md §7에 행을 더하고 `pnpm run tokens:check`를 통과시킨다. 문구는 `Text.ts`에 둔다.
+
 ## 마크업과 접근성
 
 - 누르는 요소는 동작이면 `<button>`, 이동이면 `<a>`나 `Link`·`NavLink`로 만든다. `<li>`나 `<div>`에 `onClick`만 붙이지 않는다(DESIGN.md §10 Skills 탭 사례).
