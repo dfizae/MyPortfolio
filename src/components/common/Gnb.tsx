@@ -26,14 +26,15 @@ type GnbProps = {
 type MenuListProps = Required<GnbProps> & { className: string; onNavigate?: () => void };
 
 // 섹션 메뉴, 구분선, 글 분류 링크. 데스크톱 줄과 모바일 펼침 메뉴가 같은 목록을 쓴다.
+// 섹션 메뉴도 <a>가 아니라 Link로 둔다. <a>로 #만 바꾸면 ScrollRestoration이 모든 이동을 같은 자리로 기억해, 두 번째 메뉴부터 앞 섹션으로 되돌린다.
 function MenuList({ menus, anchorPrefix, categories, className, onNavigate }: MenuListProps) {
     return (
         <ul className={className}>
             {menus.map((menu) => (
                 <li key={menu}>
-                    <a href={`${anchorPrefix}#${menu.toLowerCase()}`} className={LINK_CLASS} onClick={onNavigate}>
+                    <Link to={`${anchorPrefix}#${menu.toLowerCase()}`} className={LINK_CLASS} onClick={onNavigate}>
                         {menu}
-                    </a>
+                    </Link>
                 </li>
             ))}
             {categories.length > 0 && <li aria-hidden="true" className="h-px w-full bg-night-muted/40 lg:h-4 lg:w-px" />}

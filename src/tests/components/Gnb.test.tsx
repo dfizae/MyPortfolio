@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useLocation } from 'react-router';
 import Gnb from '../../components/common/Gnb';
 import { MESSAGE } from '../../constants/Text';
 import { IMAGE_INFO } from '../../constants/ImageInfo';
@@ -30,9 +30,31 @@ describe('Gnb 컴포넌트 테스트', () => {
       expect(linkElement).toBeInTheDocument();
 
       // 2. href 속성이 소문자 id 속성명으로 되어있는지 확인
-      const expectedHref = `#${menuName.toLowerCase()}`;
+      const expectedHref = `/#${menuName.toLowerCase()}`;
       expect(linkElement.closest('a')).toHaveAttribute('href', expectedHref);
     });
+  });
+
+  it('섹션 메뉴를 이어서 누르면 이동마다 다른 기록으로 남아야 한다. 같은 기록이면 스크롤 복원이 앞 섹션으로 되돌린다.', () => {
+    const visited: string[] = [];
+    function LocationProbe() {
+      const { hash, key } = useLocation();
+      visited.push(`${hash} ${key}`);
+      return null;
+    }
+    render(
+      <MemoryRouter>
+        <Gnb menus={['Profile', 'Project']} />
+        <LocationProbe />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByText('Profile'));
+    fireEvent.click(screen.getByText('Project'));
+
+    const [profile, project] = visited.slice(-2).map((entry) => entry.split(' '));
+    expect([profile[0], project[0]]).toEqual(['#profile', '#project']);
+    expect(profile[1]).not.toBe('default');
+    expect(project[1]).not.toBe(profile[1]);
   });
 
   it('글 분류가 없으면 구분선과 분류 링크를 그리지 않는다.', () => {
@@ -92,7 +114,7 @@ describe('Gnb 컴포넌트 테스트', () => {
     expect(closeButton).toHaveAttribute('aria-expanded', 'true');
     const [, mobileMenu] = screen.getAllByRole('navigation');
     const contactLink = within(mobileMenu).getByText('Contact');
-    expect(contactLink.closest('a')).toHaveAttribute('href', '#contact');
+    expect(contactLink.closest('a')).toHaveAttribute('href', '/#contact');
 
     // When
     fireEvent.click(contactLink);
