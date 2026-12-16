@@ -35,4 +35,4 @@ paths:
 - 화면 문구는 가능하면 `MESSAGE` 상수로 비교한다. 문구를 바꾸면 그 문구를 비교하는 테스트도 함께 고친다(`CLAUDE.md` "콘텐츠 규칙").
 - 겉으로 보이는 결과(역할, 접근 가능한 이름, 문구, 링크 주소)를 먼저 검증한다. 클래스 단언은 디자인 결정 자체를 지키는지 볼 때만 쓴다(예: `src/tests/components/AnimatedLetters.test.tsx`의 강조 글자 색).
 - 테스트가 깨지면 스펙을 테스트에 맞춰 바꾸지 않고 원인을 보고한다(`CLAUDE.md` "작업 관례"). 통과시키려고 테스트를 지우거나 검증을 약하게 만들지 않는다.
-- E2E 도구는 없다. 페이지 단위 확인은 `pnpm run build` 뒤 `build/client`의 HTML과 Vercel 미리보기 배포로 한다.
+- E2E 도구는 없다. 페이지 단위 확인은 `pnpm run build` 뒤 `pnpm run preview`의 응답 HTML(미리 만드는 홈은 `build/client/index.html`)과 Vercel 미리보기 배포로 한다.
