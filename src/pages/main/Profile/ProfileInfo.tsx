@@ -14,7 +14,7 @@ export default function ProfileInfo({ isShown, meaningRef }: ProfileInfoProps) {
       variants={cascade()}
       initial={false}
       animate={isShown ? "visible" : "hidden"}
-      className="flex min-w-0 flex-col gap-5 md:flex-1"
+      className="flex min-w-0 flex-col gap-5 md:flex-1 lg:gap-4"
     >
       <p ref={meaningRef} className={`flex flex-wrap gap-x-1.5 text-2xl font-bold ${isShown ? "" : "opacity-0"}`}>
         <span className="text-brand">{MESSAGE.HANDLE}</span>
@@ -26,7 +26,7 @@ export default function ProfileInfo({ isShown, meaningRef }: ProfileInfoProps) {
         ))}
       </ul>
       <motion.div aria-hidden="true" variants={riseVariants} className="h-px bg-line" />
-      <p className="flex flex-col gap-2 text-lg font-medium">
+      <p className="flex flex-col gap-2 text-lg font-medium lg:gap-1.5">
         {MESSAGE.MY_DIRECTION_COMMENT.split("\n").map((sentence) => (
           <motion.span key={sentence} variants={riseVariants} className="block">{sentence}</motion.span>
         ))}
