@@ -39,7 +39,7 @@ paths:
 
 ## 글과 DB (Supabase)
 
-- 글은 Supabase의 `posts` 테이블에 있고 사용자가 `/write`에서 쓴다. 요청 없이 글을 새로 쓰거나 본문을 고치지 않는다. 점검을 요청받으면 `post-check` 스킬을 따른다. `content/posts/`의 md 파일은 2026-12-17부터 읽지 않는다.
+- 글은 Supabase의 `posts` 테이블에 있고 사용자가 `/write`에서 쓴다. 요청 없이 글을 새로 쓰거나 본문을 고치지 않는다. 점검을 요청받으면 `post-check` 스킬을 따른다.
 - 테이블이나 권한 규칙을 바꾸면 `supabase/migrations/`에 SQL 파일을 더하고 DB에 적용한다. 이미 적용한 파일은 고치지 않는다. 적용하기 전에 확인을 요청한다.
 - 누가 무엇을 할 수 있는지는 DB의 권한 규칙(RLS)이 정한다. 화면에서 버튼을 감추는 것을 막는 방법으로 치지 않는다. 새 테이블에는 RLS를 켜고 방문자, 로그인한 다른 사람, 주인 세 경우를 시험한다.
 - `posts`의 칸을 바꾸면 `src/types/database.ts`, `src/utils/posts.server.ts`, `src/utils/postForm.ts`, `src/constants/Posts.ts`의 타입과 각 테스트를 함께 고친다.

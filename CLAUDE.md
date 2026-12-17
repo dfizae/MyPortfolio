@@ -18,7 +18,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 
 - `src/root.tsx`(html 뼈대) · `src/routes.ts`(경로 목록) · `src/routes/`(라우트 모듈, `meta`) — React Router 프레임워크 모드. `react-router.config.ts`의 `prerender`에 넣은 경로(지금은 `/`)만 빌드 때 HTML이 만들어지고, 나머지는 요청 때 서버(Vercel 함수)가 렌더링한다. `vercel.json`은 프레임워크를 `react-router`로 지정한다.
 - `supabase/migrations/` — 글 테이블(`posts`)과 권한 규칙 SQL. 공개한 글은 누구나 읽고, 초안 읽기와 쓰기는 사이트 주인만 한다. 주소와 공개 키는 `src/constants/Supabase.ts`, 타입은 `src/types/database.ts`
-- `src/utils/posts.server.ts` — 글을 DB에서 읽어 HTML로 바꾼다(서버에서만 실행). 분류와 홈 섹션 개수는 `src/constants/Posts.ts`. `content/posts/`의 md는 2026-12-17부터 읽지 않는다
+- `src/utils/posts.server.ts` — 글을 DB에서 읽어 HTML로 바꾼다(서버에서만 실행). 분류와 홈 섹션 개수는 `src/constants/Posts.ts`.
 - `src/pages/write/` `src/routes/write*.tsx` `src/routes/auth-callback.tsx` — 글쓰기 화면(`/write`). 브라우저에서만 돌고 GitHub로 로그인한 본인만 쓴다. 연결은 `src/utils/supabase.client.ts`
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Projects · Posts · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
