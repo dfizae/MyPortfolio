@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import ContactForm from '../../../pages/main/Contact/ContactForm';
+import { MESSAGE } from '../../../constants/Text';
 
 const mockHandleSubmit = vi.fn((e) => {
   if (e && e.preventDefault) {
@@ -20,7 +21,7 @@ describe('ContactForm 컴포넌트 테스트', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockUseForm.mockReturnValue([
-      { succeeded: false, submitting: false, errors: [] },
+      { succeeded: false, submitting: false, errors: null },
       mockHandleSubmit,
     ]);
   });
@@ -65,7 +66,7 @@ describe('ContactForm 컴포넌트 테스트', () => {
 
   it('전송 성공(succeeded: true) 시 성공 메시지를 보여줘야 합니다', () => {
     mockUseForm.mockReturnValue([
-      { succeeded: true, submitting: false, errors: [] },
+      { succeeded: true, submitting: false, errors: null },
       mockHandleSubmit,
     ]);
 
@@ -78,7 +79,7 @@ describe('ContactForm 컴포넌트 테스트', () => {
 
   it('전송 중(submitting: true)일 때 버튼이 비활성화되고 텍스트가 변경되어야 합니다', () => {
     mockUseForm.mockReturnValue([
-      { succeeded: false, submitting: true, errors: [] },
+      { succeeded: false, submitting: true, errors: null },
       mockHandleSubmit,
     ]);
 
@@ -87,6 +88,26 @@ describe('ContactForm 컴포넌트 테스트', () => {
     const submitButton = screen.getByRole('button');
     expect(submitButton).toHaveTextContent(/전송 중.../i);
     expect(submitButton).toBeDisabled();
+  });
+
+  it('전송에 실패하면 알리고 쓴 내용과 보내기 버튼을 그대로 둔다', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<ContactForm />);
+    await user.type(screen.getByLabelText(MESSAGE.FORM_LABEL_MESSAGE), '문의 내용');
+
+    // 인터넷이 끊기면 Formspree는 칸이 아니라 폼 전체의 오류를 돌려준다
+    const errors = { getFormErrors: () => [{ code: 'UNSPECIFIED', message: 'Failed to fetch' }] };
+    mockUseForm.mockReturnValue([{ succeeded: false, submitting: false, errors }, mockHandleSubmit]);
+    rerender(<ContactForm />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent(MESSAGE.FORM_FAILED);
+    expect(screen.getByLabelText(MESSAGE.FORM_LABEL_MESSAGE)).toHaveValue('문의 내용');
+    expect(screen.getByRole('button', { name: MESSAGE.FORM_BUTTON_SEND })).toBeEnabled();
+
+    // 다시 보내는 동안에는 앞의 실패를 감춘다
+    mockUseForm.mockReturnValue([{ succeeded: false, submitting: true, errors }, mockHandleSubmit]);
+    rerender(<ContactForm />);
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
 });

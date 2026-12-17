@@ -53,6 +53,10 @@ export const MESSAGE = Object.freeze({
     WRITE_SAVED_DRAFT: "초안으로 저장했습니다.",
     WRITE_SAVED_PUBLIC: "저장했습니다. 글 목록에는 1분쯤 뒤, 홈에는 2분쯤 뒤에 보입니다.",
     WRITE_SAVE_FAILED: "저장하지 못했습니다. 쓴 내용은 그대로 있으니 다시 눌러 주세요.",
+    WRITE_LEAVE_TITLE: "저장하지 않고 나갈까요?",
+    WRITE_LEAVE_GUIDE: "저장하지 않은 내용은 사라집니다.",
+    WRITE_LEAVE_STAY: "계속 쓰기",
+    WRITE_LEAVE: "나가기",
     WRITE_DELETE: "삭제",
     WRITE_DELETE_TITLE: "이 글을 삭제할까요?",
     WRITE_DELETE_GUIDE: "삭제한 글은 되돌릴 수 없습니다.",
@@ -122,6 +126,7 @@ export const MESSAGE = Object.freeze({
     FORM_LABEL_MESSAGE: "문의 내용",
     FORM_BUTTON_SEND: "보내기",
     FORM_BUTTON_SENDING: "전송 중...",
+    FORM_FAILED: "메시지를 보내지 못했습니다. 쓴 내용은 그대로 있으니 다시 눌러 주세요.",
 
     // Project 카드
     PROJECT_STACK: "사용한 기술",
