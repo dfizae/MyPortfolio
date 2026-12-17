@@ -1,6 +1,7 @@
 import { data } from 'react-router'
 import type { Route } from './+types/category'
 import { getPostSummaries } from '../utils/posts.server'
+import { publicPageHeaders } from '../utils/cache.server'
 import { POST_CATEGORIES, getCategory } from '../constants/Posts'
 import CategoryPage from '../pages/blog/CategoryPage'
 import { MESSAGE } from '../constants/Text'
@@ -11,8 +12,12 @@ export async function loader({ request }: Route.LoaderArgs) {
   const pathname = new URL(request.url).pathname.replace(/\.data$/, '').replace(/\/$/, '')
   const category = POST_CATEGORIES.find((c) => c.path === pathname)
   if (!category) throw data(null, { status: 404 })
-  const posts = getPostSummaries({ includeDrafts: import.meta.env.DEV }).filter((p) => p.category === category.id)
+  const posts = (await getPostSummaries()).filter((p) => p.category === category.id)
   return { categoryId: category.id, posts }
+}
+
+export function headers({ errorHeaders }: Route.HeadersArgs) {
+  return publicPageHeaders(errorHeaders)
 }
 
 export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {

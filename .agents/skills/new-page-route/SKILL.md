@@ -29,7 +29,7 @@ metadata:
 
 ## 4. 라우트 모듈 (`src/routes/<이름>.tsx`)
 
-- 필요할 때만 `loader`를 둔다. 서버에서 파일을 읽어야 하면 `src/utils/`의 `.server.ts` 모듈만 loader에서 import한다.
+- 필요할 때만 `loader`를 둔다. 서버에서 DB를 읽어야 하면 `src/utils/`의 `.server.ts` 모듈만 loader에서 import한다. 방문자 모두에게 같은 내용이면 `headers`에서 `publicPageHeaders`를 돌려준다.
 - `meta`에 `title`, `description`, `og:type`, `og:title`, `og:description`, `og:url`, `og:locale`을 둔다. `og:url`은 `new URL(<경로>, LINK.LINK_SITE).href`로 만든다(`src/routes/post.tsx`).
 - 없는 대상을 요청받으면 loader에서 `throw data(null, { status: 404 })`.
 - 기본 export 컴포넌트는 loader 값을 받아 화면 컴포넌트에 넘기기만 한다.

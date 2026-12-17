@@ -13,7 +13,7 @@
   | --- | --- |
   | 00 | 범위, 기존 구조 우선, 코드 품질 4기준 |
   | 10 | 상태 분류(loader 데이터, 주소, 폼, 로컬 UI, 파생)와 Hook 선택 |
-  | 20 | 라우트 등록, 서버 렌더링과 빌드 때 HTML 생성, `posts.server.ts` 경계, 글 frontmatter |
+  | 20 | 라우트 등록, 서버 렌더링과 빌드 때 HTML 생성, 캐시, `posts.server.ts` 경계, 글과 DB(Supabase) |
   | 30 | TypeScript, 컨테이너·프레젠터, 파일 배치, 주석은 역할 한 줄과 "왜" |
   | 40 | 토큰·모션·접근성, `tokens:check`와 허용 목록 |
   | 50 | 오류 처리, 공개 사이트 개인정보, 환경 변수와 HTML 주입 |
@@ -45,7 +45,7 @@
   - 설정 파일(`vite.config.ts`, `react-router.config.ts`, `vercel.json`, `tsconfig*.json`, `eslint.config.js`)의 넓은 변경
   - 새 패키지 설치·제거, 주요 버전 변경
   - DESIGN.md의 빈칸(`___`)을 정하는 일, 새 토큰 추가
-  - 글(`content/posts/*.md`)을 새로 쓰거나 본문을 고치는 일
+  - 글(Supabase `posts`)을 새로 쓰거나 본문을 고치는 일, DB의 테이블과 권한 규칙을 바꾸는 일
 - 커밋과 푸시는 요청받았을 때만 한다(`CLAUDE.md` "작업 관례").
 
 ## 완료와 보고
@@ -53,7 +53,7 @@
 - 코드를 바꾼 뒤에는 검증 명령을 실행한다. 기본은 `CLAUDE.md` "명령"의 기준(스타일·문구 → lint + 테스트, 레이아웃·의존성 → build까지)이고, 아래를 더한다.
   - UI 코드나 `App.css`를 바꿨을 때: `pnpm run tokens:check`
   - 화면의 마크업이나 레이아웃을 바꿨을 때: `pnpm run build` 뒤 `pnpm run design:check`
-  - 라우트, `content/`, 빌드 설정을 바꿨을 때: `pnpm run build` 뒤 `pnpm run preview`로 띄워 해당 주소의 응답 HTML 확인(미리 만드는 홈은 `build/client/index.html`)
+  - 라우트, 빌드 설정을 바꿨을 때: `pnpm run build` 뒤 `pnpm run preview`로 띄워 해당 주소의 응답 HTML 확인(미리 만드는 홈은 `build/client/index.html`)
   - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`을 바꿨을 때: `pnpm run harness:check`
 - 검증 출력은 요약만 본다(`| tail`, 결과 줄). `tokens:check`, `design:check`, `harness:check`는 통과하면 한 줄만 출력하고, 실패했을 때만 위반을 출력한다. 같은 문제를 두 번 고쳐도 풀리지 않으면 멈추고 보고한다.
 - 검증 명령을 실행하지 못했으면 성공했다고 쓰지 않고, 실행하지 못한 항목과 이유를 적는다.

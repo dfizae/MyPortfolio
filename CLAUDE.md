@@ -1,7 +1,7 @@
 # MyPortfolio
 
 Vite 7 + React Router 8(프레임워크 모드, `ssr: true`. 홈만 빌드 때 HTML을 미리 만들고 글 목록과 글 상세는 요청 때 서버에서 렌더링) + React 19 + TypeScript + Tailwind v4 로 만든 원페이지 스크롤 포트폴리오.
-framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · lottie-react(섹션 아이콘) · lucide-react(화면 아이콘) · @formspree/react(Contact 폼) · shadcn/ui(모바일 메뉴, 토스트). Vercel 배포.
+framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · lottie-react(섹션 아이콘) · lucide-react(화면 아이콘) · @formspree/react(Contact 폼) · shadcn/ui(모바일 메뉴, 토스트, 글쓰기 화면) · Supabase(글 DB, 로그인). Vercel 배포.
 
 하네스 지침(규칙·스킬 적용, 시작 전에 물을 것, 완료 보고)은 `AGENTS.md`에 있고 아래 줄로 함께 불러온다. 사람용 구성 설명은 `docs/harness.md`.
 
@@ -17,11 +17,13 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 ## 구조
 
 - `src/root.tsx`(html 뼈대) · `src/routes.ts`(경로 목록) · `src/routes/`(라우트 모듈, `meta`) — React Router 프레임워크 모드. `react-router.config.ts`의 `prerender`에 넣은 경로(지금은 `/`)만 빌드 때 HTML이 만들어지고, 나머지는 요청 때 서버(Vercel 함수)가 렌더링한다. `vercel.json`은 프레임워크를 `react-router`로 지정한다.
-- `content/posts/<slug>.md` — 블로그 글. 형식은 `_template.md`(frontmatter: title, date, category, summary, pinned, draft). `draft: true`는 `pnpm run dev`에서만 보인다. 읽는 코드는 `src/utils/posts.server.ts`(서버에서만 실행, 브라우저 번들에 안 들어감. md 원문은 서버 번들에 들어간다), 분류와 홈 섹션 개수는 `src/constants/Posts.ts`
+- `supabase/migrations/` — 글 테이블(`posts`)과 권한 규칙 SQL. 공개한 글은 누구나 읽고, 초안 읽기와 쓰기는 사이트 주인만 한다. 주소와 공개 키는 `src/constants/Supabase.ts`, 타입은 `src/types/database.ts`
+- `src/utils/posts.server.ts` — 글을 DB에서 읽어 HTML로 바꾼다(서버에서만 실행). 분류와 홈 섹션 개수는 `src/constants/Posts.ts`. `content/posts/`의 md는 2026-12-17부터 읽지 않는다
+- `src/pages/write/` `src/routes/write*.tsx` `src/routes/auth-callback.tsx` — 글쓰기 화면(`/write`). 브라우저에서만 돌고 GitHub로 로그인한 본인만 쓴다. 연결은 `src/utils/supabase.client.ts`
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Projects · Posts · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
 - `src/components/common/` — 공용 (Gnb: 모든 페이지 위에 고정된 헤더, ScrollFadeIn, AnimatedLetters, LottieIcon)
-- `src/components/ui/` — shadcn/ui에서 가져와 토큰으로 바꾼 부품 (sheet: 모바일 메뉴, sonner: 토스트). 설정은 `components.json`, 별칭 `#components/*`는 `package.json`의 `imports`
+- `src/components/ui/` — shadcn/ui에서 가져와 토큰으로 바꾼 부품 (sheet: 모바일 메뉴, sonner: 토스트, select: 선택 상자, alert-dialog: 확인 창). 설정은 `components.json`, 별칭 `#components/*`는 `package.json`의 `imports`
 - `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `HyperLink.ts` `ImageInfo.ts`
 - `src/styles/App.css` — 전역 CSS, 폰트(@font-face), `@theme` 토큰
 - `src/tests/` — vitest + React Testing Library (jsdom, IntersectionObserver 모킹은 `setup.ts`)

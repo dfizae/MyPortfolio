@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/**"
-  - "content/**"
+  - "supabase/**"
   - ".env"
   - ".env.*"
   - "vercel.json"
@@ -25,6 +25,6 @@ paths:
 
 ## 보안과 환경 변수
 
-- `import.meta.env`의 `VITE_` 값은 브라우저 번들에 그대로 들어간다고 본다. 비밀 값을 넣지 않는다. Formspree 폼 id는 공개되는 값이다.
-- `dangerouslySetInnerHTML`은 이 저장소의 md로 만든 글 HTML(`src/pages/blog/PostArticle.tsx`)에만 쓴다. 외부(RSS, API)에서 받은 텍스트와 사용자 입력은 문자열로 렌더링한다.
+- `import.meta.env`의 `VITE_` 값은 브라우저 번들에 그대로 들어간다고 본다. 비밀 값을 넣지 않는다. Formspree 폼 id와 Supabase의 주소, publishable 키(`src/constants/Supabase.ts`)는 공개되는 값이다. Supabase의 `service_role`, secret 키는 권한 규칙을 건너뛰므로 저장소와 `VITE_` 값에 두지 않는다.
+- `dangerouslySetInnerHTML`은 주인만 쓸 수 있는 `posts`의 md로 만든 글 HTML(`src/pages/blog/PostArticle.tsx`)에만 쓴다. 외부(RSS, API)에서 받은 텍스트와 사용자 입력은 문자열로 렌더링한다.
 - 주소와 검색 파라미터 값은 믿지 않고 검증한 뒤 쓴다.

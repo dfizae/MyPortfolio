@@ -1,73 +1,79 @@
-/// <reference types="node" />
-import fs from 'node:fs'
-import os from 'node:os'
-import path from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { getNavCategoryIds, getPost, getPostSlugs, getPostSummaries } from '../../utils/posts.server'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { PostSummary } from '../../constants/Posts'
+import { getNavCategoryIds, getPost, getPostSummaries } from '../../utils/posts.server'
 
-let dir: string
+// DB에 보내는 요청을 가로채 주소를 확인하고 정해 둔 응답을 돌려준다.
+const fetchMock = vi.fn<typeof fetch>()
 
-function write(file: string, frontmatter: string, body = '본문') {
-  fs.writeFileSync(path.join(dir, file), `---\n${frontmatter}\n---\n\n${body}\n`)
+function respond(body: unknown, status = 200) {
+  fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } }))
 }
 
+function requestedUrl() {
+  return new URL(String(fetchMock.mock.calls[0][0]))
+}
+
+const post = (overrides: Partial<PostSummary> = {}): PostSummary => ({
+  slug: 'turn-server',
+  title: '제목',
+  date: '2026-11-20',
+  category: 'retrospect',
+  summary: '요약',
+  pinned: false,
+  ...overrides,
+})
+
 beforeEach(() => {
-  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'posts-'))
+  vi.stubGlobal('fetch', fetchMock)
 })
 
 afterEach(() => {
-  fs.rmSync(dir, { recursive: true, force: true })
+  fetchMock.mockReset()
 })
 
 describe('posts.server', () => {
-  it('최근 날짜 순으로 읽고 draft와 _로 시작하는 파일은 뺀다', () => {
-    write('older-post.md', 'title: 예전 글\ndate: 2026-11-01\ncategory: retrospect\nsummary: 요약\npinned: true')
-    write('newer-post.md', 'title: 새 글\ndate: 2026-11-20\ncategory: algorithm\nsummary: 요약')
-    write('draft-post.md', 'title: 초안\ndate: 2026-11-22\ncategory: study\nsummary: 요약\ndraft: true')
-    write('_template.md', 'title: 템플릿\ndate: 2026-11-23\ncategory: retrospect\nsummary: 요약')
+  it('공개한 글만 최근 날짜 순으로 달라고 한다', async () => {
+    respond([post()])
 
-    const posts = getPostSummaries({ dir })
-    expect(posts.map((p) => p.slug)).toEqual(['newer-post', 'older-post'])
-    expect(posts[1]).toEqual({
-      slug: 'older-post',
-      title: '예전 글',
-      date: '2026-11-01',
-      category: 'retrospect',
-      summary: '요약',
-      pinned: true,
-    })
-    expect(getPostSlugs({ dir, includeDrafts: true })).toEqual(['draft-post', 'newer-post', 'older-post'])
+    expect(await getPostSummaries()).toEqual([post()])
+    const { pathname, searchParams } = requestedUrl()
+    expect(pathname).toBe('/rest/v1/posts')
+    expect(searchParams.get('draft')).toBe('eq.false')
+    expect(searchParams.get('order')).toBe('date.desc,slug.asc')
   })
 
-  it('본문 마크다운을 HTML로 바꾼다 (GitHub 표 포함)', async () => {
-    write('table-post.md', 'title: 표\ndate: 2026-11-20\ncategory: study\nsummary: 요약', '## 소제목\n\n| a | b |\n|---|---|\n| 1 | 2 |')
+  it('본문 마크다운을 HTML로 바꾸고 원문도 함께 준다 (GitHub 표 포함)', async () => {
+    respond([{ ...post(), body: '## 소제목\n\n| a | b |\n|---|---|\n| 1 | 2 |\n' }])
 
-    const post = await getPost('table-post', { dir })
-    expect(post?.html).toContain('<h2>소제목</h2>')
-    expect(post?.html).toContain('<table>')
-    // 복사 버튼이 쓰는 원문에는 frontmatter가 없다
-    expect(post?.markdown).toBe('## 소제목\n\n| a | b |\n|---|---|\n| 1 | 2 |')
-    expect(await getPost('missing', { dir })).toBeNull()
+    const found = await getPost('turn-server')
+    expect(requestedUrl().searchParams.get('slug')).toBe('eq.turn-server')
+    expect(requestedUrl().searchParams.get('draft')).toBe('eq.false')
+    expect(found?.html).toContain('<h2>소제목</h2>')
+    expect(found?.html).toContain('<table>')
+    expect(found?.markdown).toBe('## 소제목\n\n| a | b |\n|---|---|\n| 1 | 2 |')
   })
 
-  it('frontmatter가 틀리면 파일 이름과 이유를 담아 멈춘다', () => {
-    write('bad-category.md', 'title: 글\ndate: 2026-11-20\ncategory: diary\nsummary: 요약')
-    expect(() => getPostSummaries({ dir })).toThrow('content/posts/bad-category.md: category는')
+  it('본문에 쓴 HTML 태그는 화면에 넣지 않는다', async () => {
+    respond([{ ...post(), body: '앞 <script>alert(1)</script> 뒤\n\n<img src=x onerror=alert(1)>' }])
+
+    const found = await getPost('turn-server')
+    expect(found?.html).not.toContain('<script')
+    expect(found?.html).not.toContain('<img')
   })
 
-  it('파일 이름이 주소 규칙(영문 소문자, 숫자, 하이픈)에 맞지 않으면 멈춘다', () => {
-    write('Turn_Server.md', 'title: 글\ndate: 2026-11-20\ncategory: retrospect\nsummary: 요약')
-    expect(() => getPostSummaries({ dir })).toThrow('content/posts/Turn_Server.md: 파일 이름은')
+  it('없는 글은 null이다', async () => {
+    respond([])
+    expect(await getPost('missing')).toBeNull()
+  })
+
+  it('DB를 읽지 못하면 빈 목록으로 넘기지 않고 오류를 던진다', async () => {
+    respond({ message: 'down' }, 400)
+    await expect(getPostSummaries()).rejects.toThrow('글 목록을 읽지 못했다')
   })
 
   it('위쪽 메뉴에는 글이 1편 이상인 분류만 공부, 회고, 알고리즘 순서로 넣는다', () => {
-    write('retro-one.md', 'title: 회고\ndate: 2026-11-20\ncategory: retrospect\nsummary: 요약')
-    expect(getNavCategoryIds({ dir })).toEqual(['retrospect'])
-
-    write('study-one.md', 'title: 공부\ndate: 2026-11-21\ncategory: study\nsummary: 요약')
-    expect(getNavCategoryIds({ dir })).toEqual(['study', 'retrospect'])
-
-    write('algorithm-one.md', 'title: 알고리즘\ndate: 2026-11-22\ncategory: algorithm\nsummary: 요약')
-    expect(getNavCategoryIds({ dir })).toEqual(['study', 'retrospect', 'algorithm'])
+    expect(getNavCategoryIds([])).toEqual([])
+    expect(getNavCategoryIds([post()])).toEqual(['retrospect'])
+    expect(getNavCategoryIds([post({ category: 'algorithm' }), post(), post({ category: 'study' })])).toEqual(['study', 'retrospect', 'algorithm'])
   })
 })

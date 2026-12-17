@@ -18,7 +18,7 @@ export default function PostArticle({ post }: { post: Post }) {
           </div>
           <h1 className="text-3xl md:text-4xl font-bold leading-snug text-ink">{post.title}</h1>
         </header>
-        {/* 본문 HTML은 빌드 때 md에서 만든다. 스타일은 App.css의 .post-body (DESIGN.md §3.3) */}
+        {/* 본문 HTML은 서버가 md에서 만든다. 스타일은 App.css의 .post-body (DESIGN.md §3.3) */}
         <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
       </article>
       <Toaster />

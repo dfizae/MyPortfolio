@@ -9,7 +9,7 @@ paths:
 
 - `strict` 설정 기준으로 타입 오류 없이 쓴다. `pnpm run typecheck`(라우트 타입 생성 + `tsc -b`)가 통과해야 한다.
 - 명시적인 사유 없이 `any`, `@ts-ignore`, `@ts-expect-error`, non-null assertion(`!`)을 쓰지 않는다.
-- 밖에서 들어오는 값(라우트 `params`, 검색 파라미터, md frontmatter)은 `unknown`이나 `string | undefined`로 받아 좁힌 뒤 쓴다. frontmatter 검증 방식은 `src/utils/posts.server.ts`를 따른다.
+- 밖에서 들어오는 값(라우트 `params`, 검색 파라미터, 폼 입력)은 `unknown`이나 `string | undefined`로 받아 좁힌 뒤 쓴다. 폼 검증 방식은 `src/utils/postForm.ts`를 따른다.
 - 타입 단언으로 오류를 숨기지 말고 타입 가드나 구조 개선으로 푼다.
 - 라우트 모듈은 생성 타입(`./+types/<라우트>`)을 먼저 쓴다. 조건부로 등록돼 생성 타입이 없을 수 있는 라우트는 `react-router`의 타입을 직접 쓴다(`src/routes/post.tsx` 주석).
 - 가능한 값이 정해져 있으면 `string` 대신 유니온을 쓴다(예: `PostCategory`, `ScrollFadeIn`의 `direction`).
