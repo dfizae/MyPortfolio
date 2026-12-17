@@ -41,7 +41,7 @@ paths:
 
 ### 무엇 — 정해진 자리에 한 줄씩
 
-- **파일의 주 export 위**: 그 컴포넌트, 훅, 함수, 모듈이 맡는 일을 한 줄로 쓴다(예: `src/hooks/useNavCategories.ts`, `src/utils/posts.server.ts` 맨 위, `src/pages/main/Posts/index.tsx`). 새로 만드는 파일에는 기본으로 넣는다. 이름과 props만 봐도 뻔한 작은 프레젠터는 생략한다.
+- **파일의 주 export 위**: 그 컴포넌트, 훅, 함수, 모듈이 맡는 일을 한 줄로 쓴다(예: `src/hooks/useBlogMenu.ts`, `src/utils/posts.server.ts` 맨 위, `src/pages/main/Posts/index.tsx`). 새로 만드는 파일에는 기본으로 넣는다. 이름과 props만 봐도 뻔한 작은 프레젠터는 생략한다.
 - **한 파일에 export가 여럿일 때**: 각 export 위에 역할 한 줄(예: `src/utils/posts.server.ts`의 함수들).
 - **긴 JSX 반환부**: 구획이 셋 이상이면 구획이 시작하는 곳에 `{/* 구획 이름 */}` 한 줄을 둔다. 구획이 하나둘이면 쓰지 않는다.
 - **데이터·문구 묶음**: `src/constants/`의 묶음 제목(예: `Text.ts`의 `// Contact 폼`)과, 이름만으로 뜻이 안 잡히는 타입 필드 옆 설명(예: `Projects.ts`의 `role`, `cases`).

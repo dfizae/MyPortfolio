@@ -1,7 +1,7 @@
 import { MESSAGE } from './Text'
 
 // 글 분류. id는 DB posts.category 값, path는 분류별 목록 주소, label은 페이지 제목,
-// navLabel은 위쪽 메뉴 이름. 메뉴에는 글이 minPostsForNav편 이상일 때만 보인다. CS 정리는 공부(study)에 쓴다.
+// navLabel은 여닫는 창의 메뉴 이름. 창에는 글이 minPostsForNav편 이상일 때만 보인다. CS 정리는 공부(study)에 쓴다.
 export const POST_CATEGORIES = [
   { id: 'study', path: '/study', label: MESSAGE.POST_CATEGORY_STUDY, navLabel: MESSAGE.NAV_STUDY, minPostsForNav: 1 },
   { id: 'retrospect', path: '/retrospect', label: MESSAGE.POST_CATEGORY_RETROSPECT, navLabel: MESSAGE.NAV_RETROSPECT, minPostsForNav: 1 },

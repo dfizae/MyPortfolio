@@ -34,7 +34,7 @@ curl -s https://pf-flax-mu.vercel.app/posts/<주소> | grep -o '<meta name="desc
 ```
 
    - `<title>`이 `<글 제목> | <이름>`, description이 요약과 같다.
-7. **메뉴 변화**: 이 글로 분류의 글 수가 `minPostsForNav`에 닿으면 위쪽 메뉴에 그 분류가 새로 보인다. 그 사실을 알린다.
+7. **메뉴 변화**: 이 글로 분류의 글 수가 `minPostsForNav`에 닿으면 여닫는 창에 그 분류가 새로 보인다. 그 사실을 알린다.
 
 ## 보고 형식
 

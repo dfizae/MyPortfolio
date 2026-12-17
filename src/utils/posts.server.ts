@@ -6,7 +6,7 @@ import remarkParse from 'remark-parse'
 import remarkGfm from 'remark-gfm'
 import remarkRehype from 'remark-rehype'
 import rehypeStringify from 'rehype-stringify'
-import { POST_CATEGORIES, type Post, type PostCategory, type PostSummary } from '../constants/Posts'
+import { PINNED_POST_COUNT, POST_CATEGORIES, RECENT_POST_COUNT, type Post, type PostCategory, type PostSummary } from '../constants/Posts'
 import { SUPABASE } from '../constants/Supabase'
 import type { Database } from '../types/database'
 
@@ -39,9 +39,15 @@ export async function getPostSummaries(): Promise<PostSummary[]> {
   return data.map(toSummary)
 }
 
-// 위쪽 메뉴에 보일 분류. 분류마다 글이 minPostsForNav편 이상일 때만 넣는다.
+// 여닫는 창에 보일 분류. 분류마다 글이 minPostsForNav편 이상일 때만 넣는다.
 export function getNavCategoryIds(posts: PostSummary[]): PostCategory[] {
   return POST_CATEGORIES.filter((c) => posts.filter((p) => p.category === c.id).length >= c.minPostsForNav).map((c) => c.id)
+}
+
+// 홈과 여닫는 창에 보일 글: 대표 글(pinned)을 먼저 뽑고, 최근 글은 대표 글을 뺀 나머지에서 뽑는다.
+export function pickPosts(posts: PostSummary[]): { pinned: PostSummary[]; recent: PostSummary[] } {
+  const pinned = posts.filter((p) => p.pinned).slice(0, PINNED_POST_COUNT)
+  return { pinned, recent: posts.filter((p) => !pinned.includes(p)).slice(0, RECENT_POST_COUNT) }
 }
 
 // 공개한 글 하나를 본문 HTML, md 원문과 함께 돌려준다. 없거나 초안이면 null.

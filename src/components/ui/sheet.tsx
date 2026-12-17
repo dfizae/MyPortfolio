@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react"
 import { X } from "lucide-react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
-// 화면 오른쪽에서 밀려 나오는 판. shadcn/ui Sheet를 가져와 색과 모션을 DESIGN.md 토큰으로 바꿨다 (§7 모바일 메뉴).
+// 화면 오른쪽에서 밀려 나오는 판. shadcn/ui Sheet를 가져와 색과 모션을 DESIGN.md 토큰으로 바꿨다 (§7 여닫는 창).
 // 포커스 가두기, Esc와 바깥 누르기로 닫기, 뒤 화면 스크롤 잠금은 Radix Dialog가 맡는다.
 export function Sheet(props: ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root {...props} />

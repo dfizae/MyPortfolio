@@ -1,16 +1,22 @@
 import type { ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
-import { getNavCategoryIds, getPostSummaries } from './utils/posts.server'
+import { getNavCategoryIds, getPostSummaries, pickPosts } from './utils/posts.server'
+import type { PostSummary } from './constants/Posts'
 import './styles/App.css'
 
-// 모든 페이지가 쓰는 값: 위쪽 메뉴에 보일 글 분류.
-// DB를 읽지 못해도 메뉴의 분류 링크만 빠지고 페이지는 열리게 한다.
+// 창에는 제목만 보이므로 주소와 제목만 넘긴다.
+const toLink = ({ slug, title }: PostSummary) => ({ slug, title })
+
+// 모든 페이지가 쓰는 값: 여닫는 창에 보일 대표 글, 최근 글, 글 분류.
+// DB를 읽지 못해도 창의 글과 분류만 빠지고 페이지는 열리게 한다.
 export async function loader() {
   try {
-    return { navCategoryIds: getNavCategoryIds(await getPostSummaries()) }
+    const posts = await getPostSummaries()
+    const { pinned, recent } = pickPosts(posts)
+    return { navCategoryIds: getNavCategoryIds(posts), pinned: pinned.map(toLink), recent: recent.map(toLink) }
   } catch (error) {
-    console.error('메뉴의 글 분류를 읽지 못했다', error)
-    return { navCategoryIds: [] }
+    console.error('창에 보일 글을 읽지 못했다', error)
+    return { navCategoryIds: [], pinned: [], recent: [] }
   }
 }
 

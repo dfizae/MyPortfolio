@@ -64,7 +64,7 @@ export const MESSAGE = Object.freeze({
     WRITE_DELETING: "삭제 중...",
     WRITE_DELETED: "글을 삭제했습니다.",
     WRITE_DELETE_FAILED: "삭제하지 못했습니다. 다시 눌러 주세요.",
-    // 위쪽 메뉴의 글 분류 링크 (메뉴 라벨은 영문, DESIGN.md §6)
+    // 여닫는 창의 글 분류 링크 (메뉴 라벨은 영문, DESIGN.md §6)
     NAV_STUDY: "Study",
     NAV_RETROSPECT: "Retrospective",
     NAV_ALGORITHM: "Algorithm",
@@ -79,9 +79,12 @@ export const MESSAGE = Object.freeze({
     // 첫 화면 아래 띠에 흐르는 특징. 화면에는 대문자로 보인다
     TITLE_TRAITS: ["Build design pipeline", "React, TS, Tailwind", "Smooth UX"],
 
-    // 위에 고정된 헤더
-    MENUS: ['Profile', 'Project', 'Contact'],
+    // 위에 고정된 헤더, 홈 오른쪽의 섹션 비즈, 여닫는 창
+    MENU_HERO: 'Hero', // 섹션 비즈의 맨 위 구슬 (첫 화면)
+    MENUS: ['Profile', 'Skill', 'Project', 'Contact'],
     NAV_LABEL: "주 메뉴",
+    NAV_SECTIONS: "홈 섹션",
+    NAV_CATEGORIES: "글 분류",
     MENU_OPEN: "메뉴 열기",
     MENU_CLOSE: "메뉴 닫기",
     
