@@ -21,7 +21,7 @@ export default defineConfig([
     },
     rules: {
       // 라우트 모듈은 컴포넌트와 함께 meta, loader 등을 내보낸다
-      'react-refresh/only-export-components': ['error', { allowConstantExport: true, allowExportNames: ['meta', 'links', 'loader', 'clientLoader'] }],
+      'react-refresh/only-export-components': ['error', { allowConstantExport: true, allowExportNames: ['meta', 'links', 'headers', 'loader', 'clientLoader', 'clientAction'] }],
     },
   },
 ])
