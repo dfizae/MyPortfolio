@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createRoutesStub } from 'react-router'
+import { createRoutesStub, Link } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { MESSAGE } from '../../../constants/Text'
 import PostEditor from '../../../pages/write/PostEditor'
@@ -59,5 +59,45 @@ describe('글쓰기 폼', () => {
     expect(slug).toHaveFocus()
     expect(slug).toHaveAccessibleDescription(expect.stringContaining(MESSAGE.WRITE_ERROR_SLUG_TAKEN))
     expect(screen.queryByRole('button', { name: MESSAGE.WRITE_DELETE })).toBeNull()
+  })
+
+  describe('나가기 확인', () => {
+    function setupWithLink() {
+      const Stub = createRoutesStub([
+        {
+          path: '/write/:id',
+          Component: () => (
+            <>
+              <PostEditor post={POST} isNew={false} errors={{}} />
+              <Link to="/blog">밖으로</Link>
+            </>
+          ),
+        },
+        { path: '/blog', Component: () => <p>블로그 화면</p> },
+      ])
+      render(<Stub initialEntries={['/write/1']} />)
+      return userEvent.setup()
+    }
+
+    it('고친 것이 없으면 묻지 않고 나간다', async () => {
+      const user = setupWithLink()
+      await user.click(await screen.findByRole('link', { name: '밖으로' }))
+      expect(await screen.findByText('블로그 화면')).toBeInTheDocument()
+    })
+
+    it('저장하지 않은 내용이 있으면 묻고, 계속 쓰면 내용이 남고 나가면 이동한다', async () => {
+      const user = setupWithLink()
+      await user.type(await screen.findByLabelText(MESSAGE.WRITE_FIELD_BODY), ' 추가')
+      await user.click(screen.getByRole('link', { name: '밖으로' }))
+      expect(screen.getByRole('alertdialog', { name: MESSAGE.WRITE_LEAVE_TITLE })).toBeInTheDocument()
+
+      await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_LEAVE_STAY }))
+      expect(screen.queryByRole('alertdialog')).toBeNull()
+      expect(screen.getByLabelText(MESSAGE.WRITE_FIELD_BODY)).toHaveValue('## 본문 추가')
+
+      await user.click(screen.getByRole('link', { name: '밖으로' }))
+      await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_LEAVE }))
+      expect(await screen.findByText('블로그 화면')).toBeInTheDocument()
+    })
   })
 })

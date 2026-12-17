@@ -8,6 +8,11 @@ export type PostErrors = Partial<Record<'title' | 'slug' | 'date' | 'category' |
 const SLUG = new RegExp(`^(?:${POST_SLUG_PATTERN})$`)
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 
+// 두 글의 내용이 같은지 본다. 저장하지 않은 내용이 있는지 확인할 때 쓴다.
+export function isSamePost(a: PostValues, b: PostValues): boolean {
+  return (Object.keys(a) as (keyof PostValues)[]).every((key) => a[key] === b[key])
+}
+
 // 글쓰기 폼의 입력을 DB에 넣을 값으로 바꾼다. 잘못된 칸이 있으면 칸마다 안내 문구를 돌려준다. 기준은 DB의 제약과 같다.
 export function parsePostForm(form: FormData): { values: PostValues; errors: PostErrors } {
   const text = (name: string) => String(form.get(name) ?? '').trim()

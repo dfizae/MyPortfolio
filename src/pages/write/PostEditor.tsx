@@ -3,8 +3,9 @@ import { Form, Link, useNavigation } from 'react-router'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '../../components/ui/select'
 import { POST_CATEGORIES, POST_SLUG_PATTERN } from '../../constants/Posts'
 import { MESSAGE } from '../../constants/Text'
-import type { PostErrors, PostValues } from '../../utils/postForm'
+import { isSamePost, parsePostForm, type PostErrors, type PostValues } from '../../utils/postForm'
 import DeletePostButton from './DeletePostButton'
+import LeaveGuard from './LeaveGuard'
 import { FIELD_CLASS, LABEL_CLASS, PRIMARY_BUTTON_CLASS } from './styles'
 
 type FieldProps = { id: string; label: string; hint?: string; error?: string; children: ReactNode }
@@ -41,6 +42,12 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
   useEffect(() => {
     if (Object.keys(errors).length > 0) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
   }, [errors])
+
+  // 저장하면 post가 저장한 값으로 바뀌므로 지금 입력값과 견주면 된다.
+  const hasUnsavedChanges = () => {
+    const form = formRef.current
+    return form !== null && !isSamePost(parsePostForm(new FormData(form)).values, post)
+  }
 
   return (
     <div className="flex w-full flex-col gap-8 text-ink">
@@ -109,6 +116,8 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
           ))}
         </div>
       </Form>
+
+      <LeaveGuard shouldBlock={hasUnsavedChanges} />
 
       {/* 삭제는 따로 보내는 폼이라 저장 폼 밖에 둔다. 저장 버튼은 form 속성으로 이어진다. */}
       <div className="flex justify-end gap-3">
