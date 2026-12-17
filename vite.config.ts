@@ -6,6 +6,12 @@ export default defineConfig({
   // 테스트는 컴포넌트 단위라 React Router 플러그인 없이 React 플러그인만 쓴다.
   plugins: [process.env.VITEST ? react() : reactRouter()],
 
+  // 개발 서버를 켤 때 코드를 모두 훑어 쓰는 패키지를 한 번에 묶는다.
+  // 화면을 연 뒤에 새 패키지를 발견하면 다시 묶는 동안 스크립트가 504로 실패하거나 React가 두 벌 불려 화면이 깨진다 (2026-12-17 재현).
+  optimizeDeps: {
+    entries: ['src/**/*.{ts,tsx}', '!src/tests/**'],
+  },
+
   // 빌드 때 HTML을 미리 만드는 서버 렌더에서 lottie-react는 Node가 CommonJS 빌드(main)를 읽어
   // default import가 컴포넌트가 아닌 모듈 객체가 된다. 서버 번들에 포함시켜 Vite가 변환하게 한다.
   ssr: {
