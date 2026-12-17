@@ -26,7 +26,7 @@ paths:
 
 ## 렌더링 방식과 캐시
 
-- `/`는 빌드 때 미리 만든다. 빌드할 때 DB를 읽지 못하면 빌드가 멈춘다(글이 빠진 홈을 배포하지 않으려는 것이다).
+- `/`는 빌드 때 미리 만든다. 빌드할 때 DB를 읽지 못하면 빌드가 멈춘다(글이 빠진 홈을 배포하지 않으려는 것이다). 홈에 보이는 글이 바뀌면 DB의 트리거(`private.redeploy_home`)가 Vercel에 재배포를 요청한다. 주소는 Supabase Vault의 `home_deploy_hook`에 있고 저장소에 적지 않는다. 홈에 보이는 칸을 더하면 트리거의 조건도 함께 고친다.
 - 글 목록과 글 상세는 요청 때 서버가 렌더링하고 CDN이 1분 동안 다시 쓴다. 라우트의 `headers`에서 `publicPageHeaders`(`src/utils/cache.server.ts`)를 돌려준다. 404와 오류는 저장하지 않는다.
 - 캐시하는 페이지의 loader는 요청한 사람마다 다른 값(쿠키, 로그인 상태)을 읽지 않는다. 읽으면 한 사람의 응답이 다른 사람에게 나간다.
 - `/write`와 `/auth/callback`은 브라우저에서만 돈다(`clientLoader`, `clientAction`). 서버 `loader`를 두지 않는다.
