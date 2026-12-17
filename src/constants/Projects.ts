@@ -45,7 +45,7 @@ export const SKILL_BADGES: Record<string, SkillBadge> = {
   'Tailwind': { icon: `${SKILL_ICON_DIR}/Tailwind.svg`, tint: 'bg-tech-tailwind/30' },
   'NativeWind': { icon: `${SKILL_ICON_DIR}/Tailwind.svg`, tint: 'bg-tech-tailwind/30' },
   'TanStack Query': { icon: `${SKILL_ICON_DIR}/TanStackQuery.svg`, tint: 'bg-tech-tanstack/30' },
-  'Zustand': { icon: `${SKILL_ICON_DIR}/Zustand.svg`, tint: 'bg-ink/10' },
+  'Zustand': { icon: `${SKILL_ICON_DIR}/Zustand.webp`, tint: 'bg-ink/10' },
   'Swiper': { icon: `${SKILL_ICON_DIR}/Swiper-logo.svg`, tint: 'bg-tech-swiper/30' },
   'Kakao Map': { icon: `${SKILL_ICON_DIR}/Kakao.svg`, tint: 'bg-tech-kakao/30' },
   'WebRTC': { icon: `${SKILL_ICON_DIR}/Monitor.svg`, tint: 'bg-ink/10' },

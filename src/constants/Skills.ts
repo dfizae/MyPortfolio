@@ -31,7 +31,7 @@ export const SKILLS: Skill[] = [
   { name: 'Tailwind / NativeWind', icon: '/images/icons/skills/Tailwind.svg', tint: 'bg-tech-tailwind/30', group: 'frontend' },
   { name: 'shadcn/ui', icon: '/images/icons/skills/Shadcn.svg', tint: 'bg-ink/10', group: 'frontend' },
   { name: 'Vite', icon: '/images/icons/skills/Vite.svg', tint: 'bg-tech-vite/30', group: 'frontend' },
-  { name: 'Zustand', tint: 'bg-ink/10', group: 'frontend' },
+  { name: 'Zustand', icon: '/images/icons/skills/Zustand.webp', tint: 'bg-ink/10', group: 'frontend' },
   { name: 'Pinia', icon: '/images/icons/skills/Pinia.svg', tint: 'bg-tech-pinia/30', group: 'frontend' },
   { name: 'TanStack Query', icon: '/images/icons/skills/TanStackQuery.svg', tint: 'bg-tech-tanstack/30', group: 'frontend' },
   { name: 'Swiper', icon: '/images/icons/skills/Swiper-logo.svg', tint: 'bg-tech-swiper/30', group: 'frontend' },
