@@ -18,7 +18,7 @@ export default function ProfileBadge({ isShown, isHandleShown, handleRef }: Prof
       variants={badgeVariants}
       initial={false}
       animate={isShown ? "visible" : "hidden"}
-      className="relative flex w-56 shrink-0 origin-top flex-col items-center gap-3 self-center rounded-2xl border border-line bg-surface p-4 shadow-lg"
+      className="relative flex w-56 shrink-0 lg:w-48 origin-top flex-col items-center gap-3 self-center rounded-2xl border border-line bg-surface p-4 shadow-lg"
     >
       {/* 목걸이 줄. 섹션 위 끝에서 잘린다. */}
       <span aria-hidden="true" className="absolute bottom-full left-1/2 h-screen w-5 -translate-x-1/2 bg-brand" />

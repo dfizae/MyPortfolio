@@ -23,7 +23,7 @@ export default function ProfileCard({ phase = "done", handleRef, meaningRef }: P
   const isIntroShown = phase === "pending" || phase === "intro" || phase === "done";
 
   return (
-    <div data-profile-intro={phase} className="flex w-full max-w-6xl flex-col gap-10 px-4 text-ink md:px-8 lg:px-6">
+    <div data-profile-intro={phase} className="flex w-full max-w-6xl flex-col gap-10 px-4 text-ink md:px-8 lg:gap-8 lg:px-6">
       <div className="flex flex-col gap-8 md:flex-row md:items-center md:gap-10 lg:gap-16">
         <ProfileBadge isShown={isIntroShown || phase === "badge"} isHandleShown={isIntroShown} handleRef={handleRef} />
         <ProfileInfo isShown={isIntroShown} meaningRef={meaningRef} />
