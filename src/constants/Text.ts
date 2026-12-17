@@ -51,7 +51,7 @@ export const MESSAGE = Object.freeze({
     WRITE_SAVE: "저장",
     WRITE_SAVING: "저장 중...",
     WRITE_SAVED_DRAFT: "초안으로 저장했습니다.",
-    WRITE_SAVED_PUBLIC: "저장했습니다. 글 목록에는 1분쯤 뒤에 보입니다.",
+    WRITE_SAVED_PUBLIC: "저장했습니다. 글 목록에는 1분쯤 뒤, 홈에는 2분쯤 뒤에 보입니다.",
     WRITE_SAVE_FAILED: "저장하지 못했습니다. 쓴 내용은 그대로 있으니 다시 눌러 주세요.",
     WRITE_DELETE: "삭제",
     WRITE_DELETE_TITLE: "이 글을 삭제할까요?",
