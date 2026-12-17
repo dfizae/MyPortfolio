@@ -71,6 +71,18 @@ describe('posts.server', () => {
     await expect(getPostSummaries()).rejects.toThrow('글 목록을 읽지 못했다')
   })
 
+  it('응답 없이 멈춘 요청은 끊고 다시 보낸다', async () => {
+    // Given: 첫 요청은 끊길 때까지 답하지 않는다
+    fetchMock.mockImplementationOnce((_, init) => new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))
+    }))
+    respond([post()])
+
+    // When, Then
+    expect(await getPostSummaries()).toEqual([post()])
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  }, 10_000)
+
   it('위쪽 메뉴에는 글이 1편 이상인 분류만 공부, 회고, 알고리즘 순서로 넣는다', () => {
     expect(getNavCategoryIds([])).toEqual([])
     expect(getNavCategoryIds([post()])).toEqual(['retrospect'])
