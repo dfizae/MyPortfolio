@@ -94,20 +94,20 @@ export const MESSAGE = Object.freeze({
     MY_STRENGTHS_TITLE: "핵심 역량",
     MY_STRENGTHS: [
         {
-            title: "실기기 확인",
-            description: "화면을 만든 뒤 실기기에서 직접 확인해봅니다.",
-        },
-        {
-            title: "기준과 측정",
-            description: "기준을 먼저 정하고 재 본 숫자로 결정합니다.\n 렌더링 시간, fps, Lighthouse 지표를 활용합니다.",
+            title: "웹과 앱",
+            description: "React 웹과 React Native 앱을 함께 만듭니다. 같은 기능도 실행 환경이 바뀌면 저장소, 네트워크, 화면 전환부터 다시 확인합니다.",
         },
         {
             title: "디자인 토큰",
-            description: "색, 글자 크기, 간격은 토큰으로만 씁니다. 정해진 값 밖의 스타일은 코드를 고칠 때마다 자동 검사로 걸러냅니다.",
+            description: "색, 글자 크기, 간격은 토큰으로만 쓰고, 벗어난 값은 자동 검사로 커밋 전에 걸러냅니다. 만든 화면은 실제 기기에서 끝까지 눌러 봅니다.",
         },
         {
-            title: "AI 도구와 기준",
-            description: "AI 도구에는 규칙과 명세를 먼저 줍니다. 나온 코드는 화면과 테스트로 직접 확인합니다.",
+            title: "서버 상태",
+            description: "서버에서 온 값은 캐시와 재조회 시점을 정해 다룹니다. 화면에 옛 값이 남지 않도록 언제 다시 받을지를 먼저 정합니다.",
+        },
+        {
+            title: "렌더링과 비동기",
+            description: "화면이 불필요하게 다시 그려지거나 요청이 겹치는 문제를 원인부터 찾습니다. effect의 의존성과 정리 시점을 확인합니다.",
         },
     ],
 

@@ -18,6 +18,7 @@ export async function clientLoader() {
   return { access: isOwner ? ('owner' as const) : ('stranger' as const) }
 }
 
+// 검색에서 뺀다. robots.txt로 막으면 검색 로봇이 이 noindex를 읽지 못하므로 거기에는 적지 않는다.
 export function meta(): Route.MetaDescriptors {
   return [{ title: `${MESSAGE.WRITE_TITLE} | ${MESSAGE.META_NAME}` }, { name: 'robots', content: 'noindex' }]
 }

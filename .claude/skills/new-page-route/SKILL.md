@@ -39,6 +39,8 @@ metadata:
 - `src/routes.ts`에 `route('<경로>', 'routes/<이름>.tsx')`로 더한다.
 - 등록한 경로는 기본으로 요청 때 서버가 렌더링한다. 내용이 배포 때만 바뀌는 페이지를 빌드 때 미리 만들려면 `react-router.config.ts`의 `prerender`에 주소를 더한다(설정 변경이므로 먼저 확인을 요청한다).
 
+- 검색에 나와야 하는 페이지면 `src/routes/sitemap.ts`의 목록에 주소를 더한다. 나오면 안 되는 페이지는 `meta`에 `robots` `noindex`를 둔다.
+
 ## 6. 메뉴 연결 (요청받은 경우만)
 
 - 위쪽 메뉴는 `src/components/common/Gnb.tsx`다. 배치 규칙은 DESIGN.md §7 내비 링크 행과 §9 2026-11-23을 따른다. 다른 페이지로 가는 링크는 `NavLink`를 써서 `aria-current`가 붙게 한다.
