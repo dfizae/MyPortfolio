@@ -53,11 +53,11 @@ metadata:
 - 카드, 기술 칩, 문제 해결 사례는 §7 행을 그대로 따른다. 기술 하나에 칩 하나다(§9 2026-10-12).
 - 프로젝트 카드 데이터의 형태는 `src/constants/Projects.ts`의 `Project` 타입이다. 필드를 더하면 `ProjectCard`와 그 테스트를 함께 고친다.
 
-### 위쪽 메뉴 (`src/components/common/Gnb.tsx`)
+### 헤더, 섹션 비즈, 여닫는 창 (`src/components/common/`)
 
-- 홈, 글 상세, 분류 목록이 같은 메뉴를 같은 자리에 쓴다. 섹션 메뉴 뒤 세로 구분선 다음에 글 분류 링크(§7, §9 2026-11-23).
-- 홈 밖에서 섹션 메뉴는 `/#id`로 이동한다. 분류 링크는 `NavLink`라 현재 페이지에 `aria-current`가 붙는다.
-- 1024px 미만은 메뉴 버튼으로 여는 Sheet(`src/components/ui/sheet.tsx`)다. 메뉴 항목은 데스크톱과 같은 `MenuList`를 쓴다(§7 모바일 메뉴).
+- 헤더(`Gnb.tsx`)는 모든 페이지가 같은 것을 쓴다: 왼쪽에 로고와 외부 링크, 오른쪽에 창 버튼(§7, §9 2026-12-18).
+- 홈 안의 섹션 이동은 `SectionBeads.tsx`(lg 이상), 블로그와 글 링크는 `MenuPanel.tsx`가 맡는다. 비즈가 없는 화면에서는 창에 섹션 메뉴가 함께 보인다. 홈 밖에서는 `/#id`로 이동한다.
+- 홈의 섹션을 더하거나 순서를 바꾸면 `SectionBeads.tsx`의 `SECTION_IDS`도 고친다. 글과 분류 링크는 `NavLink`라 현재 페이지에 `aria-current`가 붙는다.
 
 ### 글 목록, 글 상세 (`src/pages/blog/`)
 

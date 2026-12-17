@@ -1,5 +1,6 @@
 import Title from './pages/main/Title'
 import Gnb from './components/common/Gnb'
+import SectionBeads from './components/common/SectionBeads'
 import Profile from './pages/main/Profile';
 import Projects from './pages/main/Projects';
 import Contact from './pages/main/Contact';
@@ -9,7 +10,7 @@ import type { PostSummary } from './constants/Posts';
 
 import ScrollFadeIn from './components/common/ScrollFadeIn';
 import useSmoothScroll from './hooks/useSmoothScroll';
-import useNavCategories from './hooks/useNavCategories';
+import useBlogMenu from './hooks/useBlogMenu';
 import { MESSAGE } from './constants/Text';
 
 
@@ -17,19 +18,22 @@ type AppProps = { pinnedPosts: PostSummary[]; recentPosts: PostSummary[] };
 
 // 홈 한 페이지: 헤더 아래에 Title, Profile, Posts, Skills, Projects, Contact 순서로 섹션을 쌓는다.
 // Skills 섹션은 2026-12-01 Profile로 합쳤다가 2026-12-13에 다시 꺼냈다. 자리는 글 섹션 다음이다 (DESIGN.md §9 2026-11-23, 2026-12-13).
-// 섹션 id는 헤더 메뉴의 앵커다. 위에 고정된 헤더에 가리지 않도록 헤더 높이만큼 scroll-mt를 둔다.
+// 섹션 id는 오른쪽 섹션 비즈와 여닫는 창 메뉴의 앵커다. 위에 고정된 헤더에 가리지 않도록 헤더 높이만큼 scroll-mt를 둔다.
 function App({ pinnedPosts, recentPosts }: AppProps) {
   // 첫 화면에서 아래로 스크롤하면 Profile까지 한 번에 내려간다
   useSmoothScroll('profile');
-  const categories = useNavCategories();
+  const blog = useBlogMenu();
 
   return (
     <>
-      <Gnb menus={MESSAGE.MENUS} categories={categories} />
+      <Gnb menus={MESSAGE.MENUS} blog={blog} />
+      <SectionBeads menus={MESSAGE.MENUS} />
        
-      <ScrollFadeIn>
+      <div id="hero">
+        <ScrollFadeIn>
             <Title />
-      </ScrollFadeIn>
+        </ScrollFadeIn>
+      </div>
        
       <div id="profile" className="scroll-mt-16">
         <Profile />

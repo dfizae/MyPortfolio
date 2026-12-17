@@ -83,7 +83,7 @@ describe('posts.server', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   }, 10_000)
 
-  it('위쪽 메뉴에는 글이 1편 이상인 분류만 공부, 회고, 알고리즘 순서로 넣는다', () => {
+  it('여닫는 창에는 글이 1편 이상인 분류만 공부, 회고, 알고리즘 순서로 넣는다', () => {
     expect(getNavCategoryIds([])).toEqual([])
     expect(getNavCategoryIds([post()])).toEqual(['retrospect'])
     expect(getNavCategoryIds([post({ category: 'algorithm' }), post(), post({ category: 'study' })])).toEqual(['study', 'retrospect', 'algorithm'])

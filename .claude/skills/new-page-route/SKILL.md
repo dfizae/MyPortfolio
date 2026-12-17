@@ -43,7 +43,7 @@ metadata:
 
 ## 6. 메뉴 연결 (요청받은 경우만)
 
-- 위쪽 메뉴는 `src/components/common/Gnb.tsx`다. 배치 규칙은 DESIGN.md §7 내비 링크 행과 §9 2026-11-23을 따른다. 다른 페이지로 가는 링크는 `NavLink`를 써서 `aria-current`가 붙게 한다.
+- 다른 페이지로 가는 링크는 여닫는 창 `src/components/common/MenuPanel.tsx`에 둔다. 배치 규칙은 DESIGN.md §7 여닫는 창 행과 §9 2026-12-18을 따른다. 다른 페이지로 가는 링크는 `NavLink`를 써서 `aria-current`가 붙게 한다.
 
 ## 7. 테스트
 

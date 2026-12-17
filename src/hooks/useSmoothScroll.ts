@@ -28,7 +28,7 @@ export default function useSmoothScroll(snapTargetId?: string) {
       lenis.on('virtual-scroll', ({ deltaY, event }) => {
         const isScrollingDown = deltaY > 0 && event.type !== 'touchend' && !event.ctrlKey;
         if (!isScrollingDown || lenis.isLocked || lenis.isStopped) return;
-        // 모바일 메뉴처럼 화면을 덮은 부품 위에서 스크롤할 때는 내려가지 않는다.
+        // 여닫는 창처럼 화면을 덮은 부품 위에서 스크롤할 때는 내려가지 않는다.
         if (event.target instanceof Element && event.target.closest('[data-lenis-prevent]')) return;
         // 헤더 높이만큼 둔 scroll-margin을 뺀 자리가 도착점이다. 1px은 소수점 오차다.
         const distance = snapTarget.getBoundingClientRect().top - parseFloat(getComputedStyle(snapTarget).scrollMarginTop);
