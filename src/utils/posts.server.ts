@@ -10,8 +10,14 @@ import { POST_CATEGORIES, type Post, type PostCategory, type PostSummary } from 
 import { SUPABASE } from '../constants/Supabase'
 import type { Database } from '../types/database'
 
+// 응답 없이 멈춘 요청을 끊는 시간(ms). 끊긴 읽기 요청은 supabase-js가 1초 뒤 다시 보낸다.
+// 제한이 없으면 요청 하나만 멈춰도 홈을 미리 만드는 10초를 넘겨 배포가 실패한다(2026-12-17 운영 배포에서 확인).
+const REQUEST_TIMEOUT_MS = 2500
+
+// 패키지의 db.timeout은 끊은 뒤 다시 보내지 않아 fetch에 직접 건다.
 const supabase = createClient<Database>(SUPABASE.URL, SUPABASE.PUBLISHABLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
+  global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }) },
 })
 
 const SUMMARY_COLUMNS = 'slug, title, date, category, summary, pinned'
