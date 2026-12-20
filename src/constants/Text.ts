@@ -10,6 +10,7 @@ export const MESSAGE = Object.freeze({
     POST_CATEGORY_RETROSPECT: "프로젝트 회고",
     POST_CATEGORY_ALGORITHM: "알고리즘",
     BLOG_TITLE: "블로그",
+    BLOG_TAB_ALL: "전체", // 글 목록의 분류 탭에서 모든 글을 보는 탭
     POSTS_SECTION_TITLE: "Posts",
     POSTS_PINNED_TITLE: "대표 글",
     POSTS_RECENT_TITLE: "최근 글",

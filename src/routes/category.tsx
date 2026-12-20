@@ -34,5 +34,5 @@ export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {
 }
 
 export default function CategoryRoute({ loaderData }: Route.ComponentProps) {
-  return <CategoryPage label={getCategory(loaderData.categoryId).label} posts={loaderData.posts} />
+  return <CategoryPage posts={loaderData.posts} />
 }

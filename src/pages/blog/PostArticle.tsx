@@ -1,14 +1,21 @@
 import { Link } from 'react-router'
 import { getCategory, type Post } from '../../constants/Posts'
+import { MESSAGE } from '../../constants/Text'
 import { Toaster } from '../../components/ui/sonner'
 import BlogLayout from './BlogLayout'
 import CopyMarkdownButton from './CopyMarkdownButton'
 
-// 글 상세 화면: 분류, 날짜, 마크다운 복사 버튼, 제목, 그 아래 본문.
+// 글 상세 화면: 홈으로 가는 링크, 분류, 날짜, 마크다운 복사 버튼, 제목, 그 아래 본문.
 export default function PostArticle({ post }: { post: Post }) {
   const category = getCategory(post.category)
   return (
     <BlogLayout width="article">
+      <Link
+        to="/"
+        className="self-start rounded text-sm text-ink-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        {MESSAGE.POSTS_BACK_HOME}
+      </Link>
       <article className="flex flex-col gap-8 text-ink">
         <header className="flex flex-col gap-2 border-b-2 border-line pb-4">
           <div className="flex items-center gap-2 text-sm text-ink-muted">
