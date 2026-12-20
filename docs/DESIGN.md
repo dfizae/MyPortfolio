@@ -186,7 +186,7 @@
 - 글 제목(h1): 모바일 30px(`text-3xl`) / md 이상 36px(`text-4xl`), bold, 줄 간격 `leading-snug` — h2(24px)와 단계가 분명하고 두 줄짜리 한글 제목도 답답하지 않게
 - 모바일 좌우 여백: 한쪽 16px. md 이상은 전과 같은 한쪽 48px — 390px 화면에서 본문 칸이 294px로 좁았다
 - 글 상세는 '홈으로' 링크, 분류와 날짜, 제목, 구분선, 본문을 모두 본문 칸(65ch) 너비에 맞추고 데스크톱에서 가운데에 둔다 — 구분선이 본문보다 길게 이어지고, 왼쪽 정렬이면 1440px에서 오른쪽 약 480px이 비었다
-- 분류별 목록은 넓은 칸(`max-w-6xl`)을 그대로 쓴다
+- 글 목록(`/blog`과 분류별 목록)은 768px 칸(`max-w-3xl`)에 맞추고 가운데에 둔다 (2026-12-20 사용자 결정) — 넓은 칸(`max-w-6xl`)에서는 제목과 요약 한 줄짜리 항목이 1152px로 늘어나 비어 보였다
 
 ---
 
@@ -242,7 +242,7 @@
 - 문장 길이: 한 문장 ___자 이하, 한 문단 ___문장 이하
 - 한·영 혼용:
   - 메뉴 / 섹션 라벨: 영문 (현재 Profile · Skill · Project · Contact, 2026-12-18에 Skill을 더했다) → 단수/복수 통일: ___
-  - 글 분류 메뉴: 영문 Study, Retrospective, Algorithm (2026-11-24, 사용자 선택). 분류 목록 페이지 제목은 한글(공부, 프로젝트 회고, 알고리즘). 전체 글 목록(`/blog`)의 제목도 한글 "블로그"다(2026-12-12). 글이 1편 이상인 분류만 메뉴에 보인다
+  - 글 분류 메뉴: 영문 Study, Retrospective, Algorithm (2026-11-24, 사용자 선택). 글 목록 화면의 제목은 전체 목록과 분류별 목록 모두 한글 "블로그"이고, 어느 분류인지는 제목 아래 분류 탭이 알린다(2026-12-20. 그 전에는 분류별 목록의 제목이 분류 이름이었다). 탭 이름은 한글(전체, 공부, 프로젝트 회고, 알고리즘)이고 브라우저 탭 제목(`<title>`)은 분류 이름 그대로다. 글이 1편 이상인 분류만 메뉴와 탭에 보인다
   - 본문: 국문
   - 기술명: 영문 원어 (React, TypeScript …)
 - 이모지: 쓰지 않음 (2026-10-12 결정. Profile 정보 라벨의 이모지 제거)
@@ -269,7 +269,9 @@
 | 섹션 비즈 | `common/SectionBeads.tsx` | 홈의 오른쪽 가운데에 고정(`fixed right-2 z-10`). Hero, Profile, Skill, Project, Contact 구슬 다섯(`size-2.5`, 누르는 자리 `h-10 w-6`)을 1px 세로선으로 잇는다. 밝은 면에서는 `ink-muted`, 어두운 면(첫 화면, Contact)에서는 `night-muted`. 지금 보는 섹션의 구슬 위에는 `size-4`의 초록 원(`brand`, 어두운 면은 `accent`)이 놓이고 왼쪽에 이름(`bg-ink text-night-ink text-sm rounded-full px-2 py-1`)이 붙는다(xl 이상) | 구슬이 진해지고 이름이 나타난다 | 누르는 자리에 `rounded ring-2 ring-accent`, 이름이 나타난다 | lg 이상의 홈에서만. 지금 섹션은 화면 가운데에 걸친 섹션이고 `aria-current="location"`이 붙는다. 구슬이 없는 글 섹션에서는 초록 원이 Profile과 Skill의 가운데에 선다 (2026-12-18) |
 | 버튼(primary) | `Contact/ContactForm.tsx` | `bg-brand text-brand-ink rounded-lg font-bold py-3 px-6` | `bg-brand-hover` | `focus-visible:ring-2 ring-accent ring-offset-2 ring-offset-ink` | disabled `opacity-60 cursor-not-allowed` (`103f90b`). 2026-11-26 어두운 폼 카드 위로 옮기며 hover·링 색 변경 |
 | 텍스트 인풋 | `Contact/ContactForm.tsx` | `bg-night border border-night-muted/40 text-night-ink rounded py-3 px-4` | — | `focus-visible:ring-2 ring-accent` | 라벨 `text-night-muted text-sm font-bold`, 입력 오류 문구 `text-night-ink text-sm` (`FIELD_CLASS`/`LABEL_CLASS` 상수). 2026-11-26 어두운 면으로 |
-| 카드 | `Projects/ProjectCard.tsx`, `blog/PostListItem.tsx` | `bg-surface border border-line rounded-2xl shadow-lg text-ink` | ___ (현재 없음) | — | 구분선 `border-line`, 보조 텍스트 `text-ink-muted` (`103f90b`). 글 항목의 분류 이름은 `font-medium text-brand` (2026-11-26) |
+| 카드 | `Projects/ProjectCard.tsx`, `main/Posts/PostCard.tsx` | `bg-surface border border-line rounded-2xl shadow-lg text-ink` | 프로젝트 카드 ___ (현재 없음). 글 카드는 제목이 `text-brand` (200ms) | 글 카드 `focus-visible:ring-2 ring-brand` | 구분선 `border-line`, 보조 텍스트 `text-ink-muted` (`103f90b`). 글 카드의 분류 이름은 `font-medium text-brand` (2026-11-26). 글 카드는 홈의 대표 글에만 쓰고 lg 이상에서 세 칸(`gap-4`)으로 놓는다 (2026-12-20) |
+| 글 목록 행 | `blog/PostList.tsx` `blog/PostListItem.tsx` | 면과 그림자 없이 `border-line` 1px 선으로 나눈 행(목록 맨 아래에도 선. 맨 위는 분류 탭의 선이나 묶음 제목이 맡는다). 행은 `py-6`, 왼쪽에 제목 `text-xl font-bold text-ink`과 요약 `text-ink-muted`(`gap-1`), 오른쪽에 분류 `text-sm font-medium text-brand`과 날짜 `text-sm text-ink-muted tabular-nums`(행마다 날짜의 자리가 맞게). md 미만은 분류와 날짜를 요약 아래에 둔다 | 제목이 `text-brand` (200ms) | 행에 `focus-visible:ring-2 ring-brand` | 행 전체가 글 상세로 가는 링크다. 글 목록 화면과 홈의 최근 글이 함께 쓴다 (2026-12-20) |
+| 분류 탭 | `blog/CategoryTabs.tsx` | 글 목록 화면의 제목 아래. 아래에 `border-b border-line`을 긋고 그 위에 탭을 `gap-4 md:gap-6`으로 놓는다. 탭은 `py-3 font-medium text-ink-muted`, 지금 탭은 `text-brand`에 2px 밑줄 `border-brand` | `text-ink` | `focus-visible:ring-2 ring-brand` | 전체(`/blog`)와 글이 있는 분류의 주소로 가는 링크(`NavLink`)라 지금 탭에 `aria-current="page"`가 붙는다. 공개한 글이 없으면 탭을 그리지 않는다 (2026-12-20) |
 | 문의 폼 카드 (어두운 면) | `Contact/ContactForm.tsx` | `bg-ink rounded-2xl shadow-lg` | — | — | night 섹션 위의 카드. 전송에 실패하면 보내기 버튼 바로 위에 `text-sm text-night-ink` 가운데 정렬로 알리고 쓴 내용은 그대로 둔다(2026-12-18). 전송 완료 문구는 `bg-surface` 카드에 `text-success` 제목 + `text-ink-muted` 본문 (2026-11-26) |
 | 기술 칩 | `common/SkillChip.tsx` | 칩 하나에 기술 하나: `text-ink rounded-lg`, 바탕은 그 기술의 색 `bg-tech-*/30`(§2.1 기술 칩 색, 검정 아이콘은 `bg-ink/10`, 없으면 `bg-ink/5`) + 앞에 기술 아이콘(있는 기술만). 크기 둘: Projects는 `sm`(`text-sm px-3 py-1 gap-1.5`, 아이콘 `size-4`), Skills는 `md`(`text-base px-4 py-2 gap-2`, 아이콘 `size-5`) | — | — | 두 섹션이 같은 컴포넌트를 쓴다(2026-12-17). 누를 수 없는 요소라 hover가 없다. 자동 번역이 이름을 바꾸지 않게 `translate="no"`를 둔다 |
 | 문제 해결 사례 | `Projects/ProjectCard.tsx` | 제목 `text-sm font-bold text-brand` · 문제 `text-sm text-ink-muted` · 해결 `font-semibold text-ink` · 항목 사이 `border-t border-line` | — | — | 앱 프로젝트 카드만. 제출 PDF 2쪽 「문제 해결 사례」 목차와 같은 문장 (2026-10-12) |
@@ -402,6 +404,7 @@
 - [2026-12-17] Profile을 노트북 브라우저의 한 화면에 맞춘다(사용자 요청: 맥북에서 세로가 잘린다). 14인치 맥북의 크롬 창은 높이가 720~780px인데 섹션의 최소 높이가 886px였다. lg 이상에서만 사원증의 사진(`h-44 w-40`), 소개와 역량 사이(`gap-8`), 소개 안 간격(`gap-4`, 문장 사이 `gap-1.5`), 위아래 여백(`lg:pt-8 lg:pb-24`)을 줄여 2026-12-13의 여백을 대체한다. 글자 크기는 그대로다. 화면이 더 높으면 가운데 정렬이 여백을 채운다. 빌드 미리보기에서 잰 섹션 높이: 1512×780, 1440×765, 1372×777, 1372×721에서 모두 창 높이와 같다(한 화면). 1309×655에서 886 → 721px, 1024×647에서 953 → 797px로 줄었지만 한 화면보다 길다
 - [2026-12-18] Contact 폼의 전송 실패는 토스트가 아니라 버튼 위의 글로 알린다 — 토스트는 몇 초 뒤 사라져 놓칠 수 있고, 홈이 받는 파일도 커진다. 글쓰기 화면은 저장하지 않은 내용이 있을 때만 나가기 전에 확인 창을 띄운다(사용자 결정)
 - [2026-12-18] 헤더 가운데의 메뉴를 없애고 홈 안 이동과 블로그를 나눈다(사용자 결정). 섹션 메뉴는 홈 오른쪽의 세로선으로 이은 구슬(섹션 비즈)로, 블로그는 헤더 오른쪽 버튼으로 여닫는 창으로 옮기고, 외부 링크는 로고 옆에 둔다 — 한 줄에 페이지 안 이동과 다른 페이지로 가는 링크가 섞여 있었다. 섹션 메뉴에 Skill을 더했다. 비즈 맨 위에는 첫 화면으로 가는 Hero를 두고, 지금 위치의 초록 원이 선을 타고 움직인다(사용자 요청). 인기 글은 조회수를 모으지 않아 대표 글로 대신한다. 2026-11-23의 "분류 링크는 섹션 메뉴 뒤 구분선 다음"과 2026-11-30의 헤더 구성을 대체한다. 지금 섹션의 이름을 늘 보이는 것에만 세 번째 너비 단계 `xl`(1280px)을 쓴다 — 1024px에서는 본문 오른쪽 여백이 40px이라 이름이 프로젝트 책과 핵심 역량을 가린다. 그 아래 너비에서는 구슬의 색과 크기로 알리고 이름은 hover와 포커스에서 보인다
+- [2026-12-20] 글 목록을 큰 카드에서 선으로 나눈 행 목록으로 바꾸고 칸을 768px(`max-w-3xl`)로 좁힌다(사용자 결정, 너비도 사용자가 정함). 제목 아래에 전체와 분류로 가는 탭을 둔다 — 2026-12-12의 "분류 탭은 넣지 않았다"를 대체한다. 탭은 이미 있는 주소로 가는 링크라 주소가 늘지 않고 고른 분류가 주소에 남는다. 목록 화면의 제목은 "블로그" 하나로 두었다 — 분류 이름을 제목에 두면 바로 아래 고른 탭과 같은 말이 두 번 보인다(Claude가 정함, 사용자 확인 전). 글 목록 화면의 "홈으로" 링크는 뺐다 — 헤더의 로고가 같은 일을 한다. 글 상세에는 그대로 있다. 홈의 대표 글은 카드로 남겨 lg 이상에서 세 칸으로 놓고 최근 글은 같은 행 목록을 쓴다. 행과 글 카드의 hover는 제목만 `brand`로 바꾼다(Claude 제안)
 
 ---
 

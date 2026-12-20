@@ -21,7 +21,7 @@ describe('홈 Posts 섹션', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('대표 글과 최근 글을 나눠 보여 주고 카드는 글 주소로 이어진다', () => {
+  it('대표 글과 최근 글을 나눠 보여 주고 항목은 글 주소로 이어진다', () => {
     render(
       <MemoryRouter>
         <Posts pinned={[post('turn-server', { pinned: true })]} recent={[post('ai-screens', { category: 'algorithm' })]} />

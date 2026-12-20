@@ -61,9 +61,10 @@ metadata:
 
 ### 글 목록, 글 상세 (`src/pages/blog/`)
 
-- 글 상세는 본문 칸 너비에 맞춰 가운데에 두고, 분류 목록은 넓은 칸을 쓴다(§3.3 "페이지의 틀", `BlogLayout.tsx`).
+- 글 상세는 본문 칸 너비에, 글 목록은 그보다 조금 넓은 목록 칸 너비에 맞춰 가운데에 둔다(§3.3 "페이지의 틀", `BlogLayout.tsx`).
+- 글 목록은 선으로 나눈 행(`PostList.tsx`)이고 제목 아래에 분류 탭(`CategoryTabs.tsx`)이 있다(§7 글 목록 행, 분류 탭). 카드는 홈의 대표 글(`src/pages/main/Posts/PostCard.tsx`)에만 쓴다.
 - 본문 스타일은 `App.css`의 `.post-body` 아래 요소 선택자로만 바꾼다. md가 만든 HTML에는 클래스를 붙일 수 없다(§9 2026-11-23).
-- 분류에 글이 없으면 목록 대신 `MESSAGE.POSTS_EMPTY`를 보인다(`CategoryPage.tsx`).
+- 분류에 글이 없으면 목록 대신 `MESSAGE.POSTS_EMPTY`를 보인다(`CategoryPage.tsx`). 글이 없는 분류는 탭에도 보이지 않는다.
 - 글 제목이 h1이다. 화면 안 다른 제목은 h2부터 쓴다.
 
 ### Contact 폼 (`src/pages/main/Contact/`)

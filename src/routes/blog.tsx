@@ -26,5 +26,5 @@ export function meta(): Route.MetaDescriptors {
 }
 
 export default function BlogRoute({ loaderData }: Route.ComponentProps) {
-  return <CategoryPage label={MESSAGE.BLOG_TITLE} posts={loaderData.posts} />
+  return <CategoryPage posts={loaderData.posts} />
 }
