@@ -15,7 +15,8 @@ paths:
 - 기술적인 오류 메시지를 화면에 그대로 보여 주지 않는다. 안내 문구는 `Text.ts`에 둔다.
 - 폼 입력 오류는 그 필드 가까이에 보인다(Contact 폼의 Formspree `ValidationError`).
 - 전송에 실패해도 입력값을 지우지 않고 다시 보낼 수 있게 한다. 보내는 중에는 버튼을 막아 중복 전송을 막는다.
-- 없는 주소와 없는 글은 404로 끝낸다(규칙 20). 렌더링 오류를 영역별로 격리해야 하면 라우트 모듈의 `ErrorBoundary` export를 쓴다. 지금은 없으니 새로 들일 때는 확인을 요청한다.
+- 없는 주소와 없는 글은 404로 끝낸다(규칙 20). loader나 화면이 던진 오류는 `src/root.tsx`의 `ErrorBoundary`가 받아 `src/pages/error/ErrorPage.tsx`로 보인다(404는 찾을 수 없다는 안내, 그 밖은 열지 못했다는 안내와 다시 시도). 어느 화면에서 실패해도 헤더와 돌아갈 링크가 같도록 루트 하나만 둔다. 영역별로 격리하려고 라우트 모듈에 `ErrorBoundary`를 더할 때는 확인을 요청한다.
+- loader에서 읽기에 실패하면 삼키지 말고 던진다(`src/utils/posts.server.ts`). 없어도 페이지가 성립하는 값만 잡아서 비운다(`src/root.tsx`의 loader: 여닫는 창의 글).
 - 보여 줄 데이터가 없으면 빈 틀을 남기지 않는다. 기존 방식을 따른다: 글이 없으면 홈 글 섹션을 그리지 않고(`src/pages/main/Posts/index.tsx`), 글이 적은 분류는 메뉴에서 숨긴다(`POST_CATEGORIES`의 `minPostsForNav`).
 
 ## 개인정보 (공개 사이트, 공개 저장소)

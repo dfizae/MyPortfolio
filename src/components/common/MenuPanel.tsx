@@ -62,7 +62,8 @@ export default function MenuPanel({ menus, anchorPrefix, blog }: MenuPanelProps)
               ))}
             </Group>
           ))}
-          {postGroups.length === 0 && <p className="px-3 text-night-muted">{MESSAGE.POSTS_EMPTY}</p>}
+          {/* 글 목록을 받지 못했으면 글이 없다고 말하지 않고 자리를 비운다 */}
+          {blog.postsLoaded && postGroups.length === 0 && <p className="px-3 text-night-muted">{MESSAGE.POSTS_EMPTY}</p>}
 
           {blog.categories.length > 0 && (
             <Group title={MESSAGE.NAV_CATEGORIES}>
