@@ -1,4 +1,10 @@
 {
-  "$description": "scripts/check-tokens.cjs가 통과시키는 기존 예외. 하네스를 들인 2026-11-24에 이미 있던 것만 담는다. 새 위반을 여기에 넣어 통과시키지 않는다. 코드에서 사라진 항목은 검사가 지우라고 알린다.",
-  "allow": []
+  "$description": "scripts/check-tokens.cjs가 통과시키는 예외. 하네스를 들인 2026-11-24에 이미 있던 것과, 토큰을 쓸 수 없는 자리라 사용자가 확인한 것만 이유와 함께 담는다. 새 위반을 통과시키려고 여기에 넣지 않는다. 코드에서 사라진 항목은 검사가 지우라고 알린다.",
+  "allow": [
+    {
+      "file": "src/constants/Theme.ts",
+      "match": "'#0b090a'",
+      "reason": "theme-color 메타 태그의 값. <meta>는 CSS 변수를 읽지 못한다. 값은 --color-night와 같다 (DESIGN.md §2.3, 2026-12-21 사용자 확인)"
+    }
+  ]
 }
