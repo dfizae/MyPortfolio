@@ -4,6 +4,7 @@ import { Outlet, createRoutesStub } from 'react-router'
 import CategoryPage from '../../../pages/blog/CategoryPage'
 import type { PostSummary } from '../../../constants/Posts'
 import { MESSAGE } from '../../../constants/Text'
+import { MAIN_ID } from '../../../constants/Anchor'
 
 const post = (slug: string, overrides: Partial<PostSummary> = {}): PostSummary => ({
   slug,
@@ -41,6 +42,16 @@ describe('글 목록 화면 (전체 목록 /blog)', () => {
     // Then
     expect(await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_TITLE })).toBeInTheDocument()
     expect(screen.getByText(MESSAGE.POSTS_EMPTY)).toBeInTheDocument()
+  })
+
+  it('본문(main)은 건너뛰는 링크가 가리키는 id를 갖고 포커스를 받을 수 있다', async () => {
+    // Given, When
+    renderPage([])
+
+    // Then
+    const main = await screen.findByRole('main')
+    expect(main).toHaveAttribute('id', MAIN_ID)
+    expect(main).toHaveAttribute('tabindex', '-1')
   })
 
   it('분류가 다른 글도 받은 순서대로 보여 주고 항목은 글 주소로 이어진다', async () => {

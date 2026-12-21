@@ -90,6 +90,7 @@ export const MESSAGE = Object.freeze({
     // 위에 고정된 헤더, 홈 오른쪽의 섹션 비즈, 여닫는 창
     MENU_HERO: 'Hero', // 섹션 비즈의 맨 위 구슬 (첫 화면)
     MENUS: ['Profile', 'Skill', 'Project', 'Contact'],
+    SKIP_TO_MAIN: "본문으로 건너뛰기", // Tab을 처음 누르면 나타나는 링크 (DESIGN.md §7)
     NAV_LABEL: "주 메뉴",
     NAV_SECTIONS: "홈 섹션",
     NAV_CATEGORIES: "글 분류",

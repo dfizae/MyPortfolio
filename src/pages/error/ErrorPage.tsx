@@ -11,7 +11,7 @@ export default function ErrorPage({ notFound }: { notFound: boolean }) {
   return (
     <BlogLayout>
       <div className="flex flex-col gap-4">
-        <h1 className="text-3xl md:text-4xl font-bold leading-snug break-keep text-balance text-ink">
+        <h1 className="text-3xl md:text-4xl font-bold leading-snug text-balance text-ink">
           {notFound ? MESSAGE.ERROR_NOT_FOUND_TITLE : MESSAGE.ERROR_FAILED_TITLE}
         </h1>
         <p className="text-ink-muted">{notFound ? MESSAGE.ERROR_NOT_FOUND_GUIDE : MESSAGE.ERROR_FAILED_GUIDE}</p>

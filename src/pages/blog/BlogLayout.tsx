@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { MESSAGE } from '../../constants/Text'
+import { MAIN_ID } from '../../constants/Anchor'
 import Gnb from '../../components/common/Gnb'
 import useBlogMenu from '../../hooks/useBlogMenu'
 
@@ -17,7 +18,8 @@ export default function BlogLayout({ children, width = 'list' }: { children: Rea
     <>
       {/* 홈과 같은 헤더. 여닫는 창의 섹션 메뉴는 홈의 해당 위치로 간다 (DESIGN.md §7) */}
       <Gnb menus={MESSAGE.MENUS} anchorPrefix="/" blog={blog} />
-      <main className="w-full min-h-screen flex flex-col items-center bg-canvas p-4 md:py-24">
+      {/* 본문으로 건너뛰는 링크의 도착점. tabIndex로 포커스를 받는다 */}
+      <main id={MAIN_ID} tabIndex={-1} className="w-full min-h-screen flex flex-col items-center bg-canvas p-4 md:py-24 scroll-mt-16 focus:outline-none">
         <div className="w-full md:px-8">
           <div className={`mx-auto flex flex-col gap-8 ${COLUMN_CLASS[width]}`}>{children}</div>
         </div>

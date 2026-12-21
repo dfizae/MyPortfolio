@@ -52,6 +52,7 @@ paths:
 - 새 탭으로 여는 외부 링크에는 `rel="noopener noreferrer"`를 붙인다. 값이 있는 링크만 그린다(빈 `href` 금지, DESIGN.md §9 2026-10-12).
 - 아이콘만 있는 링크와 버튼은 이미지 `alt`나 `aria-label`로 목적을 알린다. 장식용 이미지는 `alt=""`로 둔다.
 - 현재 페이지 링크에는 `aria-current`가 붙어야 한다(`NavLink`가 붙인다).
+- 화면의 틀에는 `<main id={MAIN_ID} tabIndex={-1}>`을 하나 둔다(`src/constants/Anchor.ts`, 예: `src/pages/blog/BlogLayout.tsx`). 본문으로 건너뛰는 링크(`SkipLink`)가 그 자리로 포커스를 보낸다. `BlogLayout`을 쓰는 화면은 따로 둘 필요가 없다.
 - 성공과 오류를 색만으로 알리지 않고 문구를 함께 둔다.
 - 새 색 조합은 대비를 먼저 계산한다(DESIGN.md §8).
 - 화면을 만들거나 고친 뒤의 마무리 점검은 `web-design-guidelines` 스킬로 한다.
