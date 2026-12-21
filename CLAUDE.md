@@ -9,7 +9,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 
 ## 명령
 
-- `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client` 정적 파일, `build/server` 서버 번들) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run`
+- `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client` 정적 파일, `build/server` 서버 번들) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run` · `pnpm run e2e`(Playwright, `pnpm run build` 뒤에)
 - 스타일·문구 변경 후 최소 `pnpm run lint && pnpm exec vitest run`. 레이아웃·의존성 변경은 `pnpm run build`까지.
 - 하네스: `pnpm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`) · `pnpm run design:check`(빌드된 페이지의 디자인 안티패턴, `pnpm run build` 뒤에) · `pnpm run harness:check` · `pnpm run harness:sync`. 언제 돌리는지는 `AGENTS.md` "완료와 보고".
 - 로컬 `pnpm run preview`는 서버 렌더링까지 돌린다(`/blog`, `/posts/x`를 요청 때 렌더링해 응답한다). 홈(`/`)도 미리 만든 파일 대신 요청 때 렌더링해 응답한다. Vercel에서는 홈이 미리 만든 파일로 나가고 `/blog`는 함수가 렌더링한다 (2026-12-15 미리보기 배포의 `x-vercel-cache`로 확인: `/` HIT, `/blog` MISS).
@@ -28,6 +28,8 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `HyperLink.ts` `ImageInfo.ts`
 - `src/styles/App.css` — 전역 CSS, 폰트(@font-face), `@theme` 토큰
 - `src/tests/` — vitest + React Testing Library (jsdom, IntersectionObserver 모킹은 `setup.ts`)
+- `e2e/` `playwright.config.ts` — Playwright E2E(`*.e2e.ts`). 빌드한 결과를 미리보기 서버로 띄워 1440과 390 너비에서 이동, 키보드 포커스, 404를 본다
+- `.github/workflows/ci.yml` — 푸시마다 lint, 단위 테스트, 토큰·하네스 검사, 빌드, 디자인 검사, E2E
 - `tailwind.config.js` — v3 잔재. Tailwind v4에선 읽지 않음. 토큰은 `@theme`에만 둔다.
 - `.agents/` — 하네스 정본(`rules/` 00~70, `skills/` 4종). `.claude/`는 그 미러와 `settings.json`(권한, 편집 직후 훅)이다. `.claude/`의 rules·skills는 직접 고치지 않는다.
 - `scripts/` — 토큰·디자인·하네스 검사(`check-tokens.cjs`, `token-allowlist.json`, `check-design.cjs`, `design-baseline.json`, `check-harness.cjs`, `sync-harness.cjs`, `hooks/post-edit-check.cjs`)

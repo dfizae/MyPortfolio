@@ -1,0 +1,71 @@
+# 푸시할 때마다 로컬에서 돌리는 검증(AGENTS.md "완료와 보고")과 E2E를 같은 순서로 돌린다.
+# 액션은 태그가 옮겨져도 같은 코드를 쓰도록 커밋으로 고정한다. 올릴 때는 주석의 버전과 함께 바꾼다.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 같은 브랜치에 다시 푸시하면 앞선 실행을 멈춘다.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 검증과 E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.13.0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: 패키지 설치
+        run: pnpm install --frozen-lockfile
+
+      - name: lint
+        run: pnpm run lint
+
+      - name: 단위 테스트
+        run: pnpm exec vitest run
+
+      - name: 토큰 검사
+        run: pnpm run tokens:check
+
+      - name: 하네스 검사
+        run: pnpm run harness:check
+
+      # 타입 검사(react-router typegen && tsc -b)를 포함한다. 홈을 미리 만들면서 Supabase에서 글을 읽는다.
+      - name: 빌드
+        run: pnpm run build
+
+      - name: 디자인 검사
+        run: pnpm run design:check
+
+      - name: E2E용 브라우저 설치
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E
+        run: pnpm run e2e
+
+      - name: 실패한 E2E의 보고서 올리기
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

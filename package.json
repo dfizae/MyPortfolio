@@ -17,6 +17,7 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "typecheck": "react-router typegen && tsc -b",
+    "e2e": "playwright test",
     "tokens:check": "node scripts/check-tokens.cjs",
     "design:check": "node scripts/check-design.cjs",
     "harness:sync": "node scripts/sync-harness.cjs",
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
+    "@playwright/test": "1.66.1",
     "@react-router/dev": "^8.5.2",
     "@tailwindcss/postcss": "^4.1.17",
     "@testing-library/jest-dom": "^6.9.1",
