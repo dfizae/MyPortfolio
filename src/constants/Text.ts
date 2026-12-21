@@ -21,6 +21,13 @@ export const MESSAGE = Object.freeze({
     POST_COPY_FAILED: "복사하지 못했습니다. 다시 눌러 주세요.",
     TOAST_LABEL: "알림",
 
+    // 없는 주소와 오류 화면 (src/pages/error). 홈과 블로그로 가는 링크는 POSTS_BACK_HOME, TITLE_CTA를 쓴다
+    ERROR_NOT_FOUND_TITLE: "페이지를 찾을 수 없습니다",
+    ERROR_NOT_FOUND_GUIDE: "주소가 잘못되었거나 지워진 페이지입니다.",
+    ERROR_FAILED_TITLE: "페이지를 열지 못했습니다",
+    ERROR_FAILED_GUIDE: "잠시 뒤 다시 시도해 주세요.",
+    ERROR_RETRY: "다시 시도",
+
     // 글쓰기 화면 (/write, 본인만 쓴다)
     WRITE_TITLE: "글쓰기",
     WRITE_LOADING: "불러오는 중입니다.",

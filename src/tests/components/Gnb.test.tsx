@@ -8,8 +8,9 @@ import { MESSAGE } from '../../constants/Text';
 import { IMAGE_INFO } from '../../constants/ImageInfo';
 import { LINK } from '../../constants/HyperLink';
 
-const NO_POSTS = { pinned: [], recent: [], categories: [] };
+const NO_POSTS = { postsLoaded: true, pinned: [], recent: [], categories: [] };
 const BLOG = {
+  postsLoaded: true,
   pinned: [{ slug: 'turn-server', title: '대표 글 제목' }],
   recent: [{ slug: 'react-state', title: '최근 글 제목' }],
   categories: [{ path: '/retrospect', label: 'Retrospective' }],
@@ -73,6 +74,14 @@ describe('Gnb 컴포넌트 테스트', () => {
     expect(within(panel).getByText(MESSAGE.POSTS_EMPTY)).toBeInTheDocument();
     expect(within(panel).queryByText(MESSAGE.POSTS_RECENT_TITLE)).toBeNull();
     expect(within(panel).queryByText(MESSAGE.NAV_CATEGORIES)).toBeNull();
+    expect(within(panel).getByRole('link', { name: MESSAGE.TITLE_CTA })).toHaveAttribute('href', '/blog');
+  });
+
+  it('글 목록을 받지 못했으면 글이 없다고 알리지 않고, 블로그 가기는 그대로 둔다.', () => {
+    renderGnb({ blog: { ...NO_POSTS, postsLoaded: false } });
+    const panel = openPanel();
+
+    expect(within(panel).queryByText(MESSAGE.POSTS_EMPTY)).toBeNull();
     expect(within(panel).getByRole('link', { name: MESSAGE.TITLE_CTA })).toHaveAttribute('href', '/blog');
   });
 

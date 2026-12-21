@@ -21,6 +21,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `src/utils/posts.server.ts` — 글을 DB에서 읽어 HTML로 바꾼다(서버에서만 실행). 분류와 홈 섹션 개수는 `src/constants/Posts.ts`.
 - `src/pages/write/` `src/routes/write*.tsx` `src/routes/auth-callback.tsx` — 글쓰기 화면(`/write`). 브라우저에서만 돌고 GitHub로 로그인한 본인만 쓴다. 연결은 `src/utils/supabase.client.ts`
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
+- `src/pages/error/` — 없는 주소(404)와 오류 화면. `src/root.tsx`의 `ErrorBoundary`가 그린다
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Projects · Posts · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
 - `src/components/common/` — 공용 (Gnb: 모든 페이지 위에 고정된 헤더, MenuPanel: 블로그 글로 가는 여닫는 창, SectionBeads: 홈 오른쪽의 섹션 이동, ScrollFadeIn, AnimatedLetters, LottieIcon)
 - `src/components/ui/` — shadcn/ui에서 가져와 토큰으로 바꾼 부품 (sheet: 여닫는 창, sonner: 토스트, select: 선택 상자, alert-dialog: 확인 창). 설정은 `components.json`, 별칭 `#components/*`는 `package.json`의 `imports`

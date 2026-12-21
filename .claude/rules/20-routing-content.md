@@ -16,12 +16,12 @@ paths:
 ## 라우트
 
 - 경로는 `src/routes.ts`에만 등록하고, 라우트 모듈은 `src/routes/`에 둔다. 라우트 모듈은 loader, `meta`, 화면 조립만 맡고 화면 UI는 `src/pages/`의 컴포넌트에 둔다.
-- 라우트 모듈은 기본 컴포넌트(`HydrateFallback` 포함)와 `meta`, `links`, `headers`, `loader`, `clientLoader`, `clientAction`만 export한다(`eslint.config.js`의 react-refresh 규칙이 허용하는 이름).
+- 라우트 모듈은 기본 컴포넌트(`HydrateFallback` 포함)와 `meta`, `links`, `headers`, `loader`, `clientLoader`, `clientAction`만 export한다(`eslint.config.js`의 react-refresh 규칙이 허용하는 이름). `ErrorBoundary`는 `src/root.tsx`에만 둔다(규칙 50).
 - 페이지의 `<title>`, description, OG 태그는 그 라우트의 `meta`에 둔다. 문구는 `Text.ts`의 `META_*`, 주소는 `HyperLink.ts`의 `LINK_SITE`로 만든다(DESIGN.md §9 2026-11-23).
 - `react-router.config.ts`는 `ssr: true`다. `prerender`에 넣은 경로(지금은 `/`)만 빌드 때 HTML을 만들고, 나머지 경로는 요청 때 서버(Vercel 함수)가 렌더링한다.
 - 새 경로를 미리 만들지 요청 때 렌더링할지는 내용이 배포 때만 바뀌는지로 정한다. 정하기 어려우면 묻는다.
 - 글 상세(`/posts/:slug`)는 항상 등록한다.
-- 없는 주소나 없는 글은 loader에서 `throw data(null, { status: 404 })`로 끝낸다.
+- 없는 주소나 없는 글은 loader에서 `throw data(null, { status: 404 })`로 끝낸다. 화면은 `src/root.tsx`의 `ErrorBoundary`가 그린다. 오류가 나면 그 라우트의 `meta`는 불리지 않고 루트의 `meta`가 제목을 정한다.
 - 새 경로를 만들면 `pnpm run build` 뒤 `pnpm run preview`로 띄워 그 주소의 응답 HTML에 제목과 OG 태그가 있는지 확인한다. 미리 만드는 경로는 `build/client/<경로>/index.html`도 확인한다.
 
 ## 렌더링 방식과 캐시

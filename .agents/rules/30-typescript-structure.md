@@ -30,6 +30,7 @@ paths:
 | 데이터, 문구, 공용 타입 | `src/constants/` |
 | 홈 섹션 | `src/pages/main/<Section>/` |
 | 블로그 화면 | `src/pages/blog/` |
+| 없는 주소와 오류 화면 | `src/pages/error/` |
 | 테스트 | `src/tests/` 아래 원본과 같은 갈래(예: `src/tests/pages/projects/ProjectCard.test.tsx`) |
 
 - 한 파일 안에서만 쓰는 하위 컴포넌트는 따로 파일로 빼지 않는다.
