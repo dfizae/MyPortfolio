@@ -12,6 +12,7 @@ import ScrollFadeIn from './components/common/ScrollFadeIn';
 import useSmoothScroll from './hooks/useSmoothScroll';
 import useBlogMenu from './hooks/useBlogMenu';
 import { MESSAGE } from './constants/Text';
+import { MAIN_ID } from './constants/Anchor';
 
 
 type AppProps = { pinnedPosts: PostSummary[]; recentPosts: PostSummary[] };
@@ -28,7 +29,9 @@ function App({ pinnedPosts, recentPosts }: AppProps) {
     <>
       <Gnb menus={MESSAGE.MENUS} blog={blog} />
       <SectionBeads menus={MESSAGE.MENUS} />
-       
+
+      {/* 본문으로 건너뛰는 링크의 도착점. tabIndex로 포커스를 받는다 (DESIGN.md §7) */}
+      <main id={MAIN_ID} tabIndex={-1} className="scroll-mt-16 focus:outline-none">
       <div id="hero">
         <ScrollFadeIn>
             <Title />
@@ -58,6 +61,7 @@ function App({ pinnedPosts, recentPosts }: AppProps) {
             <Contact />
         </ScrollFadeIn>
       </div>
+      </main>
     </>
   );
 }

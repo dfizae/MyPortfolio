@@ -23,7 +23,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
 - `src/pages/error/` — 없는 주소(404)와 오류 화면. `src/root.tsx`의 `ErrorBoundary`가 그린다
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Projects · Posts · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
-- `src/components/common/` — 공용 (Gnb: 모든 페이지 위에 고정된 헤더, MenuPanel: 블로그 글로 가는 여닫는 창, SectionBeads: 홈 오른쪽의 섹션 이동, ScrollFadeIn, AnimatedLetters, LottieIcon)
+- `src/components/common/` — 공용 (Gnb: 모든 페이지 위에 고정된 헤더, SkipLink: Tab을 처음 누르면 나타나 본문으로 건너뛰는 링크, MenuPanel: 블로그 글로 가는 여닫는 창, SectionBeads: 홈 오른쪽의 섹션 이동, ScrollFadeIn, AnimatedLetters, LottieIcon)
 - `src/components/ui/` — shadcn/ui에서 가져와 토큰으로 바꾼 부품 (sheet: 여닫는 창, sonner: 토스트, select: 선택 상자, alert-dialog: 확인 창). 설정은 `components.json`, 별칭 `#components/*`는 `package.json`의 `imports`
 - `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `HyperLink.ts` `ImageInfo.ts`
 - `src/styles/App.css` — 전역 CSS, 폰트(@font-face), `@theme` 토큰

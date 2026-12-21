@@ -5,6 +5,7 @@ import { getNavCategoryIds, getPostSummaries, pickPosts } from './utils/posts.se
 import type { PostSummary } from './constants/Posts'
 import { MESSAGE } from './constants/Text'
 import ErrorPage from './pages/error/ErrorPage'
+import SkipLink from './components/common/SkipLink'
 import './styles/App.css'
 
 // 창에는 제목만 보이므로 주소와 제목만 넘긴다.
@@ -46,6 +47,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body>
+        <SkipLink />
         {children}
         <ScrollRestoration />
         <Scripts />
