@@ -28,6 +28,10 @@ build
 # 테스트 커버리지 (vitest --coverage)
 coverage/
 
+# E2E 결과 (Playwright)
+test-results/
+playwright-report/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

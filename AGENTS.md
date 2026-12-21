@@ -17,7 +17,7 @@
   | 30 | TypeScript, 컨테이너·프레젠터, 파일 배치, 주석은 역할 한 줄과 "왜" |
   | 40 | 토큰·모션·접근성, `tokens:check`와 허용 목록 |
   | 50 | 오류 처리, 공개 사이트 개인정보, 환경 변수와 HTML 주입 |
-  | 60 | pnpm, 설정 변경 승인, Vitest 테스트 범위 |
+  | 60 | pnpm, 설정 변경 승인, Vitest 테스트 범위, E2E(Playwright), CI |
   | 70 | Profile 소개 글과 핵심 역량 문구: 사실만 쓰기, 형식, 고치는 순서 |
 
 - `.claude/`의 `rules/`, `skills/`는 Claude Code용 미러다. `.agents/`를 고치고 `pnpm run harness:sync`로 미러를 갱신한다. `.claude/rules`, `.claude/skills`를 직접 고치지 않는다(편집 직후 훅이 `.agents/` 변경을 자동으로 동기화한다).
@@ -54,8 +54,10 @@
   - UI 코드나 `App.css`를 바꿨을 때: `pnpm run tokens:check`
   - 화면의 마크업이나 레이아웃을 바꿨을 때: `pnpm run build` 뒤 `pnpm run design:check`
   - 라우트, 빌드 설정을 바꿨을 때: `pnpm run build` 뒤 `pnpm run preview`로 띄워 해당 주소의 응답 HTML 확인(미리 만드는 홈은 `build/client/index.html`)
+  - 헤더, 여닫는 창, 건너뛰는 링크, 오류 화면, 페이지 사이의 이동처럼 여러 화면에 걸친 것을 바꿨을 때: `pnpm run build` 뒤 `pnpm run e2e`
   - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`을 바꿨을 때: `pnpm run harness:check`
 - 검증 출력은 요약만 본다(`| tail`, 결과 줄). `tokens:check`, `design:check`, `harness:check`는 통과하면 한 줄만 출력하고, 실패했을 때만 위반을 출력한다. 같은 문제를 두 번 고쳐도 풀리지 않으면 멈추고 보고한다.
+- 푸시하면 CI(`.github/workflows/ci.yml`)가 같은 검증과 E2E를 다시 돌린다. 푸시한 뒤에는 그 커밋의 CI 결과를 확인하고, 실패하면 원인을 보고한다.
 - 검증 명령을 실행하지 못했으면 성공했다고 쓰지 않고, 실행하지 못한 항목과 이유를 적는다.
 - 오류를 없애려고 ESLint, TypeScript, 테스트, 토큰 검사, 디자인 검사를 끄거나 완화하지 않는다. 테스트를 지우거나 검증 수준을 낮추지 않는다.
 - 보고에는 코드나 실행 결과로 확인한 사실만 쓴다. 확인하지 못한 수치나 결과는 추정하지 않고 `TBD`로 둔다. UI 작업 보고에는 참조한 DESIGN.md 절과 `tokens:check` 결과를 넣는다.

@@ -41,7 +41,7 @@ pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatt
 | `30-typescript-structure` | src | strict, 생성 타입, 컨테이너·프레젠터, 파일 배치 표, 주석은 역할 한 줄과 "왜" |
 | `40-styling-accessibility` | 화면, 공용 컴포넌트, styles | DESIGN.md 단일 소스, tokens:check와 허용 목록, 모션 재사용, 아이콘(lucide-react)과 shadcn/ui를 쓰는 기준, 마크업·포커스·링크 |
 | `50-error-security` | src, content, env | 오류 UX, 빈 상태, 공개 사이트 개인정보, VITE_ 변수, HTML 주입 범위 |
-| `60-dependencies-tests` | package, 설정, 테스트 | pnpm 전용, 승인 대상, Vitest 범위와 형식 |
+| `60-dependencies-tests` | package, 설정, 테스트, `e2e/`, CI 워크플로 | pnpm 전용, 승인 대상, Vitest 범위와 형식, E2E(Playwright), CI |
 | `70-profile-copy` | Text.ts, Profile 화면과 테스트 | 사실만 쓰기, 핵심 역량의 형식, 문장 기준, 고치는 순서 |
 
 ## 스킬
@@ -68,7 +68,8 @@ pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatt
     - `mix-blend-difference` 위의 글자: blend를 계산하지 않아 흰 글자를 밝은 바탕 위의 글자로 본다(`low-contrast`)
     - 한 줄로 압축된 빌드 js·css: 정규식 규칙이 서로 다른 요소의 클래스를 한 요소로 본다(`border-accent-on-rounded`). `src`를 직접 훑으면 나오지 않는다
   - impeccable의 스킬과 명령(`install`, `init`, `document` 등)은 쓰지 않는다. `PRODUCT.md`와 `DESIGN.md`를 새로 써서 `docs/DESIGN.md` 단일 소스와 부딪힌다. 스크립트는 사용 기록 전송을 끄고(`DO_NOT_TRACK=1`) 검사기를 실행한다.
-- CI 워크플로는 없다. 푸시 전 검증은 로컬 명령으로 한다.
+- **CI** (`.github/workflows/ci.yml`, 2026-12-21): 푸시마다 lint, 단위 테스트, 토큰 검사, 하네스 검사, 빌드, 디자인 검사, E2E를 돌린다. 로컬 전용 문서가 없는 깨끗한 체크아웃에서 돈다. Vercel 배포는 CI를 기다리지 않으므로 main에 합치기 전에 그 커밋의 결과를 본다.
+- **E2E** (`playwright.config.ts`, `e2e/`, 2026-12-21): Playwright로 빌드한 결과를 미리보기 서버에 띄워 1440과 390 너비에서 이동, 키보드 포커스, 여닫는 창, 404, 가로 넘침, 콘솔 오류를 본다. `pnpm run build` 뒤 `pnpm run e2e`. 글은 운영 DB에서 읽으므로 네트워크가 필요하다.
 - 공유 `settings.json`에는 어느 PC에서나 이름이 같은 권한(검증 명령, IDE 진단)만 둔다. Figma처럼 연결 방식에 따라 PC나 계정마다 도구 이름이 달라지는 MCP 권한은 PC마다 같은 `.claude` 폴더의 `settings.local.json`(git 무시)에 둔다. 읽기 도구는 허용하고 쓰기 도구(`use_figma`, `create_new_file`, `add_code_connect_map`, `upload_assets`)는 매번 묻는다.
 
 ## 하네스 유지보수
