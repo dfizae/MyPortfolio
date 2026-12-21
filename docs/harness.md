@@ -60,7 +60,7 @@ pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatt
   - `src/`의 `.ts`·`.tsx` 편집(테스트 제외) → 그 파일의 토큰 검사. 위반이 있으면 Claude에게 오류로 돌려준다
   - `src/styles/App.css` 편집 → DESIGN.md ↔ `@theme` 검사
 - **토큰 검사가 잡는 것**: Tailwind 기본 팔레트 색 유틸리티, white·black 색 유틸리티, 대괄호 임의 값(`mt-[2rem]`, `shadow-[0_4px_8px_#000]`, `[font-size:13px]`) 안의 색과 단위가 붙은 수, `'#ff0000'`처럼 문자열로 쓴 색, 인라인 `style={{ }}` 안의 고정 크기(`fontSize: 13`). 단위 없는 값(`leading-[1.35]`, `z-[60]`)과 `style` 밖 객체의 숫자는 보지 않는다. `@theme`의 토큰마다 DESIGN.md에 같은 이름과 값이 적혀 있는지. 테스트 파일은 디자인 결정을 단언하느라 클래스 문자열을 담고 있어 제외한다.
-- **허용 목록** (`scripts/token-allowlist.json`): 하네스를 들일 때 이미 있던 임의 px 2곳만 이유와 함께 둔다. 코드에서 사라지면 검사가 목록에서 지우라고 알린다.
+- **허용 목록** (`scripts/token-allowlist.json`): 하네스를 들일 때 이미 있던 예외와, 토큰을 쓸 수 없는 자리라 사용자가 확인한 예외만 이유와 함께 둔다. 지금은 `theme-color` 메타 태그의 색 값 한 곳이다(`src/constants/Theme.ts`, 2026-12-21). 코드에서 사라지면 검사가 목록에서 지우라고 알린다.
 - **디자인 검사** (`scripts/check-design.cjs`, 2026-11-30): impeccable 검사기(devDependency, 버전 고정, Apache-2.0)의 `detect`만 쓴다. LLM 없이 도는 규칙 검사다. 대비, 패딩, 겹친 카드 규칙은 HTML을 해석해야 돌아서 `src`가 아니라 빌드 결과를 본다. 빌드가 `src`·`content`보다 오래됐으면 멈춘다. 편집 직후 훅에는 넣지 않았다(빌드가 필요하다).
   - **기준 목록** (`scripts/design-baseline.json`): 검사기를 들일 때 이미 나오던 발견을 규칙과 내용으로 묶어 원인과 함께 둔다(오탐인지, 의도한 배치인지). 더 이상 나오지 않으면 검사가 목록에서 지우라고 알린다.
   - **검사기가 잘못 짚는 유형** (2026-11-30 확인, impeccable 4.12.0). 새 발견이 여기에 해당하면 코드를 고치지 말고 근거와 함께 보고한다.

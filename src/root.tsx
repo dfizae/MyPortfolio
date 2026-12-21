@@ -4,6 +4,7 @@ import type { Route } from './+types/root'
 import { getNavCategoryIds, getPostSummaries, pickPosts } from './utils/posts.server'
 import type { PostSummary } from './constants/Posts'
 import { MESSAGE } from './constants/Text'
+import { THEME_COLOR } from './constants/Theme'
 import ErrorPage from './pages/error/ErrorPage'
 import SkipLink from './components/common/SkipLink'
 import './styles/App.css'
@@ -41,6 +42,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content={THEME_COLOR} />
         <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <Meta />
