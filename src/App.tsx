@@ -32,10 +32,9 @@ function App({ pinnedPosts, recentPosts }: AppProps) {
 
       {/* 본문으로 건너뛰는 링크의 도착점. tabIndex로 포커스를 받는다 (DESIGN.md §7) */}
       <main id={MAIN_ID} tabIndex={-1} className="scroll-mt-16 focus:outline-none">
+      {/* 첫 화면은 등장 효과 없이 처음 받은 HTML에서 바로 보인다. ScrollFadeIn으로 감싸면 스크립트가 돌 때까지 투명하다 (DESIGN.md §9 2026-12-22) */}
       <div id="hero">
-        <ScrollFadeIn>
-            <Title />
-        </ScrollFadeIn>
+        <Title />
       </div>
        
       <div id="profile" className="scroll-mt-16">
