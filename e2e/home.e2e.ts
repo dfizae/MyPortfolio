@@ -18,6 +18,20 @@ test.describe('홈', () => {
     expect(errors).toEqual([])
   })
 
+  // 통계 스크립트 주소(/_vercel/insights)는 Vercel에만 있다. 로컬과 CI에서 빌드한 번들이 요청하면 404로 실패한다.
+  test('Vercel 밖에서 빌드한 페이지는 방문 통계 스크립트를 요청하지 않는다', async ({ page }) => {
+    // Given
+    const requested: string[] = []
+    page.on('request', (request) => requested.push(request.url()))
+
+    // When
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+
+    // Then
+    expect(requested.filter((url) => url.includes('/_vercel/insights'))).toEqual([])
+  })
+
   test('첫 화면의 버튼을 누르면 글 목록으로 간다', async ({ page }) => {
     // Given
     await page.goto('/')
