@@ -214,7 +214,7 @@
 - Easing: ___
   - 현재: framer `easeOut`, Lenis `1.001 - 2^(-10t)`, 글자 등장은 spring(damping 12, stiffness 100)
 - 스크롤 등장 `ScrollFadeIn` 기본값: direction `up`, distance 20px, triggerOnce, **threshold 0.15 + rootMargin `0px 0px -10% 0px`** (2026-08-21 `19bf5d9`로 0.5에서 변경, 이유는 §9) → duration·distance·방향은 유지 / 변경: ___
-  - 섹션별 현재: Title up · Projects down(100px) · Contact down (Skills left는 2026-12-01 Skills 섹션을 Profile로 합치며 없어졌다. Profile은 등장 효과 없음) → 방향 통일 여부: ___
+  - 섹션별 현재: Title 등장 효과 없음(2026-12-22, §9) · Projects down(100px) · Contact down (Skills left는 2026-12-01 Skills 섹션을 Profile로 합치며 없어졌다. Profile은 등장 효과 없음) → 방향 통일 여부: ___
 - 글자 단위 stagger(`AnimatedLetters`): 0.03s 간격, 0.3s 딜레이 → 유지 / 변경: ___
 - 핵심 역량 카드의 점선 테두리 (2026-12-16, §1): `--animate-dash` = `dash-turn 24s linear infinite`. 점선이 카드 둘레를 시계 방향으로 24초에 한 바퀴 흐른다(로고 원과 같은 주기). 카드와 글자는 움직이지 않는다. `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 멈춘 점선으로 보인다
 - Profile 도입 (2026-12-16, 사용자 요청): 페이지를 열고 Profile에 처음 내려왔을 때 한 번만 재생한다. 새로고침하면 다시 재생하고, 글을 보고 홈으로 돌아왔을 때는 재생하지 않는다. 시작부터 소개 글이 나오기까지 약 9초
@@ -411,6 +411,7 @@
 - [2026-12-21] `theme-color`는 헤더와 같은 `night` 값으로 둔다. 색을 문자열로 쓰는 예외는 `src/constants/Theme.ts` 한 곳뿐이다(사용자 결정) — 값이 없으면 모바일에서 밝은 주소창 아래에 검은 헤더가 붙어 경계가 보인다. `<meta>`가 CSS 변수를 읽지 못해 토큰을 직접 쓸 수 없다
 
 ---
+- [2026-12-22] 첫 화면(Title)에는 스크롤 등장 효과(`ScrollFadeIn`)를 걸지 않는다. 처음 받은 HTML에서 바로 보여야 한다 — 래퍼가 `opacity: 0`으로 내려와 스크립트가 돌 때까지 첫 화면 전체가 보이지 않았고, 가장 큰 요소(로고 원의 코드 화면)가 그려지는 시점이 스크립트와 글꼴 내려받기에 묶여 측정마다 크게 흔들렸다. 스크롤해야 보이는 섹션의 등장 효과는 그대로 둔다. 효과를 빼는 것은 Claude가 정했다(사용자 요청: 홈 LCP가 흔들리는 원인을 찾아 고치기, 사용자 확인 전)
 
 ## 10. 미결 질문
 
