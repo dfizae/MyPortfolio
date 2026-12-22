@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse } from 'react-router'
+import { Analytics } from '@vercel/analytics/react'
 import type { Route } from './+types/root'
 import { getNavCategoryIds, getPostSummaries, pickPosts } from './utils/posts.server'
 import type { PostSummary } from './constants/Posts'
@@ -53,6 +54,8 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
         <ScrollRestoration />
         <Scripts />
+        {/* 방문 통계(Vercel Web Analytics). 스크립트 주소(/_vercel/insights)는 Vercel에만 있어, 다른 곳에서 빌드한 번들에는 넣지 않는다. */}
+        {__ON_VERCEL__ && <Analytics />}
       </body>
     </html>
   )

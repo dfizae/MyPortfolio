@@ -6,6 +6,11 @@ export default defineConfig({
   // 테스트는 컴포넌트 단위라 React Router 플러그인 없이 React 플러그인만 쓴다.
   plugins: [process.env.VITEST ? react() : reactRouter()],
 
+  // Vercel이 빌드할 때만 true가 된다(Vercel이 빌드 환경에 VERCEL=1을 넣는다). 방문 통계 스크립트를 Vercel 배포에만 넣는 데 쓴다.
+  define: {
+    __ON_VERCEL__: JSON.stringify(process.env.VERCEL === '1'),
+  },
+
   // 개발 서버를 켤 때 코드를 모두 훑어 쓰는 패키지를 한 번에 묶는다.
   // 화면을 연 뒤에 새 패키지를 발견하면 다시 묶는 동안 스크립트가 504로 실패하거나 React가 두 벌 불려 화면이 깨진다 (2026-12-17 재현).
   optimizeDeps: {
