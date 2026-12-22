@@ -8,6 +8,7 @@ import { MESSAGE } from './constants/Text'
 import { THEME_COLOR } from './constants/Theme'
 import ErrorPage from './pages/error/ErrorPage'
 import SkipLink from './components/common/SkipLink'
+import './styles/fonts.css'
 import './styles/App.css'
 
 // 창에는 제목만 보이므로 주소와 제목만 넘긴다.

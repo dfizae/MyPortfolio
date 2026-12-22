@@ -52,6 +52,7 @@
 
 - 코드를 바꾼 뒤에는 검증 명령을 실행한다. 기본은 `CLAUDE.md` "명령"의 기준(스타일·문구 → lint + 테스트, 레이아웃·의존성 → build까지)이고, 아래를 더한다.
   - UI 코드나 `App.css`를 바꿨을 때: `pnpm run tokens:check`
+  - `src/constants`의 문구를 바꿨을 때: `pnpm run fonts:build` 뒤 단위 테스트(새 글자가 있으면 `src/assets/fonts`와 `src/styles/fonts.css`가 바뀐다. 함께 커밋한다)
   - 화면의 마크업이나 레이아웃을 바꿨을 때: `pnpm run build` 뒤 `pnpm run design:check`
   - 라우트, 빌드 설정을 바꿨을 때: `pnpm run build` 뒤 `pnpm run preview`로 띄워 해당 주소의 응답 HTML 확인(미리 만드는 홈은 `build/client/index.html`)
   - 헤더, 여닫는 창, 건너뛰는 링크, 오류 화면, 페이지 사이의 이동처럼 여러 화면에 걸친 것을 바꿨을 때: `pnpm run build` 뒤 `pnpm run e2e`
