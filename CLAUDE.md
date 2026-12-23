@@ -7,6 +7,10 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 
 @AGENTS.md
 
+블로그 작업은 기획 문서 `docs/BLOG.md`를 기준으로 한다. 로컬에만 두는 파일이라 저장소에는 없고, 있으면 아래 줄로 함께 불러온다.
+
+@docs/BLOG.md
+
 ## 명령
 
 - `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client` 정적 파일, `build/server` 서버 번들) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run` · `pnpm run e2e`(Playwright, `pnpm run build` 뒤에)
@@ -54,6 +58,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 ## 작업 관례
 
 - 커밋: `feat:` `fix:` `refactor:` `docs:` `chore:` `test:` + 한국어 요약 (기존 관례). 커밋·푸시는 요청 시에만.
+- 커밋 메시지와 PR 본문에 `Co-Authored-By: Claude`나 Claude 세션 링크를 넣지 않는다 (2026-11-24). Claude Code에서는 `~/.claude/settings.json`의 `"attribution": { "commit": "", "pr": "", "sessionUrl": false }`로 끈다.
 - main에는 직접 푸시하지 않는다. 작업 브랜치(`feat/…`)를 푸시하고 CI가 통과한 PR로 합친다 (2026-12-21). 합칠 때는 병합 커밋을 만든다(스쿼시, rebase 금지). PR 제목은 커밋과 같은 형식으로 쓰고, 본문에는 무엇을 왜 바꿨는지와 돌린 검증을 적는다. PR은 공개된다(규칙 50의 공개 저장소 항목을 따른다).
 - 테스트가 깨지면 스펙을 테스트에 맞춰 바꾸지 말고 원인(셀렉터 / 문구 / 구조)을 보고한다.
 - 작업 중 새로 합의된 디자인 규칙은 DESIGN.md §9에 `[날짜] 규칙 — 왜` 형식으로 추가한다. §9에는 지금 유효한 규칙만 둔다: 새 규칙이 앞의 항목을 뒤집으면 그 항목을 지우거나 고쳐 쓰고, 화면을 잰 값은 적지 않는다 (2026-12-23). 항목 수 한도와 형식은 `harness:check`가 본다.
