@@ -20,7 +20,7 @@
   --color-brand-ink: #ffffff;    /* brand 배경 위 글자 */
   --color-line: #d3d3d3;         /* 보더·구분선 */
   --color-success: #15803d;      /* 전송 완료 (surface 카드 위에서만) */
-  --color-highlight: #ccff00;    /* Profile 소개 글 강조 구절의 형광펜 바탕 (ink 글자 아래에만) */
+  --color-highlight: #ccff00;    /* Profile 소개 강조 구절의 형광펜 바탕 (DESIGN.md §2.3) */
 
   --color-night: #0b090a;        /* 어두운 섹션 바닥 */
   --color-night-ink: #f5f3f4;    /* 어두운 면 글자 */
@@ -127,6 +127,10 @@ body {
     margin-inline: -0.15em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+  /* 글자 높이의 아래쪽 40%만 칠한다: 닉네임의 뜻 */
+  .highlight-sweep-low {
+    background-image: linear-gradient(transparent 60%, var(--color-highlight) 60%);
   }
 
   .post-body {

@@ -52,7 +52,7 @@
 | 브랜드 위 글자 | `--color-brand-ink` | `#ffffff` | brand 배경 위 텍스트 |
 | 선 | `--color-line` | `#d3d3d3` | 보더, 구분선 (장식선이라 대비 기준 없음) |
 | 성공 | `--color-success` | `#15803d` | Contact 전송 완료. brand와 같은 값이지만 역할이 달라 토큰을 따로 둔다. surface 카드 위에서만 쓴다 |
-| 형광펜 | `--color-highlight` | `#ccff00` | Profile 소개 글에서 강조하는 구절의 글자 뒤 바탕 (2026-12-23 사용자 결정). 글자는 `ink` 그대로: 대비 **14.9** (2026-12-23 계산) |
+| 형광펜 | `--color-highlight` | `#ccff00` | Profile 소개(닉네임의 뜻, 학력과 이메일의 이름표, 소개 글의 구절)에서 강조하는 글자 뒤 바탕 (2026-12-23 사용자 결정). 글자색은 그 줄 그대로 둔다: `ink` 대비 **14.9**, 닉네임의 `brand` 대비 **4.27**(24px 굵은 글자라 큰 글자 기준 3을 넘는다) (2026-12-23 계산) |
 
 **어두운 면** (Title · Contact 섹션, 글 본문의 코드 블록)
 
@@ -131,7 +131,7 @@
 - `code` · `code-line`(초록)은 첫 화면 로고 원과 Profile 핵심 역량 카드에서만 쓴다(카드는 2026-12-16 사용자 디자인). 흰 바닥에서는 장식과 큰 번호에만 쓴다. 대비(2026-11-30 계산): code/ink **11.4** · code/night **13.0** · code-line/ink **5.0**(장식선) (2026-11-30)
 - 어두운 면은 정해진 자리에만: Title · Contact 섹션, 글 본문의 코드 블록. 바닥 `night` → 카드 `ink` 순서로 쌓고 글자는 `night-ink`, 보조는 `night-muted` (2026-11-26)
 - 브라우저 테두리 색(`<meta name="theme-color">`, 모바일 주소창 주변과 Safari 탭 줄)은 `night`(`#0b090a`)다. 모든 페이지 위쪽에 고정된 헤더가 `bg-night`라 주소창과 헤더가 이어져 보인다. `<meta>`는 CSS 변수를 읽지 못해 값을 `src/constants/Theme.ts`의 `THEME_COLOR`에 문자열로 한 번만 쓰고, `tokens:check` 허용 목록에 그 한 줄을 예외로 둔다. `--color-night`를 바꾸면 이 값도 함께 바꾼다(테스트가 두 값이 같은지 본다) (2026-12-21, 사용자 결정)
-- `highlight`(형광 연두)는 Profile 소개 글의 강조 구절 바탕에만 쓴다. 글자색, 버튼, 카드, 다른 섹션에는 쓰지 않고 어두운 면에도 쓰지 않는다. 소개 글의 한 문장 안에서만 칠한다 — 초록 계열 팔레트에서 가장 밝고 채도가 높은 색이라 면적이 커지면 brand 강조가 묻힌다 (2026-12-23)
+- `highlight`(형광 연두)는 Profile 소개(사원증 옆의 닉네임의 뜻, 학력, 이메일, 소개 글)의 강조 구절 바탕에만 쓴다. 글자색, 버튼, 카드, 다른 섹션에는 쓰지 않고 어두운 면에도 쓰지 않는다. `brand` 글자 아래에는 큰 글자(닉네임의 뜻)에만 깐다(대비 4.27이라 본문 크기에는 모자란다) — 초록 계열 팔레트에서 가장 밝고 채도가 높은 색이라 면적이 커지면 brand 강조가 묻힌다 (2026-12-23)
 - 다크모드: **지원 안 함** (2026-08-21 확정). 어두운 섹션은 사용자 설정에 따라 바뀌는 다크모드가 아니라 고정된 배치다 (2026-11-26)
 
 ---
@@ -232,7 +232,7 @@
 - 프로젝트 책 넘기기(`ProjectBook`, 2026-12-11): 책의 좌우 버튼을 누르면 펼침이 바로 바뀌고, 새 펼침의 내용은 0.2초 `easeOut`으로 불투명해진다(hover 전환과 같은 길이). 장(종이)과 책등 선은 그대로 있고 장 안의 내용만 나타난다. 처음 그릴 때는 효과 없이 바로 보인다. 진행 막대의 칸은 200ms 동안 색이 바뀐다. `prefers-reduced-motion`에서는 전환 없이 바로 바뀐다. 2026-11-30의 책장 벗기기와 아래 모서리를 대체한다 (§9 2026-12-11)
 - 프로젝트 책의 오른쪽 칸(2026-12-06): 소개 면과 사례 면을 같은 자리에 겹쳐 두고 보이는 면만 불투명하게 둔다. 바뀔 때는 200ms 동안 불투명도가 서로 엇갈린다(hover 전환과 같은 값). 마우스 커서를 올리면 사례 면으로 바뀌고 벗어나면 소개 면으로 돌아온다. 칸을 누르면 사례 면을 고정하고 다시 누르면 푼다. `prefers-reduced-motion`에서는 전환 없이 바로 바뀐다
 - 섹션 비즈(`SectionBeads`, 2026-12-18): 섹션이 바뀌면 초록 원이 세로선을 타고 다음 구슬까지 0.5초 `easeOut`으로 움직인다(Profile 소개의 등장과 같은 값). 구슬과 선의 색, 이름의 불투명도는 200ms 동안 바뀐다(hover 전환과 같은 값). `prefers-reduced-motion`에서는 초록 원이 바로 옮겨진다
-- 형광펜 강조(`Profile/ProfileInfo.tsx`, 2026-12-23 사용자 요청): 평소에는 바탕이 없다가, 소개 글이 보이고 그 구절이 화면에 다 들어오면 형광펜 바탕이 왼쪽에서 오른쪽으로 0.5초 `easeOut`으로 한 번 칠해진다(Profile 소개의 등장과 같은 값). 구절이 여럿이면 앞에서부터 하나씩 이어서 칠한다. 도입을 재생한 경우에는 그 문장이 다 올라온 뒤에 칠한다. 한 번 칠하면 그대로 둔다. `prefers-reduced-motion`에서는 움직임 없이 칠해진 채로 보인다
+- 형광펜 강조(`Profile/ProfileInfo.tsx`, 2026-12-23 사용자 요청): 평소에는 바탕이 없다가, 소개가 보이고 그 구절이 화면에 다 들어오면 형광펜 바탕이 왼쪽에서 오른쪽으로 0.5초 `easeOut`으로 한 번 칠해진다(Profile 소개의 등장과 같은 값). 한 줄에 구절이 여럿이면 앞에서부터 하나씩 이어서 칠한다. 도입을 재생한 경우에는 그 줄이 다 올라온 뒤에 칠한다. 닉네임의 뜻은 올라오지 않고 바로 보이므로 보이는 대로 닉네임, 뜻 순서로 칠한다. 한 번 칠하면 그대로 둔다. `prefers-reduced-motion`에서는 움직임 없이 칠해진 채로 보인다
 - 여닫는 창(`ui/sheet.tsx`, 2026-12-17): 판은 오른쪽 밖에서 밀려 들어오고 뒤 화면 덮개는 불투명해진다. 여닫기 모두 200ms(hover 전환과 같은 값) `ease-out`. `motion-safe:`로만 걸어 `prefers-reduced-motion`에서는 바로 열리고 닫힌다
 - `prefers-reduced-motion`: ___ (현재 미대응. 대응 시 Lenis 비활성 + framer 등장 생략)
 - 하지 않을 것: ___
@@ -293,7 +293,7 @@
 | 건너뛰기 버튼 | `Profile/ProfileIntroSkip.tsx` | 동그라미 `size-12 rounded-full border border-line bg-surface text-ink` 안에 `SkipForward` 아이콘 | `border-brand text-brand`에 초록 네온 그림자 `shadow-neon`, 왼쪽에 글자 "Skip"(`text-base font-bold text-brand`). 모두 0.5초 동안 서서히 나타난다 | hover와 같고 `ring-2 ring-brand`를 더한다 | 터치 화면은 hover가 없어 아이콘만 보인다. 도입을 재생하는 동안에만 화면 오른쪽 아래에 보인다 (2026-12-16) |
 | 사원증 | `Profile/ProfileBadge.tsx` `Profile/ProfileImage.tsx` | `w-56 lg:w-48 rounded-2xl border border-line bg-surface p-4 shadow-lg`, 세로로 사진(`h-52 w-48 lg:h-44 lg:w-40 rounded-lg`, lg에서 줄인 이유는 §9 2026-12-17), 이름(`text-2xl font-bold`), 닉네임(`text-xl font-bold text-brand`) | — | — | 위 가운데에 목걸이 줄(`w-5 bg-brand`)과 집게(`h-4 w-8 bg-ink`)를 두고 줄은 섹션 위 끝에서 잘린다. 나타나는 모션은 §5 Profile 도입 (2026-12-16) |
 | 프로필 묶음 | `Profile/ProfileCard.tsx` `Profile/ProfileInfo.tsx` `Profile/ProfileStrengths.tsx` (도입 무대 `Profile/ProfileIntro.tsx`) | 바깥 면 없음: 섹션 바닥(`bg-canvas`)에 바로 놓는다. `max-w-6xl text-ink`, 좌우 여백 `px-4 md:px-8 lg:px-6` | — | — | 위에 소개, 그 아래(`gap-10 lg:gap-8`) 전체 폭으로 핵심 역량(2026-12-16). 소개는 사원증(위 행) 옆에 닉네임의 뜻(`text-2xl font-bold`, Dfizae만 `text-brand`, 좁으면 = 앞에서 줄을 바꾼다), 학력, 이메일(`text-base`), 구분선(`h-px bg-line`), 소개 글(`text-lg font-medium`, 문장마다 한 줄, 제목 없음)을 두고 세로 가운데로 맞춘다. md 미만은 사원증 아래로 쌓는다. 칸 제목 "핵심 역량"은 `text-xl md:text-2xl font-bold`이고 아래(`gap-4`)에 핵심 역량 카드 넷을 놓는다. 섹션 위아래 여백은 `py-16 md:py-24`, lg 이상은 `lg:min-h-screen`에 가운데 정렬하고 `lg:pt-8 lg:pb-24`(아래가 헤더 높이만큼 더 길다). 한마디 줄, 연락처, 방향 제목, 교육·협업 경험은 없고 기술 스택은 Skills 섹션에 있다 |
-| 형광펜 강조 | `Profile/ProfileInfo.tsx` | 소개 글 한 문장의 구절들을 `<mark>`로 감싸고 글자 뒤에 `highlight` 바탕을 깐다(`highlight-sweep`, `App.css`). 글자는 문장과 같은 `text-ink` `text-lg font-medium`. 줄이 바뀌면 줄마다 따로 칠한다 | — | — | 칠할 구절은 `Text.ts`의 `MY_DIRECTION_HIGHLIGHTS`에 문장에 나오는 순서대로 둔다(사용자가 고른 구절: 어미 "하려면", "하다는 데"는 칠하지 않는다). 구절이 소개 글에 없으면 칠하지 않는다. 색 규칙은 §2.3, 모션은 §5 (2026-12-23) |
+| 형광펜 강조 | `Profile/ProfileInfo.tsx` | 소개의 구절들을 `<mark>`로 감싸고 글자 뒤에 `highlight` 바탕을 깐다(`highlight-sweep`, `App.css`). 글자의 색, 크기, 굵기는 그 줄 그대로다. 줄이 바뀌면 줄마다 따로 칠한다. 닉네임의 뜻("Dfizae = 나(김재영)를 정의하다.")은 글자 높이 전체가 아니라 아래쪽 40%만 칠한다(`highlight-sweep-low`, 밑줄처럼 그은 형광펜) | — | — | 칠할 구절은 `Text.ts`의 `PROFILE_HIGHLIGHTS`에 화면에 나오는 순서대로 둔다(사용자가 고른 구절: 이름표 "학력:", "이메일:", 소개 글의 세 번째 문장에서 어미 "하려면", "하다는 데"를 뺀 세 구절, 마지막 문장의 "사용자가 불편한 곳을 꼼꼼히 찾는 개발자"). 구절이 그 줄에 없으면 칠하지 않는다. 색 규칙은 §2.3, 모션은 §5 (2026-12-23) |
 | Skills 섹션 | `Skills/index.tsx` | 안쪽 칸 `max-w-6xl md:px-8 lg:px-6`(Profile과 같은 폭), 제목은 왼쪽에 Lottie 아이콘(`skills-icon.json`, 크기는 Projects보다 4px 큰 `size-21 md:size-25 lg:size-13`, 2026-12-17 사용자 결정)과 `AnimatedLetters` `text-4xl lg:text-5xl font-bold`(`gap-4`). 그 아래 Frontend, Backend, Tool을 한 줄씩 두고 줄 위마다 구분선(`h-px bg-line`)을 긋는다. 선과 칩 사이, 칩과 다음 선 사이는 모두 32px(`gap-4`와 `mb-4`, 줄 사이 `gap-8`). 줄마다 왼쪽 한 칸에 분류 이름(`text-2xl leading-10 font-bold`), 오른쪽 세 칸에 기술 칩(md, `gap-3`). md 미만은 분류 이름 아래에 칩을 쌓는다. lg 이상은 `lg:min-h-screen`에 가운데 정렬(`lg:pt-6 lg:pb-22`, Projects와 같다) | — | — | 기술과 순서는 `Skills.ts`. 필터, 번호, 타일은 없다 (2026-12-17) |
 | 외부 링크 | `ProjectCard`, `Quickmenu` | ___ | ___ | ___ | `rel="noopener noreferrer"`: ProjectCard · Quickmenu 있음. ProjectCard는 값이 있는 링크(GitHub · Figma · 웹 · 블로그)만 그린다 (2026-10-12) |
 | 로고 원 | `main/Title.tsx` | 원 `size-70 lg:size-90 rounded-full bg-ink overflow-hidden` · 배경 `public/images/pics/logo-code.webp`(로고의 코드 화면) `opacity-30` · 점선 테두리 `border-2 border-dashed border-code-line` + `motion-safe:animate-ring` · 글자 `fill-code` (h1, 로고의 좌표 그대로) | 원에 커서를 올리면 배경이 `opacity-100` (200ms) | — | 로고(`MainLogo.svg`)를 그대로 옮긴 것. 윤곽선은 `constants/Logo.ts`. 테두리만 돌고 글자는 돌지 않는다. 글자의 빛 번짐은 로고 그대로 SVG 필터로 둔다. 글자는 네온 사인처럼 가끔 깜빡인다(`motion-safe:animate-flicker`, 윗줄은 `-alt`) (2026-11-30) |

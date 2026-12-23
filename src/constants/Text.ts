@@ -106,8 +106,8 @@ export const MESSAGE = Object.freeze({
     CERTIFICATE: "학력: 가천대학교 글로벌경영 / 소프트웨어 학사 졸업", 
     EMAIL: "이메일: gaza1268@naver.com",
     MY_DIRECTION_COMMENT: "학과 모바일 프로그래밍 수업의 팀 과제 발표에서 건물 소방 앱을 봤습니다.\n불이 난 곳과 소화기, 소화전, 비상구의 위치를 직관적으로 알려 주는 UI였습니다.\n좋은 서비스를 제공하려면 좋은 UI/UX가 필요하다는 데 매력을 느껴 개발을 시작했습니다.\n사람들과 함께 협업하면서 성장해나가는 것을 좋아하고, 새로운 것을 배우는 것에 즐거움을 느낍니다.\n사용자가 불편한 곳을 꼼꼼히 찾는 개발자가 되겠습니다.",
-    // 소개 글에서 형광펜으로 칠하는 구절. MY_DIRECTION_COMMENT의 한 문장에 있는 글자 그대로, 나오는 순서대로 쓴다 (DESIGN.md §7 형광펜 강조)
-    MY_DIRECTION_HIGHLIGHTS: ["좋은 서비스를 제공", "좋은 UI/UX가 필요", "매력을 느껴 개발을 시작"],
+    // Profile 소개에서 형광펜으로 칠하는 구절. CERTIFICATE, EMAIL, MY_DIRECTION_COMMENT에 있는 글자 그대로, 화면에 나오는 순서대로 쓴다 (DESIGN.md §7 형광펜 강조)
+    PROFILE_HIGHLIGHTS: ["학력:", "이메일:", "좋은 서비스를 제공", "좋은 UI/UX가 필요", "매력을 느껴 개발을 시작", "사용자가 불편한 곳을 꼼꼼히 찾는 개발자"],
     // 핵심 역량: 역량마다 소제목 한 줄과 설명 한두 문장. 프로젝트 이름과 수치는 넣지 않는다 (DESIGN.md §9 2026-12-16)
     MY_STRENGTHS_TITLE: "핵심 역량",
     MY_STRENGTHS: [

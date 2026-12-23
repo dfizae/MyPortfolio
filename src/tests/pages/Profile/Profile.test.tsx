@@ -103,6 +103,6 @@ describe('Profile 도입 애니메이션', () => {
 
     expect(getStage(container)).toBeEmptyDOMElement();
     expect(getHandle()).not.toHaveClass('opacity-0');
-    expect(screen.getByText(MESSAGE.CERTIFICATE)).toBeInTheDocument();
+    expect(screen.getByText((_, element) => element?.tagName === 'LI' && element.textContent === MESSAGE.CERTIFICATE)).toBeInTheDocument();
   });
 });
