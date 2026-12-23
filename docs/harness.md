@@ -27,7 +27,7 @@ pnpm run tokens:check    # src 코드의 토큰 위반 + DESIGN.md ↔ @theme + 
 pnpm run design:check    # 빌드된 페이지(build/client)의 디자인 안티패턴. pnpm run build 뒤에 실행한다. 지금은 미리 만드는 홈만 본다
                         # 기준 목록에 없는 새 발견만 실패로 알린다. --verbose로 기준 목록의 발견까지 (pnpm run design:check --verbose)
 pnpm run harness:sync    # .agents → .claude 미러 동기화
-pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatter, CLAUDE.md → AGENTS.md, 문서가 가리키는 경로
+pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatter, CLAUDE.md → AGENTS.md, 문서가 가리키는 경로, DESIGN.md §9 항목 수
                         # 통과하면 한 줄, 실패하면 실패 항목만. --verbose로 전체 (pnpm run harness:check --verbose)
 ```
 
@@ -79,4 +79,4 @@ pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatt
 - 프로젝트 고유 값은 `docs/DESIGN.md`와 `src/constants/`에 둔다. 규칙과 스킬에는 다루는 방식만 둔다.
 - 문서에 경로를 적으면 `harness:check`가 그 경로가 있는지 확인한다. 파일을 옮기면 문서도 같이 고친다.
 - 무엇을 바꿨을 때 어떤 검증을 돌리는지는 `AGENTS.md` "완료와 보고" 한 곳에만 적는다. 규칙과 스킬에는 그 목록을 옮겨 적지 않고 그곳을 가리킨다 (2026-12-23).
-- `docs/DESIGN.md` §9에는 지금 유효한 규칙만 둔다. 뒤집힌 항목은 지우고, 화면을 잰 값은 작업 보고에 쓴다 (2026-12-23).
+- `docs/DESIGN.md` §9에는 지금 유효한 규칙만 둔다. 뒤집힌 항목은 지우고, 화면을 잰 값은 작업 보고에 쓴다 (2026-12-23). `harness:check`가 §9의 항목 수(한도는 `scripts/check-harness.cjs`의 `DESIGN_RULES_MAX`)와 `- [날짜] 규칙` 형식을 본다. 항목을 줄였으면 한도도 같이 낮추고, 올릴 때는 먼저 묻는다.

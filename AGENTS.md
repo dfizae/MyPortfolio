@@ -44,7 +44,7 @@
   - 파일 삭제, 대규모 파일 이동, export 구조 변경
   - 설정 파일(`vite.config.ts`, `react-router.config.ts`, `vercel.json`, `tsconfig*.json`, `eslint.config.js`)의 넓은 변경
   - 새 패키지 설치·제거, 주요 버전 변경
-  - DESIGN.md의 빈칸(`___`)을 정하는 일, 새 토큰 추가
+  - DESIGN.md의 빈칸(`___`)을 정하는 일, 새 토큰 추가, §9 항목 수 한도(`scripts/check-harness.cjs`)를 올리는 일
   - 글(Supabase `posts`)을 새로 쓰거나 본문을 고치는 일, DB의 테이블과 권한 규칙을 바꾸는 일
 - 커밋과 푸시는 요청받았을 때만 한다(`CLAUDE.md` "작업 관례"). main에는 직접 푸시하지 않고 PR로 합친다.
 
@@ -58,7 +58,7 @@
   - 화면의 마크업이나 레이아웃을 바꿨을 때: `pnpm run build` 뒤 `pnpm run design:check`
   - 라우트, 빌드 설정을 바꿨을 때: `pnpm run build` 뒤 `pnpm run preview`로 띄워 해당 주소의 응답 HTML 확인(미리 만드는 홈은 `build/client/index.html`)
   - 헤더, 여닫는 창, 건너뛰는 링크, 오류 화면, 페이지 사이의 이동처럼 여러 화면에 걸친 것을 바꿨을 때: `pnpm run build` 뒤 `pnpm run e2e`
-  - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`을 바꿨을 때: `pnpm run harness:check`
+  - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`, DESIGN.md §9를 바꿨을 때: `pnpm run harness:check`
 - 검증 출력은 요약만 본다(`| tail`, 결과 줄). `tokens:check`, `design:check`, `harness:check`는 통과하면 한 줄만 출력하고, 실패했을 때만 위반을 출력한다. 같은 문제를 두 번 고쳐도 풀리지 않으면 멈추고 보고한다.
 - 푸시하면 CI(`.github/workflows/ci.yml`)가 같은 검증과 E2E를 다시 돌린다. 푸시한 뒤에는 그 커밋의 CI 결과를 확인하고, 실패하면 원인을 보고한다. CI가 통과하지 않은 PR은 합치지 않는다.
 - 검증 명령을 실행하지 못했으면 성공했다고 쓰지 않고, 실행하지 못한 항목과 이유를 적는다.
