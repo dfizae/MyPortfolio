@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet'
 import type { BlogMenu } from '../../hooks/useBlogMenu'
 import { MESSAGE } from '../../constants/Text'
 
-const ITEM_CLASS = 'block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-night-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-[current=page]:bg-night-ink/10'
+const ITEM_CLASS = 'block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand aria-[current=page]:bg-ink/5'
 
 type MenuPanelProps = { menus: readonly string[]; anchorPrefix: string; blog: BlogMenu }
 
@@ -13,7 +13,7 @@ type MenuPanelProps = { menus: readonly string[]; anchorPrefix: string; blog: Bl
 function Group({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   return (
     <section className={className}>
-      <h3 className="px-3 pb-1 text-sm text-night-muted">{title}</h3>
+      <h3 className="px-3 pb-1 text-sm text-ink-muted">{title}</h3>
       <ul>{children}</ul>
     </section>
   )
@@ -63,7 +63,7 @@ export default function MenuPanel({ menus, anchorPrefix, blog }: MenuPanelProps)
             </Group>
           ))}
           {/* 글 목록을 받지 못했으면 글이 없다고 말하지 않고 자리를 비운다 */}
-          {blog.postsLoaded && postGroups.length === 0 && <p className="px-3 text-night-muted">{MESSAGE.POSTS_EMPTY}</p>}
+          {blog.postsLoaded && postGroups.length === 0 && <p className="px-3 text-ink-muted">{MESSAGE.POSTS_EMPTY}</p>}
 
           {blog.categories.length > 0 && (
             <Group title={MESSAGE.NAV_CATEGORIES}>
@@ -80,7 +80,7 @@ export default function MenuPanel({ menus, anchorPrefix, blog }: MenuPanelProps)
           <Link
             to="/blog"
             onClick={close}
-            className="mt-auto flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-bold text-brand-ink transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            className="mt-auto flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-bold text-brand-ink transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             {MESSAGE.TITLE_CTA}
             <ArrowRight aria-hidden="true" className="size-5" />

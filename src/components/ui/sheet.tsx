@@ -29,12 +29,12 @@ export function SheetContent({ children, closeLabel }: { children: ReactNode; cl
         data-lenis-prevent
         // 설명 문구를 따로 두지 않는다고 Radix에 알린다.
         aria-describedby={undefined}
-        className="fixed inset-y-0 right-0 z-30 flex w-3/4 max-w-sm flex-col overflow-y-auto overscroll-contain bg-ink px-5 pb-5 text-night-ink shadow-lg duration-200 ease-out focus:outline-none motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:slide-out-to-right motion-safe:data-[state=open]:animate-in motion-safe:data-[state=open]:slide-in-from-right"
+        className="fixed inset-y-0 right-0 z-30 flex w-3/4 max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-line bg-surface px-5 pb-5 text-ink shadow-lg duration-200 ease-out focus:outline-none motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:slide-out-to-right motion-safe:data-[state=open]:animate-in motion-safe:data-[state=open]:slide-in-from-right"
       >
         <div className="flex h-16 shrink-0 items-center justify-end">
           <SheetPrimitive.Close
             aria-label={closeLabel}
-            className="flex size-10 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="flex size-10 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <X aria-hidden="true" className="size-6" />
           </SheetPrimitive.Close>
