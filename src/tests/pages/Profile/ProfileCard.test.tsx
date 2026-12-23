@@ -20,4 +20,15 @@ describe('ProfileCard 컴포넌트 테스트', () => {
       expect(screen.getByText(strength.title)).toBeInTheDocument();
     });
   });
+
+  it('소개 글의 강조 구절을 mark로 감싸고 문장은 그대로 읽혀야 한다.', () => {
+    // Given, When
+    const { container } = render(<ProfileCard />);
+
+    // Then
+    const marks = Array.from(container.querySelectorAll('mark'));
+    const sentence = MESSAGE.MY_DIRECTION_COMMENT.split('\n').find((line) => line.includes(MESSAGE.MY_DIRECTION_HIGHLIGHTS[0]));
+    expect(marks.map((mark) => mark.textContent)).toEqual([...MESSAGE.MY_DIRECTION_HIGHLIGHTS]);
+    expect(marks[0].parentElement).toHaveTextContent(sentence ?? '');
+  });
 });

@@ -20,6 +20,7 @@
   --color-brand-ink: #ffffff;    /* brand 배경 위 글자 */
   --color-line: #d3d3d3;         /* 보더·구분선 */
   --color-success: #15803d;      /* 전송 완료 (surface 카드 위에서만) */
+  --color-highlight: #ccff00;    /* Profile 소개 글 강조 구절의 형광펜 바탕 (ink 글자 아래에만) */
 
   --color-night: #0b090a;        /* 어두운 섹션 바닥 */
   --color-night-ink: #f5f3f4;    /* 어두운 면 글자 */
@@ -115,6 +116,19 @@ body {
 
 /* 블로그 글 본문 — 값은 docs/DESIGN.md §3.3. md에서 만든 HTML이라 클래스 대신 요소 선택자로 둔다 (§9 2026-11-23) */
 @layer components {
+  /* 형광펜 강조 (DESIGN.md §7 형광펜 강조). 바탕의 너비(background-size)는 ProfileInfo가 0%에서 100%로 바꾼다 (§5).
+     줄이 바뀌면 줄마다 따로 칠하고, 양옆을 글자보다 조금 넓게 칠하되 자리는 차지하지 않게 같은 만큼 당긴다. */
+  .highlight-sweep {
+    background-color: transparent; /* 브라우저가 mark에 주는 노란 바탕을 끈다 */
+    background-image: linear-gradient(var(--color-highlight), var(--color-highlight));
+    background-repeat: no-repeat;
+    color: inherit;
+    padding-inline: 0.15em;
+    margin-inline: -0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
   .post-body {
     @apply text-base md:text-lg leading-article text-ink max-w-article;
   }
