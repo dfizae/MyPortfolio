@@ -22,7 +22,7 @@ paths:
 - 새 경로를 미리 만들지 요청 때 렌더링할지는 내용이 배포 때만 바뀌는지로 정한다. 정하기 어려우면 묻는다.
 - 글 상세(`/posts/:slug`)는 항상 등록한다.
 - 없는 주소나 없는 글은 loader에서 `throw data(null, { status: 404 })`로 끝낸다. 화면은 `src/root.tsx`의 `ErrorBoundary`가 그린다. 오류가 나면 그 라우트의 `meta`는 불리지 않고 루트의 `meta`가 제목을 정한다.
-- 새 경로를 만들면 `pnpm run build` 뒤 `pnpm run preview`로 띄워 그 주소의 응답 HTML에 제목과 OG 태그가 있는지 확인한다. 미리 만드는 경로는 `build/client/<경로>/index.html`도 확인한다.
+- 새 경로를 만들면 그 주소의 응답 HTML에 제목과 OG 태그가 있는지 확인한다. 미리 만드는 경로는 `build/client/<경로>/index.html`도 확인한다. 돌리는 검증은 `AGENTS.md` "완료와 보고", 확인 명령은 `new-page-route` 스킬에 있다.
 
 ## 렌더링 방식과 캐시
 

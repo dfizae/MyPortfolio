@@ -52,12 +52,7 @@ metadata:
 
 ## 8. 검증
 
-```bash
-pnpm run lint
-pnpm exec vitest run
-pnpm run tokens:check
-pnpm run build
-```
+돌릴 검증은 `AGENTS.md` "완료와 보고"에 있다. 새 주소는 화면과 라우트를 함께 바꾸므로 빌드까지 돌린다.
 
 빌드 뒤 `pnpm run preview`(http://localhost:4173)를 띄우고 응답 HTML과 메타를 확인한다. 확인이 끝나면 띄운 서버를 종료한다. `<경로>`는 앞의 `/`를 뺀 주소다.
 

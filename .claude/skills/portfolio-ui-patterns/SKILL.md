@@ -17,7 +17,7 @@ metadata:
 ## 시작 전에 읽는 것
 
 1. DESIGN.md §7 컴포넌트 표에서 만들 요소와 가장 가까운 행
-2. DESIGN.md §9 쌓인 규칙 전체 (짧다. 같은 실수를 막는 이유가 적혀 있다)
+2. DESIGN.md §9 쌓인 규칙 전체 (지금 유효한 규칙만 있다. 같은 실수를 막는 이유가 적혀 있다)
 3. 고칠 파일과 같은 갈래의 기존 컴포넌트 한 개 (예: 카드면 `src/pages/main/Projects/ProjectCard.tsx`)
 
 빈칸(`___`)이 걸리면 그 값을 정하지 말고 묻는다.
@@ -74,8 +74,8 @@ metadata:
 
 ## 완료 보고
 
-- 참조한 DESIGN.md 절(예: §7 카드, §9 2026-08-25)
+- 참조한 DESIGN.md 절(예: §7 카드, §9 2026-12-16)
 - 확인한 화면 너비와 확인 방법(개발 서버, 빌드 뒤 미리보기, 미확인이면 `TBD`)
-- `pnpm run tokens:check`, `pnpm run lint`, `pnpm exec vitest run` 결과. 마크업이나 레이아웃을 바꿨으면 `pnpm run build` 뒤 `pnpm run design:check` 결과
+- `AGENTS.md` "완료와 보고"에 따라 돌린 검증과 그 결과(`tokens:check` 결과는 빠뜨리지 않는다)
 - `web-design-guidelines` 스킬로 점검한 결과(결정 필요 항목 포함)
 - 정하지 않고 남긴 빈칸이 있으면 그 목록

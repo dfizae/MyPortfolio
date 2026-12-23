@@ -35,8 +35,8 @@ Profile 섹션의 소개 글과 핵심 역량을 쓰거나 고칠 때 따른다.
 1. `src/constants/Text.ts`의 `MY_DIRECTION_COMMENT`, `MY_STRENGTHS`와 위에 적은 DESIGN.md의 절을 읽는다.
 2. 문안을 먼저 보여 주고, 사용자가 고른 뒤에 고친다. 문구만 바꾸는 요청에서 배치와 스타일을 함께 바꾸지 않는다.
 3. 문구는 `Text.ts`의 `MESSAGE`에만 둔다. 필드 이름이나 타입(`src/pages/main/Profile/ProfileStrengths.tsx`의 `Strength`)을 바꾸면 `src/tests/pages/Profile/`의 테스트를 함께 고친다.
-4. 항목 수나 설명의 길이가 달라지면 DESIGN.md §9 2026-12-13 항목과 같은 다섯 너비에서 Profile 섹션의 높이와 가로 넘침을 다시 재고, 결과를 §9에 적는다.
-5. 검증은 `AGENTS.md` "완료와 보고"를 따른다. 문구만 바꿨으면 lint와 테스트, 컴포넌트를 건드렸으면 `tokens:check`, 배치를 바꿨으면 빌드 뒤 `design:check`까지 실행한다.
+4. 항목 수나 설명의 길이가 달라지면 다섯 크기(1440×900, 1309×655, 1024×647, 768 너비, 390 너비)에서 Profile 섹션의 높이와 가로 넘침을 다시 잰다. 잰 값은 작업 보고에 쓰고 DESIGN.md §9에는 적지 않는다(§9 머리말).
+5. 검증은 `AGENTS.md` "완료와 보고"를 따른다.
 
 ## 공개 범위
 
