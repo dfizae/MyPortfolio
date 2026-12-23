@@ -78,3 +78,5 @@ pnpm run harness:check   # 미러, JSON, 스킬 잠금, 규칙·스킬 frontmatt
 - 스킬을 더하면 `.agents/skills/<이름>/SKILL.md`(frontmatter `name`은 폴더 이름과 같게)를 만들고 `skills-lock.json`에 출처를 적는다.
 - 프로젝트 고유 값은 `docs/DESIGN.md`와 `src/constants/`에 둔다. 규칙과 스킬에는 다루는 방식만 둔다.
 - 문서에 경로를 적으면 `harness:check`가 그 경로가 있는지 확인한다. 파일을 옮기면 문서도 같이 고친다.
+- 무엇을 바꿨을 때 어떤 검증을 돌리는지는 `AGENTS.md` "완료와 보고" 한 곳에만 적는다. 규칙과 스킬에는 그 목록을 옮겨 적지 않고 그곳을 가리킨다 (2026-12-23).
+- `docs/DESIGN.md` §9에는 지금 유효한 규칙만 둔다. 뒤집힌 항목은 지우고, 화면을 잰 값은 작업 보고에 쓴다 (2026-12-23).
