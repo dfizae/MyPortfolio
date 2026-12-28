@@ -63,6 +63,58 @@ describe('posts.server', () => {
     expect(found?.html).not.toContain('<img')
   })
 
+  it('언어를 적은 코드 블록은 낱말마다 문법 클래스를 붙인다', async () => {
+    // Given: ts라고 적은 코드 블록이 있는 글
+    respond([{ ...post(), body: '```ts\nconst port = 3478 // 주석\nconst url = "turn:" + port\n```\n' }])
+
+    // When
+    const found = await getPost('turn-server')
+
+    // Then: 키워드, 숫자, 주석, 문자열이 각각 클래스를 받는다 (색은 App.css의 .post-body, DESIGN.md §3.3)
+    expect(found?.html).toContain('<span class="hljs-keyword">const</span>')
+    expect(found?.html).toContain('<span class="hljs-number">3478</span>')
+    expect(found?.html).toContain('<span class="hljs-comment">// 주석</span>')
+    expect(found?.html).toContain('<span class="hljs-string">"turn:"</span>')
+  })
+
+  it('언어를 적지 않은 코드 블록과 인라인 코드는 그대로 둔다', async () => {
+    // Given
+    respond([{ ...post(), body: '문장 안의 `const a = 1`\n\n```\nconst a = 1\n```\n' }])
+
+    // When
+    const found = await getPost('turn-server')
+
+    // Then: 언어를 짐작해서 색을 넣지 않는다
+    expect(found?.html).toContain('<code>const a = 1</code>')
+    expect(found?.html).toContain('<pre><code>const a = 1\n</code></pre>')
+    expect(found?.html).not.toContain('hljs-')
+  })
+
+  it('모르는 언어를 적은 코드 블록은 오류 없이 글자 그대로 보인다', async () => {
+    // Given: 등록되지 않은 언어 이름
+    respond([{ ...post(), body: '```없는언어\nconst a = 1\n```\n' }])
+
+    // When
+    const found = await getPost('turn-server')
+
+    // Then
+    expect(found?.html).toContain('const a = 1')
+    expect(found?.html).not.toContain('hljs-keyword')
+  })
+
+  it('코드 블록 안의 HTML은 색을 넣은 뒤에도 태그가 아니라 글자로 들어간다', async () => {
+    // Given
+    respond([{ ...post(), body: '```html\n<img src=x onerror=alert(1)>\n<script>alert(1)</script>\n```\n' }])
+
+    // When
+    const found = await getPost('turn-server')
+
+    // Then
+    expect(found?.html).toContain('hljs-name')
+    expect(found?.html).not.toContain('<img')
+    expect(found?.html).not.toContain('<script')
+  })
+
   it('없는 글은 null이다', async () => {
     respond([])
     expect(await getPost('missing')).toBeNull()
