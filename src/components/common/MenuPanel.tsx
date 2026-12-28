@@ -18,7 +18,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 // 헤더 오른쪽 버튼으로 여닫는 창 (DESIGN.md §7 여닫는 창): 대표 글, 최근 글, 글 분류, 맨 아래 블로그 가기.
-// 홈 섹션으로 가는 메뉴는 두지 않는다. 홈 안 이동은 SectionBeads가 맡는다 (2026-12-28 사용자 요청).
+// 홈 섹션으로 가는 메뉴는 두지 않는다. 홈 안 이동은 SectionBeads가 맡는다.
 export default function MenuPanel({ blog }: { blog: BlogMenu }) {
   const [isOpen, setIsOpen] = useState(false)
   const close = () => setIsOpen(false)

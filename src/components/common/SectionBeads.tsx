@@ -7,7 +7,7 @@ import { MESSAGE } from '../../constants/Text'
 const SECTION_IDS = ['hero', 'profile', 'posts', 'skill', 'project', 'contact'] as const
 
 // 홈 오른쪽에 떠 있는 섹션 이동: 세로선으로 이은 구슬과 선을 타고 움직이는 초록 원 (DESIGN.md §7 섹션 비즈).
-// lg 미만에서는 보이지 않고 섹션으로 바로 가는 메뉴도 없다 (2026-12-28 사용자 요청으로 여닫는 창의 홈 섹션 메뉴를 뺐다).
+// lg 미만에서는 보이지 않고 섹션으로 바로 가는 메뉴도 없다. 여닫는 창에도 홈 섹션 메뉴를 두지 않는다.
 export default function SectionBeads({ menus }: { menus: readonly string[] }) {
   const current = useCurrentSection(SECTION_IDS) ?? 'hero'
   const reducesMotion = useReducedMotion()

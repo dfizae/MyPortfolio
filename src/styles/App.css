@@ -2,7 +2,7 @@
 @import "tw-animate-css"; /* shadcn/ui 부품의 여닫기 모션 클래스 (animate-in, slide-in-from-right 등) */
 
 /* 문서(규칙·스킬과 그 미러, docs)에 적힌 클래스 문자열로 쓰지 않는 유틸리티가 빌드 CSS에 생기지 않게 스캔에서 뺀다.
-   docs/ 의 문서는 로컬에만 있어(2026-12-28), 빼지 않으면 로컬 빌드와 CI 빌드의 CSS가 달라진다. */
+   docs/ 의 문서는 로컬에만 있어, 빼지 않으면 로컬 빌드와 CI 빌드의 CSS가 달라진다. */
 @source not "../../.agents";
 @source not "../../.claude";
 @source not "../../docs";

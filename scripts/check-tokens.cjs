@@ -4,7 +4,7 @@
 //   node scripts/check-tokens.cjs              src/의 .ts·.tsx 전체 + DESIGN.md ↔ @theme + 허용 목록 정리 여부
 //   node scripts/check-tokens.cjs <파일...>    지정한 파일만 (편집 직후 훅이 쓴다)
 //
-// docs/DESIGN.md는 로컬에만 두는 문서다(2026-12-28). 파일이 없는 곳(CI)에서는 DESIGN.md ↔ @theme 비교만 건너뛰고 그 사실을 출력한다.
+// docs/DESIGN.md는 로컬에만 두는 문서다. 파일이 없는 곳(CI)에서는 DESIGN.md ↔ @theme 비교만 건너뛰고 그 사실을 출력한다.
 //
 // 통과하면 한 줄만, 실패하면 위반만 출력한다(에이전트 토큰 절약).
 // 테스트(src/tests/**)는 디자인 결정을 단언하느라 클래스 문자열을 담고 있어 검사하지 않는다(DESIGN.md §10).
