@@ -14,6 +14,7 @@ export type Database = {
           body: string
           pinned: boolean
           draft: boolean
+          thumbnail: string | null
           created_at: string
           updated_at: string
         }
@@ -26,6 +27,7 @@ export type Database = {
           body?: string
           pinned?: boolean
           draft?: boolean
+          thumbnail?: string | null
         }
         Update: Partial<Database['public']['Tables']['posts']['Insert']>
         Relationships: []

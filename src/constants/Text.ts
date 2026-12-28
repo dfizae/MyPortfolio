@@ -9,13 +9,20 @@ export const MESSAGE = Object.freeze({
     POST_CATEGORY_STUDY: "공부",
     POST_CATEGORY_RETROSPECT: "프로젝트 회고",
     POST_CATEGORY_ALGORITHM: "알고리즘",
-    BLOG_TITLE: "블로그",
+    BLOG_TITLE: "블로그", // 브라우저 탭 제목
+    // 글 목록 화면의 머리말: 작은 영문 라벨, 제목, 설명 (DESIGN.md §6, §7 글 목록 머리말)
+    BLOG_LABEL: "BLOG",
+    BLOG_HEADING: "문제를 풀며 남긴 기록",
+    BLOG_DESCRIPTION: "프로젝트에서 막힌 곳과 푼 방법, 그 과정에서 공부한 것을 적습니다.",
     BLOG_TAB_ALL: "전체", // 글 목록의 분류 탭에서 모든 글을 보는 탭
     POSTS_SECTION_TITLE: "Posts",
     POSTS_PINNED_TITLE: "대표 글",
     POSTS_RECENT_TITLE: "최근 글",
     POSTS_EMPTY: "아직 글이 없습니다.",
     POSTS_BACK_HOME: "홈으로",
+    // 글 목록의 날짜. 쓴 지 일주일이 안 된 글에만 쓴다
+    POST_DATE_TODAY: "오늘",
+    POST_DATE_DAYS_AGO: "일 전", // 앞에 날수가 붙는다: 3일 전
     POST_COPY: "마크다운 복사",
     POST_COPY_DONE: "마크다운을 복사했습니다.",
     POST_COPY_FAILED: "복사하지 못했습니다. 다시 눌러 주세요.",
@@ -51,11 +58,15 @@ export const MESSAGE = Object.freeze({
     WRITE_FIELD_SUMMARY_HINT: "글 목록과 링크 미리보기에 보이는 한두 문장입니다.",
     WRITE_FIELD_BODY: "본문",
     WRITE_FIELD_BODY_HINT: "마크다운으로 씁니다. 글 안 제목은 ##부터 씁니다.",
+    WRITE_FIELD_THUMBNAIL: "썸네일",
+    WRITE_FIELD_THUMBNAIL_HINT: "글 목록에서 제목 옆에 보이는 그림입니다. 고르지 않으면 글자만 보입니다.",
+    WRITE_THUMBNAIL_REMOVE: "썸네일 지우기",
     WRITE_FIELD_PINNED: "대표 글로 두기",
     WRITE_FIELD_PUBLISHED: "공개하기",
     WRITE_ERROR_REQUIRED: "이 칸을 채워 주세요.",
     WRITE_ERROR_SLUG: "영문 소문자, 숫자, 하이픈으로만 써 주세요.",
     WRITE_ERROR_SLUG_TAKEN: "이미 쓰고 있는 주소입니다.",
+    WRITE_ERROR_THUMBNAIL: "그림을 올리지 못했습니다. 다른 그림으로 다시 시도해 주세요.",
     WRITE_SAVE: "저장",
     WRITE_SAVING: "저장 중...",
     WRITE_SAVED_DRAFT: "초안으로 저장했습니다.",

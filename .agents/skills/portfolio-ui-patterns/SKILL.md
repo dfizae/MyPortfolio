@@ -56,13 +56,13 @@ metadata:
 ### 헤더, 섹션 비즈, 여닫는 창 (`src/components/common/`)
 
 - 헤더(`Gnb.tsx`)는 모든 페이지가 같은 것을 쓴다: 왼쪽에 로고와 외부 링크, 오른쪽에 창 버튼(§7, §9 2026-12-18).
-- 홈 안의 섹션 이동은 `SectionBeads.tsx`(lg 이상), 블로그와 글 링크는 `MenuPanel.tsx`가 맡는다. 비즈가 없는 화면에서는 창에 섹션 메뉴가 함께 보인다. 홈 밖에서는 `/#id`로 이동한다.
+- 홈 안의 섹션 이동은 `SectionBeads.tsx`(lg 이상), 블로그와 글 링크는 `MenuPanel.tsx`가 맡는다. 창에는 홈 섹션 메뉴를 두지 않는다.
 - 홈의 섹션을 더하거나 순서를 바꾸면 `SectionBeads.tsx`의 `SECTION_IDS`도 고친다. 글과 분류 링크는 `NavLink`라 현재 페이지에 `aria-current`가 붙는다.
 
 ### 글 목록, 글 상세 (`src/pages/blog/`)
 
 - 글 상세는 본문 칸 너비에, 글 목록은 그보다 조금 넓은 목록 칸 너비에 맞춰 가운데에 둔다(§3.3 "페이지의 틀", `BlogLayout.tsx`).
-- 글 목록은 선으로 나눈 행(`PostList.tsx`)이고 제목 아래에 분류 탭(`CategoryTabs.tsx`)이 있다(§7 글 목록 행, 분류 탭). 카드는 홈의 대표 글(`src/pages/main/Posts/PostCard.tsx`)에만 쓴다.
+- 글 목록 화면은 머리말(`CategoryPage.tsx`), 분류 탭(`CategoryTabs.tsx`), 선으로 나눈 행(`PostList.tsx`, `PostListItem.tsx`) 순서다(§7 글 목록 머리말, 분류 탭, 글 목록 행). 행의 썸네일은 있는 글에만 그리고, 날짜는 브라우저에서 며칠 전인지로 바꾼다(`src/hooks/useToday.ts`). 카드는 홈의 대표 글(`src/pages/main/Posts/PostCard.tsx`)에만 쓴다.
 - 본문 스타일은 `App.css`의 `.post-body` 아래 요소 선택자로만 바꾼다. md가 만든 HTML에는 클래스를 붙일 수 없다(§9 2026-11-23).
 - 분류에 글이 없으면 목록 대신 `MESSAGE.POSTS_EMPTY`를 보인다(`CategoryPage.tsx`). 글이 없는 분류는 탭에도 보이지 않는다.
 - 글 제목이 h1이다. 화면 안 다른 제목은 h2부터 쓴다.

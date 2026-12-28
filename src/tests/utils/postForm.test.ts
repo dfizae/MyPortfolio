@@ -4,7 +4,7 @@ import { parsePostForm } from '../../utils/postForm'
 
 const VALID = { title: ' TURN 서버 ', slug: 'turn-server', date: '2026-12-17', category: 'retrospect', summary: '요약', body: '  들여쓴 본문\n' }
 
-function form(overrides: Record<string, string> = {}) {
+function form(overrides: Record<string, string | File> = {}) {
   const data = new FormData()
   for (const [name, value] of Object.entries({ ...VALID, ...overrides })) data.set(name, value)
   return data
@@ -12,15 +12,28 @@ function form(overrides: Record<string, string> = {}) {
 
 describe('parsePostForm', () => {
   it('앞뒤 공백을 떼고 본문은 그대로 둔다. 공개를 고르지 않으면 초안이다', () => {
-    const { values, errors } = parsePostForm(form())
+    const { values, file, errors } = parsePostForm(form())
     expect(errors).toEqual({})
-    expect(values).toEqual({ ...VALID, title: 'TURN 서버', pinned: false, draft: true })
+    expect(values).toEqual({ ...VALID, title: 'TURN 서버', pinned: false, draft: true, thumbnail: null })
+    expect(file).toBeNull()
   })
 
   it('공개와 대표 글을 고르면 값에 담는다', () => {
     const { values } = parsePostForm(form({ published: 'on', pinned: 'on' }))
     expect(values.draft).toBe(false)
     expect(values.pinned).toBe(true)
+  })
+
+  it('그대로 둘 썸네일의 파일 이름과 새로 고른 그림을 따로 돌려준다. 고르지 않은 빈 파일은 없는 것으로 본다', () => {
+    const picked = new File(['그림'], 'photo.png', { type: 'image/png' })
+
+    const kept = parsePostForm(form({ thumbnail: 'abc-123.webp', thumbnailFile: new File([], '') }))
+    expect(kept.values.thumbnail).toBe('abc-123.webp')
+    expect(kept.file).toBeNull()
+
+    const replaced = parsePostForm(form({ thumbnail: '', thumbnailFile: picked }))
+    expect(replaced.values.thumbnail).toBeNull()
+    expect(replaced.file?.name).toBe('photo.png')
   })
 
   it.each(['Turn-Server', 'turn_server', '-turn', 'turn--server', '글'])('주소 규칙에 맞지 않는 %s는 안내한다', (slug) => {

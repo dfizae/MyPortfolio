@@ -7,12 +7,10 @@ import { MESSAGE } from '../../constants/Text'
 
 const ITEM_CLASS = 'block rounded-lg px-3 py-2 transition-colors duration-200 hover:bg-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand aria-[current=page]:bg-ink/5'
 
-type MenuPanelProps = { menus: readonly string[]; anchorPrefix: string; blog: BlogMenu }
-
 // 작은 제목과 링크 목록 한 묶음.
-function Group({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
+function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className={className}>
+    <section>
       <h3 className="px-3 pb-1 text-sm text-ink-muted">{title}</h3>
       <ul>{children}</ul>
     </section>
@@ -20,11 +18,10 @@ function Group({ title, className, children }: { title: string; className?: stri
 }
 
 // 헤더 오른쪽 버튼으로 여닫는 창 (DESIGN.md §7 여닫는 창): 대표 글, 최근 글, 글 분류, 맨 아래 블로그 가기.
-// 섹션 비즈가 없는 화면(글 페이지, lg 미만)에서는 홈 섹션 메뉴도 맨 위에 보인다.
-export default function MenuPanel({ menus, anchorPrefix, blog }: MenuPanelProps) {
+// 홈 섹션으로 가는 메뉴는 두지 않는다. 홈 안 이동은 SectionBeads가 맡는다.
+export default function MenuPanel({ blog }: { blog: BlogMenu }) {
   const [isOpen, setIsOpen] = useState(false)
   const close = () => setIsOpen(false)
-  const isHome = anchorPrefix === ''
   const postGroups = [
     { title: MESSAGE.POSTS_PINNED_TITLE, posts: blog.pinned },
     { title: MESSAGE.POSTS_RECENT_TITLE, posts: blog.recent },
@@ -41,16 +38,6 @@ export default function MenuPanel({ menus, anchorPrefix, blog }: MenuPanelProps)
       <SheetContent closeLabel={MESSAGE.MENU_CLOSE}>
         <SheetTitle className="sr-only">{MESSAGE.NAV_LABEL}</SheetTitle>
         <nav aria-label={MESSAGE.NAV_LABEL} className="flex flex-1 flex-col gap-6">
-          <Group title={MESSAGE.NAV_SECTIONS} className={isHome ? 'lg:hidden' : undefined}>
-            {menus.map((menu) => (
-              <li key={menu}>
-                <Link to={`${anchorPrefix}#${menu.toLowerCase()}`} onClick={close} className={ITEM_CLASS}>
-                  {menu}
-                </Link>
-              </li>
-            ))}
-          </Group>
-
           {postGroups.map(({ title, posts }) => (
             <Group key={title} title={title}>
               {posts.map(({ slug, title: postTitle }) => (

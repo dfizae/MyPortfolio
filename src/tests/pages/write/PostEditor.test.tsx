@@ -1,13 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRoutesStub, Link } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { getThumbnailUrl } from '../../../constants/Posts'
 import { MESSAGE } from '../../../constants/Text'
 import PostEditor from '../../../pages/write/PostEditor'
 import type { PostErrors, PostValues } from '../../../utils/postForm'
 
 const POST: PostValues = {
-  title: '제목', slug: 'turn-server', date: '2026-12-17', category: 'retrospect', summary: '요약', body: '## 본문', pinned: false, draft: true,
+  title: '제목', slug: 'turn-server', date: '2026-12-17', category: 'retrospect', summary: '요약', body: '## 본문', pinned: false, draft: true, thumbnail: null,
 }
 
 // 폼이 보내는 값을 받아 두는 라우트 안에서 그린다.
@@ -62,13 +63,15 @@ describe('글쓰기 폼', () => {
   })
 
   describe('나가기 확인', () => {
-    function setupWithLink() {
+    afterEach(() => vi.unstubAllGlobals())
+
+    function setupWithLink(post: PostValues = POST) {
       const Stub = createRoutesStub([
         {
           path: '/write/:id',
           Component: () => (
             <>
-              <PostEditor post={POST} isNew={false} errors={{}} />
+              <PostEditor post={post} isNew={false} errors={{}} />
               <Link to="/blog">밖으로</Link>
             </>
           ),
@@ -98,6 +101,34 @@ describe('글쓰기 폼', () => {
       await user.click(screen.getByRole('link', { name: '밖으로' }))
       await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_LEAVE }))
       expect(await screen.findByText('블로그 화면')).toBeInTheDocument()
+    })
+
+    it('저장된 썸네일을 지우면 미리보기가 사라지고, 저장하지 않고 나갈 때 묻는다', async () => {
+      const user = setupWithLink({ ...POST, thumbnail: 'abc-123.webp' })
+      const remove = await screen.findByRole('button', { name: MESSAGE.WRITE_THUMBNAIL_REMOVE })
+      expect(document.querySelector(`img[src="${getThumbnailUrl('abc-123.webp')}"]`)).not.toBeNull()
+
+      await user.click(remove)
+      expect(document.querySelector('img')).toBeNull()
+      expect(screen.queryByRole('button', { name: MESSAGE.WRITE_THUMBNAIL_REMOVE })).toBeNull()
+      expect(screen.getByLabelText(MESSAGE.WRITE_FIELD_THUMBNAIL)).toHaveFocus()
+
+      await user.click(screen.getByRole('link', { name: '밖으로' }))
+      expect(screen.getByRole('alertdialog', { name: MESSAGE.WRITE_LEAVE_TITLE })).toBeInTheDocument()
+    })
+
+    it('새 그림을 고르면 미리보기가 보이고, 저장하지 않고 나갈 때 묻는다', async () => {
+      // Given: jsdom에는 미리보기 주소를 만드는 기능이 없다
+      vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:picked', revokeObjectURL: () => {} }))
+      const user = setupWithLink()
+
+      // When
+      await user.upload(await screen.findByLabelText(MESSAGE.WRITE_FIELD_THUMBNAIL), new File(['그림'], 'photo.png', { type: 'image/png' }))
+
+      // Then
+      expect(document.querySelector('img[src="blob:picked"]')).not.toBeNull()
+      await user.click(screen.getByRole('link', { name: '밖으로' }))
+      expect(screen.getByRole('alertdialog', { name: MESSAGE.WRITE_LEAVE_TITLE })).toBeInTheDocument()
     })
   })
 })

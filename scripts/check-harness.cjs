@@ -150,6 +150,10 @@ if (!fs.existsSync("AGENTS.md")) log("  -- AGENTS.md 없음");
 else if (!/^@AGENTS\.md\s*$/m.test(fs.readFileSync("CLAUDE.md", "utf8"))) fail("  FAIL: CLAUDE.md 에 @AGENTS.md 줄이 없다");
 else log("  OK");
 
+// 로컬에만 두는 문서. 저장소에 없어 CI의 깨끗한 체크아웃에는 없다. 없으면 이 문서를 읽는 항목만 건너뛴다.
+// docs/ 에는 저장소에 올리는 파일이 하나도 없어, 깨끗한 체크아웃에는 폴더째 없다.
+const LOCAL_ONLY_DOCS = ["docs/", "docs/DESIGN.md", "docs/harness.md"];
+
 section("하네스 문서가 가리키는 경로가 있는지");
 {
   // 백틱 안의 저장소 경로만 본다. <slug> 같은 자리표시자, 글롭, 생성 파일(+types)은 건너뛴다.
@@ -164,6 +168,7 @@ section("하네스 문서가 가리키는 경로가 있는지");
       const p = m[1].trim();
       if (!PATH.test(p) || p.includes("+types")) continue;
       count++;
+      if (LOCAL_ONLY_DOCS.includes(p)) continue;
       if (!fs.existsSync(p.replace(/\/$/, ""))) missing.push(`${doc}: ${p}`);
     }
   }
@@ -182,7 +187,8 @@ section("DESIGN.md §9 항목 수와 형식");
   const file = "docs/DESIGN.md";
   const text = fs.existsSync(file) ? fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") : "";
   const start = text.search(/^## 9\. /m);
-  if (start === -1) fail(`  FAIL: ${file} 에 "## 9. " 절이 없다`);
+  if (!fs.existsSync(file)) log(`  -- ${file} 없음 (로컬에만 두는 문서라 건너뜀)`);
+  else if (start === -1) fail(`  FAIL: ${file} 에 "## 9. " 절이 없다`);
   else {
     const rest = text.slice(start + 1);
     const end = rest.search(/^## /m);

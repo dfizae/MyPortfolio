@@ -19,7 +19,7 @@ type AppProps = { pinnedPosts: PostSummary[]; recentPosts: PostSummary[] };
 
 // 홈 한 페이지: 헤더 아래에 Title, Profile, Posts, Skills, Projects, Contact 순서로 섹션을 쌓는다.
 // Skills 섹션은 2026-12-01 Profile로 합쳤다가 2026-12-13에 다시 꺼냈다. 자리는 글 섹션 다음이다 (DESIGN.md §9 2026-11-23, 2026-12-13).
-// 섹션 id는 오른쪽 섹션 비즈와 여닫는 창 메뉴의 앵커다. 위에 고정된 헤더에 가리지 않도록 헤더 높이만큼 scroll-mt를 둔다.
+// 섹션 id는 오른쪽 섹션 비즈의 앵커다. 위에 고정된 헤더에 가리지 않도록 헤더 높이만큼 scroll-mt를 둔다.
 function App({ pinnedPosts, recentPosts }: AppProps) {
   // 첫 화면에서 아래로 스크롤하면 Profile까지 한 번에 내려간다
   useSmoothScroll('profile');
@@ -27,7 +27,7 @@ function App({ pinnedPosts, recentPosts }: AppProps) {
 
   return (
     <>
-      <Gnb menus={MESSAGE.MENUS} blog={blog} />
+      <Gnb blog={blog} />
       <SectionBeads menus={MESSAGE.MENUS} />
 
       {/* 본문으로 건너뛰는 링크의 도착점. tabIndex로 포커스를 받는다 (DESIGN.md §7) */}

@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Outlet, createRoutesStub } from 'react-router'
 import CategoryPage from '../../../pages/blog/CategoryPage'
-import type { PostSummary } from '../../../constants/Posts'
+import { getThumbnailUrl, type PostSummary } from '../../../constants/Posts'
 import { MESSAGE } from '../../../constants/Text'
 import { MAIN_ID } from '../../../constants/Anchor'
 
@@ -13,6 +13,7 @@ const post = (slug: string, overrides: Partial<PostSummary> = {}): PostSummary =
   category: 'retrospect',
   summary: `${slug} 요약`,
   pinned: false,
+  thumbnail: null,
   ...overrides,
 })
 
@@ -35,12 +36,14 @@ function renderPage(posts: PostSummary[], { path = '/blog', navCategoryIds = [] 
 }
 
 describe('글 목록 화면 (전체 목록 /blog)', () => {
-  it('글이 없으면 제목과 안내 문구를 보여 준다', async () => {
+  it('글이 없으면 머리말(라벨, 제목, 설명)과 안내 문구를 보여 준다', async () => {
     // Given, When
     renderPage([])
 
     // Then
-    expect(await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_TITLE })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_HEADING })).toBeInTheDocument()
+    expect(screen.getByText(MESSAGE.BLOG_LABEL)).toBeInTheDocument()
+    expect(screen.getByText(MESSAGE.BLOG_DESCRIPTION)).toBeInTheDocument()
     expect(screen.getByText(MESSAGE.POSTS_EMPTY)).toBeInTheDocument()
   })
 
@@ -73,7 +76,7 @@ describe('글 목록 화면 (전체 목록 /blog)', () => {
     renderPage([])
 
     // Then
-    await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_TITLE })
+    await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_HEADING })
     expect(screen.queryByRole('navigation', { name: MESSAGE.NAV_CATEGORIES })).toBeNull()
   })
 
@@ -90,14 +93,46 @@ describe('글 목록 화면 (전체 목록 /blog)', () => {
     expect(tabs.queryByRole('link', { name: MESSAGE.POST_CATEGORY_ALGORITHM })).toBeNull()
   })
 
-  it('분류 목록(/study)에서는 제목은 블로그 그대로이고 그 분류의 탭이 지금 위치로 표시된다', async () => {
+  it('분류 목록(/study)에서도 머리말의 제목은 같고 그 분류의 탭이 지금 위치로 표시된다', async () => {
     // Given, When
     renderPage([post('ai-screens', { category: 'study' })], { path: '/study', navCategoryIds: ['study'] })
 
     // Then
-    expect(await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_TITLE })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_HEADING })).toBeInTheDocument()
     const tabs = within(screen.getByRole('navigation', { name: MESSAGE.NAV_CATEGORIES }))
     expect(tabs.getByRole('link', { name: MESSAGE.POST_CATEGORY_STUDY })).toHaveAttribute('aria-current', 'page')
     expect(tabs.getByRole('link', { name: MESSAGE.BLOG_TAB_ALL })).not.toHaveAttribute('aria-current')
+  })
+
+  describe('글 목록 행', () => {
+    afterEach(() => vi.useRealTimers())
+
+    it('썸네일이 있는 글에만 그림을 그리고, 그림은 링크의 이름에 섞이지 않는다', async () => {
+      // Given, When
+      renderPage([post('turn-server', { thumbnail: 'abc-123.webp' }), post('ai-screens')])
+
+      // Then
+      const withThumbnail = await screen.findByRole('link', { name: /turn-server 제목/ })
+      const image = withThumbnail.querySelector('img')
+      expect(image).toHaveAttribute('src', getThumbnailUrl('abc-123.webp'))
+      expect(image).toHaveAttribute('alt', '')
+      expect(screen.getByRole('link', { name: /ai-screens 제목/ }).querySelector('img')).toBeNull()
+    })
+
+    it('쓴 지 일주일이 안 된 글은 며칠 전인지로, 그 뒤의 글은 날짜 그대로 보여 준다', async () => {
+      // Given: 한국 시간 2026-12-28
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(new Date('2026-12-28T03:00:00Z'))
+
+      // When
+      renderPage([post('today', { date: '2026-12-28' }), post('recent', { date: '2026-12-25' }), post('old', { date: '2026-12-21' })])
+
+      // Then
+      const dateOf = (name: RegExp) => within(screen.getByRole('link', { name })).getByRole('time')
+      expect(within(await screen.findByRole('link', { name: /today 제목/ })).getByRole('time')).toHaveTextContent(MESSAGE.POST_DATE_TODAY)
+      expect(dateOf(/recent 제목/)).toHaveTextContent(`3${MESSAGE.POST_DATE_DAYS_AGO}`)
+      expect(dateOf(/recent 제목/)).toHaveAttribute('datetime', '2026-12-25')
+      expect(dateOf(/old 제목/)).toHaveTextContent('2026-12-21')
+    })
   })
 })

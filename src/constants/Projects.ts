@@ -71,7 +71,7 @@ export const mainProjects: Project[] = [
       { problem: "서버에 없는 값을 요구하는 코드가 머지되면 배포가 실패하는 문제", solution: "배포 전 값 점검, 실패 시 자동 되돌리기 추가" },
     ],
     skill: ['React Native', 'TypeScript', 'Expo SDK 58', 'NativeWind', 'TanStack Query', 'Kakao Map', 'WebSocket', 'Docker', 'Jenkins'],
-    links: { github: 'https://github.com/SSAFY-A109/Yeogirok' }
+    links: { github: 'https://github.com/SSAFY-A109/Yeogirok', figma: 'https://www.figma.com/design/t6whqCoBlVvwqBs8aCCuvG/%EC%9E%90%EC%9C%A8-A109?node-id=414-485' }
   },
   {
     name: 'KeyFin',

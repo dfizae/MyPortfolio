@@ -13,7 +13,7 @@ test.describe('글 목록', () => {
 
     // Then
     expect(response?.status()).toBe(200)
-    await expect(page.getByRole('heading', { level: 1, name: MESSAGE.BLOG_TITLE })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: MESSAGE.BLOG_HEADING })).toBeVisible()
     await expectNoHorizontalOverflow(page)
     expect(errors).toEqual([])
   })

@@ -12,6 +12,7 @@ const post = (slug: string, overrides: Partial<PostSummary> = {}): PostSummary =
   category: 'retrospect',
   summary: `${slug} 요약`,
   pinned: false,
+  thumbnail: null,
   ...overrides,
 })
 
