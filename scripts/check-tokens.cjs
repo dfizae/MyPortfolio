@@ -4,6 +4,8 @@
 //   node scripts/check-tokens.cjs              src/의 .ts·.tsx 전체 + DESIGN.md ↔ @theme + 허용 목록 정리 여부
 //   node scripts/check-tokens.cjs <파일...>    지정한 파일만 (편집 직후 훅이 쓴다)
 //
+// docs/DESIGN.md는 로컬에만 두는 문서다(2026-12-28). 파일이 없는 곳(CI)에서는 DESIGN.md ↔ @theme 비교만 건너뛰고 그 사실을 출력한다.
+//
 // 통과하면 한 줄만, 실패하면 위반만 출력한다(에이전트 토큰 절약).
 // 테스트(src/tests/**)는 디자인 결정을 단언하느라 클래스 문자열을 담고 있어 검사하지 않는다(DESIGN.md §10).
 const fs = require("fs");
@@ -72,7 +74,9 @@ if (failures.length) {
   console.log(`\n토큰 검사 실패: ${failures.length}건`);
   process.exit(1);
 }
-console.log(fileArgs.length ? "토큰 검사 통과" : "토큰 검사 통과 (src 코드, DESIGN.md ↔ @theme, 허용 목록)");
+if (fileArgs.length) console.log("토큰 검사 통과");
+else if (fs.existsSync(DESIGN)) console.log("토큰 검사 통과 (src 코드, DESIGN.md ↔ @theme, 허용 목록)");
+else console.log(`토큰 검사 통과 (src 코드, 허용 목록. ${DESIGN}가 없어 @theme 비교는 건너뜀)`);
 
 // ---------- 코드의 클래스 문자열 ----------
 function scanFile(rel) {
@@ -114,6 +118,7 @@ function scanFile(rel) {
 // @theme의 모든 토큰은 DESIGN.md에 이름이 있어야 하고, 이름이 적힌 줄 가운데 하나에 같은 값이 있어야 한다.
 // DESIGN.md가 단일 소스라서 값을 바꾸는 순서는 DESIGN.md → @theme 이다.
 function checkTheme() {
+  if (!fs.existsSync(DESIGN)) return;
   const css = fs.readFileSync(THEME_CSS, "utf8");
   const block = css.match(/@theme\s*\{([\s\S]*?)\}/);
   if (!block) {

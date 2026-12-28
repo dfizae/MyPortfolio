@@ -3,7 +3,7 @@
 Vite 7 + React Router 8(프레임워크 모드, `ssr: true`. 홈만 빌드 때 HTML을 미리 만들고 글 목록과 글 상세는 요청 때 서버에서 렌더링) + React 19 + TypeScript + Tailwind v4 로 만든 원페이지 스크롤 포트폴리오.
 framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · lottie-react(섹션 아이콘) · lucide-react(화면 아이콘) · @formspree/react(Contact 폼) · shadcn/ui(여닫는 창, 토스트, 글쓰기 화면) · Supabase(글 DB, 로그인) · @vercel/analytics(방문 통계, Vercel에서 빌드한 번들에만 들어간다). Vercel 배포.
 
-하네스 지침(규칙·스킬 적용, 시작 전에 물을 것, 완료 보고)은 `AGENTS.md`에 있고 아래 줄로 함께 불러온다. 사람용 구성 설명은 `docs/harness.md`.
+하네스 지침(규칙·스킬 적용, 시작 전에 물을 것, 완료 보고)은 `AGENTS.md`에 있고 아래 줄로 함께 불러온다. 사람용 구성 설명은 `docs/harness.md`(로컬에만 두는 파일이라 저장소에는 없다, 2026-12-28).
 
 @AGENTS.md
 
@@ -16,7 +16,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client` 정적 파일, `build/server` 서버 번들) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run` · `pnpm run e2e`(Playwright, `pnpm run build` 뒤에)
 - 무엇을 바꿨을 때 어떤 검증을 돌리는지는 `AGENTS.md` "완료와 보고" 한 곳에 있다.
 - 글꼴: `pnpm run fonts:build`(사이트 문구의 글자만 담은 글꼴 파일 `src/assets/fonts`와 선언 `src/styles/fonts.css`를 다시 만든다). `src/constants`의 문구를 바꾼 뒤에 돌린다. 글자가 그대로면 결과도 그대로다.
-- 하네스: `pnpm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`) · `pnpm run design:check`(빌드된 페이지의 디자인 안티패턴, `pnpm run build` 뒤에) · `pnpm run harness:check` · `pnpm run harness:sync`
+- 하네스: `pnpm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`. DESIGN.md가 없는 CI에서는 이 비교와 `harness:check`의 §9 검사를 건너뛴다) · `pnpm run design:check`(빌드된 페이지의 디자인 안티패턴, `pnpm run build` 뒤에) · `pnpm run harness:check` · `pnpm run harness:sync`
 - 로컬 `pnpm run preview`는 서버 렌더링까지 돌린다(`/blog`, `/posts/x`를 요청 때 렌더링해 응답한다). 홈(`/`)도 미리 만든 파일 대신 요청 때 렌더링해 응답한다. Vercel에서는 홈이 미리 만든 파일로 나가고 `/blog`는 함수가 렌더링한다 (2026-12-15 미리보기 배포의 `x-vercel-cache`로 확인: `/` HIT, `/blog` MISS).
 
 ## 구조
@@ -40,6 +40,8 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `scripts/` — 토큰·디자인·하네스 검사(`check-tokens.cjs`, `token-allowlist.json`, `check-design.cjs`, `design-baseline.json`, `check-harness.cjs`, `sync-harness.cjs`, `hooks/post-edit-check.cjs`)와 글꼴 생성(`build-fonts.cjs`)
 
 ## 디자인 규칙 — 상세·단일 소스는 `docs/DESIGN.md`
+
+`docs/DESIGN.md`는 로컬에만 두는 파일이라 저장소에는 없다 (2026-12-28 사용자 결정). 파일을 읽을 수 없으면 값을 추측하지 말고 그 사실을 보고한다.
 
 - 색 · 글자 크기 · 간격 · 라디우스 · 모션 값은 `@theme` 토큰만 사용. Tailwind 기본 팔레트(`slate-*` `indigo-*` `gray-*` 등), 임의 hex, 임의 px 금지.
 - 새 값이 필요하면 **DESIGN.md에 먼저 추가 → `@theme` → 컴포넌트**. 순서를 거꾸로 하지 않는다.
