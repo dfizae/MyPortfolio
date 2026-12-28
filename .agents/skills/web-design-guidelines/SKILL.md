@@ -58,7 +58,7 @@ DESIGN.md와 겹칠 때는 이렇게 한다.
 
 ## 원문 갱신
 
-- 출처: https://github.com/vercel-labs/web-interface-guidelines 의 `command.md`, 커밋 `4ecfb9fb8d1d3b7009674869b3aaee2f904042e1`(2026-10-05), MIT 라이선스(`.agents/skills/web-design-guidelines/references/LICENSE`)
+- 출처: https://github.com/vercel-labs/web-interface-guidelines 의 `command.md`, 커밋 `4ecfb9fb8d1d3b7009674869b3aaee2f904042e1`, MIT 라이선스(`.agents/skills/web-design-guidelines/references/LICENSE`)
 - SHA-256: `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`
 - 갱신할 때는 새 커밋의 `command.md`를 받아 바뀐 내용을 읽은 뒤 교체한다. 위 표가 여전히 맞는지 확인하고, 이 절과 `skills-lock.json`의 커밋과 해시를 함께 고친다.
 - 원문 파일은 고치지 않는다. 프로젝트에 맞춘 내용은 이 파일에만 쓴다.
