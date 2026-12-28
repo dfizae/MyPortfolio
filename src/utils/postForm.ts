@@ -34,8 +34,17 @@ export function parsePostForm(form: FormData): { values: PostValues; file: File 
   const errors: PostErrors = {}
   if (!values.title) errors.title = MESSAGE.WRITE_ERROR_REQUIRED
   if (!values.summary) errors.summary = MESSAGE.WRITE_ERROR_REQUIRED
-  if (!SLUG.test(values.slug)) errors.slug = MESSAGE.WRITE_ERROR_SLUG
+  // 주소는 비워도 된다. 비우면 저장할 때 글의 날짜로 채운다(pickDateSlug, DESIGN.md §9 2026-12-17).
+  if (values.slug && !SLUG.test(values.slug)) errors.slug = MESSAGE.WRITE_ERROR_SLUG
   if (!DATE.test(values.date)) errors.date = MESSAGE.WRITE_ERROR_REQUIRED
   if (!POST_CATEGORY_IDS.includes(values.category)) errors.category = MESSAGE.WRITE_ERROR_REQUIRED
   return { values, file, errors }
+}
+
+// 비워 둔 주소를 대신할 주소를 고른다. 글의 날짜를 쓰고, 이미 있는 주소면 뒤에 -2, -3을 차례로 붙인다.
+export function pickDateSlug(date: string, taken: readonly string[]): string {
+  if (!taken.includes(date)) return date
+  let count = 2
+  while (taken.includes(`${date}-${count}`)) count += 1
+  return `${date}-${count}`
 }

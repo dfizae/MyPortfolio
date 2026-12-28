@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MESSAGE } from '../../constants/Text'
-import { parsePostForm } from '../../utils/postForm'
+import { parsePostForm, pickDateSlug } from '../../utils/postForm'
 
 const VALID = { title: ' TURN 서버 ', slug: 'turn-server', date: '2026-12-17', category: 'retrospect', summary: '요약', body: '  들여쓴 본문\n' }
 
@@ -40,8 +40,25 @@ describe('parsePostForm', () => {
     expect(parsePostForm(form({ slug })).errors).toEqual({ slug: MESSAGE.WRITE_ERROR_SLUG })
   })
 
+  it('주소는 비워도 된다. 비운 주소는 저장할 때 날짜로 채운다', () => {
+    const { values, errors } = parsePostForm(form({ slug: ' ' }))
+    expect(errors).toEqual({})
+    expect(values.slug).toBe('')
+  })
+
   it('비운 칸과 모르는 분류를 칸마다 알린다', () => {
     const { errors } = parsePostForm(form({ title: ' ', summary: '', date: '', category: 'diary' }))
     expect(Object.keys(errors).sort()).toEqual(['category', 'date', 'summary', 'title'])
+  })
+})
+
+describe('pickDateSlug', () => {
+  it.each([
+    { taken: [], expected: '2026-12-28' },
+    { taken: ['2026-12-28'], expected: '2026-12-28-2' },
+    { taken: ['2026-12-28', '2026-12-28-2', '2026-12-28-retro'], expected: '2026-12-28-3' },
+    { taken: ['2026-12-28-2'], expected: '2026-12-28' },
+  ])('이미 있는 주소가 $taken이면 $expected를 고른다', ({ taken, expected }) => {
+    expect(pickDateSlug('2026-12-28', taken)).toBe(expected)
   })
 })

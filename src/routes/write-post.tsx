@@ -2,7 +2,7 @@ import { data, redirect } from 'react-router'
 import { toast } from 'sonner'
 import type { Route } from './+types/write-post'
 import { MESSAGE } from '../constants/Text'
-import { parsePostForm, type PostErrors, type PostValues } from '../utils/postForm'
+import { parsePostForm, pickDateSlug, type PostErrors, type PostValues } from '../utils/postForm'
 import { getToday } from '../utils/relativeDate'
 import { supabase } from '../utils/supabase.client'
 import { removeThumbnail, uploadThumbnail } from '../utils/thumbnail.client'
@@ -19,6 +19,15 @@ const TOAST = { id: 'write-post' }
 // 새 글의 처음 값. 날짜는 한국 시간의 오늘이다.
 function emptyPost(): PostValues {
   return { title: '', slug: '', date: getToday(), category: 'study', summary: '', body: '', pinned: false, draft: true, thumbnail: null }
+}
+
+// 비워 둔 주소를 대신할 날짜 주소를 정한다. 그 날짜로 시작하는 주소를 읽어 겹치지 않는 것을 고른다.
+// 고치는 글 자신의 주소는 견주지 않는다. 견주면 날짜 주소를 쓰던 글이 저장할 때마다 다른 주소로 바뀐다.
+async function findDateSlug(date: string, ownId: string | null): Promise<string> {
+  const sameDay = supabase.from('posts').select('slug').like('slug', `${date}%`)
+  const { data: posts, error } = await (ownId === null ? sameDay : sameDay.neq('id', ownId))
+  if (error) throw error
+  return pickDateSlug(date, posts.map((post) => post.slug))
 }
 
 // 글 쓰기와 고치기(/write/new, /write/:id).
@@ -48,6 +57,19 @@ export async function clientAction({ params, request }: Route.ClientActionArgs):
 
   const { values: typed, file, errors } = parsePostForm(form)
   if (Object.keys(errors).length > 0) return { errors }
+  const isNew = params.id === NEW
+
+  // 주소를 비워 두면 글의 날짜로 채운다 (DESIGN.md §9 2026-12-17). 그림을 올리기 전에 정해, 여기서 막히면 올린 그림이 남지 않게 한다.
+  let slug = typed.slug
+  if (!slug) {
+    try {
+      slug = await findDateSlug(typed.date, isNew ? null : params.id)
+    } catch (error) {
+      console.error('날짜 주소를 정하지 못했다', error)
+      toast.error(MESSAGE.WRITE_SAVE_FAILED, TOAST)
+      return { errors: {} }
+    }
+  }
 
   // 새로 고른 그림은 글보다 먼저 올린다. 올린 파일 이름이 글의 썸네일이 된다.
   let uploaded: string | null = null
@@ -59,9 +81,8 @@ export async function clientAction({ params, request }: Route.ClientActionArgs):
       return { errors: { thumbnailFile: MESSAGE.WRITE_ERROR_THUMBNAIL } }
     }
   }
-  const values = uploaded ? { ...typed, thumbnail: uploaded } : typed
+  const values = { ...typed, slug, thumbnail: uploaded ?? typed.thumbnail }
 
-  const isNew = params.id === NEW
   const query = isNew ? supabase.from('posts').insert(values) : supabase.from('posts').update(values).eq('id', params.id)
   const { data: saved, error } = await query.select('id').single()
   if (error) {
