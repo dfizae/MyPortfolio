@@ -20,6 +20,7 @@ const post = (overrides: Partial<PostSummary> = {}): PostSummary => ({
   category: 'retrospect',
   summary: '요약',
   pinned: false,
+  thumbnail: null,
   ...overrides,
 })
 
@@ -32,10 +33,11 @@ afterEach(() => {
 })
 
 describe('posts.server', () => {
-  it('공개한 글만 최근 날짜 순으로 달라고 한다', async () => {
-    respond([post()])
+  it('공개한 글만 최근 날짜 순으로, 썸네일까지 달라고 한다', async () => {
+    respond([post({ thumbnail: 'abc-123.webp' })])
 
-    expect(await getPostSummaries()).toEqual([post()])
+    expect(await getPostSummaries()).toEqual([post({ thumbnail: 'abc-123.webp' })])
+    expect(requestedUrl().searchParams.get('select')?.split(/,\s*/)).toContain('thumbnail')
     const { pathname, searchParams } = requestedUrl()
     expect(pathname).toBe('/rest/v1/posts')
     expect(searchParams.get('draft')).toBe('eq.false')

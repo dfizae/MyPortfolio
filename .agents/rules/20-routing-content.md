@@ -43,5 +43,6 @@ paths:
 - 테이블이나 권한 규칙을 바꾸면 `supabase/migrations/`에 SQL 파일을 더하고 DB에 적용한다. 이미 적용한 파일은 고치지 않는다. 적용하기 전에 확인을 요청한다.
 - 누가 무엇을 할 수 있는지는 DB의 권한 규칙(RLS)이 정한다. 화면에서 버튼을 감추는 것을 막는 방법으로 치지 않는다. 새 테이블에는 RLS를 켜고 방문자, 로그인한 다른 사람, 주인 세 경우를 시험한다.
 - `posts`의 칸을 바꾸면 `src/types/database.ts`, `src/utils/posts.server.ts`, `src/utils/postForm.ts`, `src/constants/Posts.ts`의 타입과 각 테스트를 함께 고친다.
+- 글의 썸네일 그림은 Supabase Storage의 공개 버킷 `post-images`에 쌓이고 `posts.thumbnail`에는 파일 이름만 둔다. 올리기와 지우기는 주인만 한다(`storage.objects`의 권한 규칙). 더 쓰지 않는 그림은 `src/routes/write-post.tsx`가 지운다: 글을 지울 때 그 글의 그림, 썸네일을 바꾸거나 뺀 글을 저장할 때 앞의 그림, 글 저장에 실패했을 때 방금 올린 그림. 그림을 쓰는 곳을 더하면 지우는 조건도 함께 고친다.
 - 분류를 더하면 `src/constants/Posts.ts`의 `POST_CATEGORIES`, DB의 `posts_category_check`, `Text.ts`의 분류 문구, DESIGN.md §6의 분류 메뉴 규칙을 함께 본다.
 - 글 HTML은 `posts`의 md로만 만든다. md 안의 HTML 태그는 버린다. 다른 곳에서 받은 텍스트를 HTML로 넣지 않는다(규칙 50).

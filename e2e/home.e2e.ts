@@ -41,7 +41,7 @@ test.describe('홈', () => {
 
     // Then
     await expect(page).toHaveURL('/blog')
-    await expect(page.getByRole('heading', { level: 1, name: MESSAGE.BLOG_TITLE })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: MESSAGE.BLOG_HEADING })).toBeVisible()
   })
 
   test('Tab을 처음 누르면 건너뛰는 링크가 나타나고, 누르면 포커스가 본문으로 간다', async ({ page }) => {

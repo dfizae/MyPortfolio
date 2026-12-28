@@ -20,7 +20,7 @@ const supabase = createClient<Database>(SUPABASE.URL, SUPABASE.PUBLISHABLE_KEY, 
   global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }) },
 })
 
-const SUMMARY_COLUMNS = 'slug, title, date, category, summary, pinned'
+const SUMMARY_COLUMNS = 'slug, title, date, category, summary, pinned, thumbnail'
 
 // DB가 분류를 세 값으로 제한하므로(posts_category_check) 타입만 좁힌다.
 function toSummary(row: Omit<PostSummary, 'category'> & { category: string }): PostSummary {

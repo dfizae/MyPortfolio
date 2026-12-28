@@ -1,3 +1,4 @@
+import { SUPABASE } from './Supabase'
 import { MESSAGE } from './Text'
 
 // 글 분류. id는 DB posts.category 값, path는 분류별 목록 주소, label은 페이지 제목,
@@ -20,6 +21,13 @@ export function getCategory(id: PostCategory) {
   return POST_CATEGORIES.find((c) => c.id === id) ?? POST_CATEGORIES[0]
 }
 
+// 글 썸네일을 두는 Supabase Storage의 공개 버킷. 올리기와 지우기는 주인만 한다(supabase/migrations).
+export const POST_IMAGE_BUCKET = 'post-images'
+
+export function getThumbnailUrl(fileName: string) {
+  return `${SUPABASE.URL}/storage/v1/object/public/${POST_IMAGE_BUCKET}/${fileName}`
+}
+
 // 홈의 글 섹션: 대표 글(pinned: true)은 최근 날짜 순으로 3편까지, 그 아래 최근 글은 대표 글을 뺀 5편까지.
 export const PINNED_POST_COUNT = 3
 export const RECENT_POST_COUNT = 5
@@ -32,6 +40,7 @@ export type PostSummary = {
   category: PostCategory
   summary: string
   pinned: boolean
+  thumbnail: string | null // 썸네일 그림의 파일 이름. 주소는 getThumbnailUrl로 만든다
 }
 
 // markdown은 복사 버튼이 쓰는 원문이다.
