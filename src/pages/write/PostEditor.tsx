@@ -98,7 +98,7 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
   const isDeleting = navigation.formData?.get('intent') === 'delete'
   const isSaving = navigation.formData !== undefined && !isDeleting
 
-  // 단계는 이 화면 안에서만 쓴다. 새로고침하면 쓰던 내용이 사라지므로 주소에 남기지 않는다 (DESIGN.md §9 2026-12-17).
+  // 단계는 이 화면 안에서만 쓴다. 새로고침하면 쓰던 내용이 사라지므로 주소에 남기지 않는다 (DESIGN.md §7.7).
   const [step, setStep] = useState<Step>('body')
   const stepTitleRef = useRef<HTMLHeadingElement>(null)
   const goTo = (next: Step) => {

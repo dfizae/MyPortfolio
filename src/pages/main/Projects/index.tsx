@@ -8,9 +8,9 @@ import LottieIcon from "../../../components/common/LottieIcon";
 import skillsAnimationData from "../../../assets/lottie/projects-icon.json"
 
 
-// 앱·웹 프로젝트를 먼저, 퍼블리싱 4종은 그 뒤 묶음으로 (DESIGN.md §9 2026-10-12).
-// lg 이상은 넘겨 보는 책으로, 그 아래는 세로 카드 목록으로 보여 준다 (DESIGN.md §9 2026-11-30).
-// 섹션이 뷰포트보다 훨씬 길어 등장 애니메이션은 카드 단위로 건다 (DESIGN.md §9 2026-08-21).
+// 앱·웹 프로젝트를 먼저, 퍼블리싱 4종은 그 뒤 묶음으로 (DESIGN.md §7.6).
+// lg 이상은 넘겨 보는 책으로, 그 아래는 세로 카드 목록으로 보여 준다 (DESIGN.md §7.6).
+// 섹션이 뷰포트보다 훨씬 길어 등장 애니메이션은 카드 단위로 건다 (DESIGN.md §5 스크롤 등장).
 export default function Projects() {
   return (
     <>

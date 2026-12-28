@@ -11,7 +11,7 @@ const EXTERNAL_LINKS = [
     { src: '/images/icons/Naver-mark.svg', alt: IMAGE_INFO.NBLOG_ALT, href: LINK.LINK_NBLOG },
 ]
 
-// 모든 페이지 위에 고정된 헤더 (어두운 면): 왼쪽에 로고와 외부 링크, 오른쪽에 여닫는 창 버튼 (DESIGN.md §7 헤더, §9 2026-12-18).
+// 모든 페이지 위에 고정된 헤더 (어두운 면): 왼쪽에 로고와 외부 링크, 오른쪽에 여닫는 창 버튼 (DESIGN.md §7 헤더, §7.3).
 // 홈의 섹션 이동은 화면 오른쪽의 SectionBeads가 맡는다.
 export default function Gnb({ blog }: { blog: BlogMenu }) {
     return (

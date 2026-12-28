@@ -16,7 +16,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `pnpm run dev` · `pnpm run build` (react-router typegen && tsc -b && react-router build → `build/client` 정적 파일, `build/server` 서버 번들) · `pnpm run preview` · `pnpm run lint` · `pnpm exec vitest run` · `pnpm run e2e`(Playwright, `pnpm run build` 뒤에)
 - 무엇을 바꿨을 때 어떤 검증을 돌리는지는 `AGENTS.md` "완료와 보고" 한 곳에 있다.
 - 글꼴: `pnpm run fonts:build`(사이트 문구의 글자만 담은 글꼴 파일 `src/assets/fonts`와 선언 `src/styles/fonts.css`를 다시 만든다). `src/constants`의 문구를 바꾼 뒤에 돌린다. 글자가 그대로면 결과도 그대로다.
-- 하네스: `pnpm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`. DESIGN.md가 없는 CI에서는 이 비교와 `harness:check`의 §9 검사를 건너뛴다) · `pnpm run design:check`(빌드된 페이지의 디자인 안티패턴, `pnpm run build` 뒤에) · `pnpm run harness:check` · `pnpm run harness:sync`
+- 하네스: `pnpm run tokens:check`(토큰 위반 + DESIGN.md ↔ `@theme`. DESIGN.md가 없는 CI에서는 이 비교와 `harness:check`의 DESIGN.md 절 구성 검사를 건너뛴다) · `pnpm run design:check`(빌드된 페이지의 디자인 안티패턴, `pnpm run build` 뒤에) · `pnpm run harness:check` · `pnpm run harness:sync`
 - 로컬 `pnpm run preview`는 서버 렌더링까지 돌린다(`/blog`, `/posts/x`를 요청 때 렌더링해 응답한다). 홈(`/`)도 미리 만든 파일 대신 요청 때 렌더링해 응답한다. Vercel에서는 홈이 미리 만든 파일로 나가고 `/blog`는 함수가 렌더링한다 (미리보기 배포의 `x-vercel-cache`로 확인: `/` HIT, `/blog` MISS).
 
 ## 구조
@@ -32,7 +32,7 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - `src/components/ui/` — shadcn/ui에서 가져와 토큰으로 바꾼 부품 (sheet: 여닫는 창, sonner: 토스트, select: 선택 상자, alert-dialog: 확인 창). 설정은 `components.json`, 별칭 `#components/*`는 `package.json`의 `imports`
 - `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `HyperLink.ts` `ImageInfo.ts`
 - `src/styles/App.css` — 전역 CSS, `@theme` 토큰
-- `src/styles/fonts.css` `src/assets/fonts/` — 글꼴 선언(@font-face)과 사이트 문구의 글자만 담은 글꼴 파일. `scripts/build-fonts.cjs`가 만든다. 직접 고치지 않는다 (DESIGN.md §3.1, §9 2026-12-22)
+- `src/styles/fonts.css` `src/assets/fonts/` — 글꼴 선언(@font-face)과 사이트 문구의 글자만 담은 글꼴 파일. `scripts/build-fonts.cjs`가 만든다. 직접 고치지 않는다 (DESIGN.md §3.1)
 - `src/tests/` — vitest + React Testing Library (jsdom, IntersectionObserver 모킹은 `setup.ts`)
 - `e2e/` `playwright.config.ts` — Playwright E2E(`*.e2e.ts`). 빌드한 결과를 미리보기 서버로 띄워 1440과 390 너비에서 이동, 키보드 포커스, 404를 본다
 - `.github/workflows/ci.yml` — 푸시마다 lint, 단위 테스트, 토큰·하네스 검사, 빌드, 디자인 검사, E2E
@@ -63,5 +63,5 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 - 커밋 메시지와 PR 본문에 `Co-Authored-By: Claude`나 Claude 세션 링크를 넣지 않는다. Claude Code에서는 `~/.claude/settings.json`의 `"attribution": { "commit": "", "pr": "", "sessionUrl": false }`로 끈다.
 - main에는 직접 푸시하지 않는다. 작업 브랜치(`feat/…`)를 푸시하고 CI가 통과한 PR로 합친다. 합칠 때는 병합 커밋을 만든다(스쿼시, rebase 금지). PR 제목은 커밋과 같은 형식으로 쓰고, 본문에는 무엇을 왜 바꿨는지와 돌린 검증을 적는다. PR은 공개된다(규칙 50의 공개 저장소 항목을 따른다).
 - 테스트가 깨지면 스펙을 테스트에 맞춰 바꾸지 말고 원인(셀렉터 / 문구 / 구조)을 보고한다.
-- 작업 중 새로 합의된 디자인 규칙은 DESIGN.md §9에 `[날짜] 규칙 — 왜` 형식으로 추가한다. §9에는 지금 유효한 규칙만 둔다: 새 규칙이 앞의 항목을 뒤집으면 그 항목을 지우거나 고쳐 쓰고, 화면을 잰 값은 적지 않는다. 항목 수 한도와 형식은 `harness:check`가 본다.
-- 문서(md)와 코드 주석에 `(YYYY-MM-DD)`, `(YYYY-MM-DD 사용자 결정)` 같은 날짜 표시를 붙이지 않는다. 규칙과 이유만 쓴다. 언제 정했는지는 git 기록에 있다. DESIGN.md §9 항목 머리의 `[날짜]`만 예외다(코드 주석이 그 날짜로 항목을 가리킨다).
+- 작업 중 새로 합의된 디자인 규칙은 DESIGN.md에서 그 요소나 값을 다루는 절에 이유와 함께 적는다(색 §2, 글자 §3, 간격 §4, 모션 §5, 문구 §6, 화면마다 정한 것 §7.1~§7.8). 맨 뒤에 규칙이나 미결 질문을 따로 모으는 절을 만들지 않는다: 따로 모으면 덧붙이기만 하게 되고 그 요소를 고칠 때는 읽히지 않는다. 아직 정하지 않은 것은 해당 절에 빈칸(`___`)으로 둔다. 앞의 결정을 뒤집으면 줄을 더하지 않고 그 줄을 고쳐 쓰고, 그 줄을 가리키는 주석과 규칙도 함께 고친다. 화면을 잰 값은 적지 않는다. DESIGN.md에 §8 뒤의 절이 생기면 `harness:check`가 실패한다.
+- 문서(md)와 코드 주석에 `(YYYY-MM-DD)`, `(YYYY-MM-DD 사용자 결정)` 같은 날짜 표시를 붙이지 않는다. 규칙과 이유만 쓴다. 언제 정했는지는 git 기록에 있다.

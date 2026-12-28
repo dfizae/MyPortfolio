@@ -7,7 +7,7 @@ const REACTION = { reach: 120, grow: 3 };
 type Pointer = { x: number; y: number } | null;
 
 // 첫 화면 바탕의 점 격자. 평소에는 멈춰 있고, 마우스 커서 근처의 점만 커지고 밝아진다.
-// 커서가 움직일 때만 다시 그린다. 계속 도는 애니메이션이 아니다 (DESIGN.md §1, §9 2026-11-30).
+// 커서가 움직일 때만 다시 그린다. 계속 도는 애니메이션이 아니다 (DESIGN.md §1, §5 첫 화면 점 격자).
 export default function TitleDotGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

@@ -37,7 +37,7 @@ export function parsePostForm(form: FormData): { values: PostValues; file: File 
   const errors: PostErrors = {}
   if (!values.title) errors.title = MESSAGE.WRITE_ERROR_REQUIRED
   if (!values.summary) errors.summary = MESSAGE.WRITE_ERROR_REQUIRED
-  // 주소는 비워도 된다. 비우면 저장할 때 글의 날짜로 채운다(pickDateSlug, DESIGN.md §9 2026-12-17).
+  // 주소는 비워도 된다. 비우면 저장할 때 글의 날짜로 채운다(pickDateSlug, DESIGN.md §7.7).
   if (values.slug && !SLUG.test(values.slug)) errors.slug = MESSAGE.WRITE_ERROR_SLUG
   if (!DATE.test(values.date)) errors.date = MESSAGE.WRITE_ERROR_REQUIRED
   if (!POST_CATEGORY_IDS.includes(values.category)) errors.category = MESSAGE.WRITE_ERROR_REQUIRED

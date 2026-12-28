@@ -4,7 +4,7 @@ import { LOGO_MARK } from "../../constants/Logo";
 import AnimatedLetters from "../../components/common/AnimatedLetters";
 import TitleDotGrid from "./TitleDotGrid";
 
-// 부제목은 보조 글자색으로 두고, 3초마다 글자가 왼쪽부터 차례로 밝아졌다 돌아온다 (DESIGN.md §9 2026-11-30).
+// 부제목은 보조 글자색으로 두고, 3초마다 글자가 왼쪽부터 차례로 밝아졌다 돌아온다 (DESIGN.md §7.2).
 const SUBTITLE_CLASS = "font-medium text-center text-night-muted leading-normal";
 // 띠가 넓은 화면에서도 끊기지 않도록 한 묶음 안에서 특징을 여러 번 되풀이한다.
 const TRAIT_REPEAT = 3;
@@ -27,7 +27,7 @@ function LogoMark() {
             <span aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-dashed border-code-line motion-safe:animate-ring" />
             <h1 className="absolute inset-0">
                 <svg viewBox={LOGO_MARK.viewBox} role="img" aria-label={MESSAGE.TITLE} className="size-full fill-code">
-                    {/* 로고의 글자 빛 번짐. 코드 화면 위에서 글자가 묻히지 않게 로고 그대로 둔다 (DESIGN.md §9 2026-11-30). */}
+                    {/* 로고의 글자 빛 번짐. 코드 화면 위에서 글자가 묻히지 않게 로고 그대로 둔다 (DESIGN.md §7.2). */}
                     <filter id="logo-glow">
                         <feGaussianBlur in="SourceAlpha" stdDeviation="7.5" />
                         <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 1  0 0 0 0 0.333  0 0 0 1 0" result="glow" />
@@ -71,7 +71,7 @@ function TraitMarquee() {
 }
 
 // 첫 화면 (어두운 면): 점 격자 위에 로고 원, 부제목, 블로그 버튼(전체 글 목록 /blog로 간다). 맨 아래에 특징 띠.
-// 위에 고정된 헤더 높이만큼 끌어올려 헤더와 합쳐 한 화면을 채운다 (DESIGN.md §7, §9 2026-11-30).
+// 위에 고정된 헤더 높이만큼 끌어올려 헤더와 합쳐 한 화면을 채운다 (DESIGN.md §7 헤더, §7.3).
 export default function Title() {
     return (
         <section className="relative -mt-16 flex min-h-screen w-full flex-col overflow-hidden bg-night pt-16">

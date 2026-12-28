@@ -40,8 +40,8 @@ Vercel의 Web Interface Guidelines로 UI 코드를 점검한다. 값과 의도�
 
 DESIGN.md와 겹칠 때는 이렇게 한다.
 
-- 값은 DESIGN.md가 우선한다. 지침이 요구하는 것이 DESIGN.md의 빈칸(`___`)이나 §10 미결 질문(포커스 표시, `prefers-reduced-motion` 등)에 걸리면 위반으로 적되, 값을 정해서 고치지 않고 "결정 필요"로 분류한다.
-- DESIGN.md §9에 이유와 함께 정해 둔 것(예: 프로젝트 책에서 넘길 수 없는 쪽 버튼을 없애지 않고 흐리게 둔다)은 위반으로 적지 않는다.
+- 값은 DESIGN.md가 우선한다. 지침이 요구하는 것이 DESIGN.md의 빈칸(`___`. 포커스 표시, `prefers-reduced-motion` 등)에 걸리면 위반으로 적되, 값을 정해서 고치지 않고 "결정 필요"로 분류한다.
+- DESIGN.md에 이유와 함께 정해 둔 것(예: 프로젝트 책에서 넘길 수 없는 쪽 버튼을 없애지 않고 흐리게 둔다, §7.6)은 위반으로 적지 않는다.
 
 ## 고칠 범위
 
@@ -52,13 +52,13 @@ DESIGN.md와 겹칠 때는 이렇게 한다.
 
 원문의 형식을 따른다. 파일별로 묶고 `파일:줄 - 내용`으로 짧게 쓴다. 문제가 없는 파일은 `✓ pass`로 적는다. 끝에 아래 세 묶음을 붙인다.
 
-- 결정 필요: DESIGN.md의 빈칸이나 §10에 걸려 고치지 않은 항목과 걸린 절
+- 결정 필요: DESIGN.md의 빈칸에 걸려 고치지 않은 항목과 걸린 절
 - 참고: 위반으로 세지 않은 문장 부호 항목
 - 건너뛴 영역: 위 표에서 건너뛴 영역 이름
 
 ## 원문 갱신
 
-- 출처: https://github.com/vercel-labs/web-interface-guidelines 의 `command.md`, 커밋 `4ecfb9fb8d1d3b7009674869b3aaee2f904042e1`(2026-10-05), MIT 라이선스(`.agents/skills/web-design-guidelines/references/LICENSE`)
+- 출처: https://github.com/vercel-labs/web-interface-guidelines 의 `command.md`, 커밋 `4ecfb9fb8d1d3b7009674869b3aaee2f904042e1`, MIT 라이선스(`.agents/skills/web-design-guidelines/references/LICENSE`)
 - SHA-256: `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`
 - 갱신할 때는 새 커밋의 `command.md`를 받아 바뀐 내용을 읽은 뒤 교체한다. 위 표가 여전히 맞는지 확인하고, 이 절과 `skills-lock.json`의 커밋과 해시를 함께 고친다.
 - 원문 파일은 고치지 않는다. 프로젝트에 맞춘 내용은 이 파일에만 쓴다.

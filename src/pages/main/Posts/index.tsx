@@ -6,7 +6,7 @@ import PostList from '../../blog/PostList'
 import PostCard from './PostCard'
 
 // 홈의 글 섹션: 대표 글(카드, lg 이상은 세 칸), 그 아래 최근 글(행 목록). 글이 하나도 없으면 섹션을 그리지 않는다.
-// 목록이 뷰포트보다 길어질 수 있어 등장 애니메이션은 제목에만 건다 (DESIGN.md §9 2026-08-21).
+// 목록이 뷰포트보다 길어질 수 있어 등장 애니메이션은 제목에만 건다 (DESIGN.md §5 스크롤 등장).
 export default function Posts({ pinned, recent }: { pinned: PostSummary[]; recent: PostSummary[] }) {
   if (pinned.length === 0 && recent.length === 0) return null
 

@@ -21,7 +21,7 @@ paths:
 
 ## 의존성과 설정
 
-- 패키지는 pnpm으로만 다룬다(`pnpm-lock.yaml`, 2026-11-30 npm에서 전환). lockfile을 직접 고치지 않고, `package-lock.json`을 다시 만들지 않는다(`npm install` 금지).
+- 패키지는 pnpm으로만 다룬다(`pnpm-lock.yaml`, npm에서 전환). lockfile을 직접 고치지 않고, `package-lock.json`을 다시 만들지 않는다(`npm install` 금지).
 - pnpm은 `package.json`에 적은 패키지만 import할 수 있다. 다른 패키지가 끌고 온 패키지를 직접 import해야 하면 먼저 의존성에 더한다(승인 대상).
 - 설치 때 빌드 스크립트를 실행할 패키지는 `pnpm-workspace.yaml`의 `allowBuilds`가 정한다. 값을 바꾸기 전에 확인을 요청한다.
 - 이미 있는 라이브러리로 풀리는 문제에 같은 목적의 새 라이브러리를 들이지 않는다. 애니메이션은 framer-motion, 스무스 스크롤은 lenis, md 변환은 unified 계열, 폼 전송은 @formspree/react다.
@@ -42,7 +42,7 @@ paths:
 
 ## E2E
 
-- 도구는 Playwright(`@playwright/test`, 2026-12-21 사용자 승인)다. 설정은 `playwright.config.ts`, 테스트는 `e2e/` 아래 `*.e2e.ts`다. `*.test.ts`, `*.spec.ts`로 짓지 않는다(Vitest가 함께 집어 간다).
+- 도구는 Playwright(`@playwright/test`, 사용자 승인)다. 설정은 `playwright.config.ts`, 테스트는 `e2e/` 아래 `*.e2e.ts`다. `*.test.ts`, `*.spec.ts`로 짓지 않는다(Vitest가 함께 집어 간다).
 - `pnpm run build` 뒤 `pnpm run e2e`로 돌린다. 설정이 미리보기 서버를 따로 띄우고 1440과 390 두 너비로 본다. 로컬은 설치된 Chrome을 쓰고 브라우저를 따로 받지 않는다.
 - 여러 화면에 걸친 흐름(이동, 키보드 포커스, 여닫는 창, 응답 상태 코드, 가로 넘침, 콘솔 오류)을 본다. 컴포넌트 하나의 그리기 결과는 Vitest로 본다.
 - 글은 운영 DB에서 읽는다. 특정 글의 제목이나 편수에 기대지 않고, 글이 없을 때도 통과하게 쓴다(`e2e/blog.e2e.ts`). 글을 쓰거나 고치는 흐름, 로그인이 필요한 `/write`는 E2E로 돌리지 않는다.

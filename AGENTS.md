@@ -22,7 +22,7 @@
 
 - `.claude/`의 `rules/`, `skills/`는 Claude Code용 미러다. `.agents/`를 고치고 `pnpm run harness:sync`로 미러를 갱신한다. `.claude/rules`, `.claude/skills`를 직접 고치지 않는다(편집 직후 훅이 `.agents/` 변경을 자동으로 동기화한다).
 - 디자인 값과 의도의 단일 소스는 `docs/DESIGN.md`다. 규칙·스킬·이 파일에 디자인 값을 옮겨 적지 않는다.
-- 사용자 요청과 문서가 충돌하면 사용자 요청을 우선한다. 단, 공개 사이트 개인정보 규칙(DESIGN.md §9 2026-10-12)을 완화하는 요청은 위험을 먼저 알린 뒤 진행한다. 문서끼리 충돌하거나 필요한 문서를 읽을 수 없으면 임의로 판단하지 말고 그 사실을 보고한다.
+- 사용자 요청과 문서가 충돌하면 사용자 요청을 우선한다. 단, 공개 사이트 개인정보 규칙(DESIGN.md §6 공개 범위)을 완화하는 요청은 위험을 먼저 알린 뒤 진행한다. 문서끼리 충돌하거나 필요한 문서를 읽을 수 없으면 임의로 판단하지 말고 그 사실을 보고한다.
 
 ## 스킬
 
@@ -50,7 +50,7 @@
   - `docs/`, `scripts/`, 저장소 루트에 새 파일이나 폴더를 만드는 일
   - 설정 파일(`vite.config.ts`, `react-router.config.ts`, `vercel.json`, `tsconfig*.json`, `eslint.config.js`)의 넓은 변경
   - 새 패키지 설치·제거, 주요 버전 변경
-  - DESIGN.md의 빈칸(`___`)을 정하는 일, 새 토큰 추가, §9 항목 수 한도(`scripts/check-harness.cjs`)를 올리는 일
+  - DESIGN.md의 빈칸(`___`)을 정하는 일, 새 토큰 추가, DESIGN.md 맨 뒤에 절을 더하는 일(`scripts/check-harness.cjs`의 `DESIGN_LAST_SECTION`을 올려야 한다)
   - 글(Supabase `posts`)을 새로 쓰거나 본문을 고치는 일, DB의 테이블과 권한 규칙을 바꾸는 일
 - 커밋과 푸시는 요청받았을 때만 한다(`CLAUDE.md` "작업 관례"). main에는 직접 푸시하지 않고 PR로 합친다.
 
@@ -64,7 +64,7 @@
   - 화면의 마크업이나 레이아웃을 바꿨을 때: `pnpm run build` 뒤 `pnpm run design:check`
   - 라우트, 빌드 설정을 바꿨을 때: `pnpm run build` 뒤 `pnpm run preview`로 띄워 해당 주소의 응답 HTML 확인(미리 만드는 홈은 `build/client/index.html`)
   - 헤더, 여닫는 창, 건너뛰는 링크, 오류 화면, 페이지 사이의 이동처럼 여러 화면에 걸친 것을 바꿨을 때: `pnpm run build` 뒤 `pnpm run e2e`
-  - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`, DESIGN.md §9를 바꿨을 때: `pnpm run harness:check`
+  - `.agents/`, `AGENTS.md`, `CLAUDE.md`, `scripts/`, `.claude/settings.json`, DESIGN.md의 절 제목(`## `)을 바꿨을 때: `pnpm run harness:check`
 - 검증 출력은 요약만 본다(`| tail`, 결과 줄). `tokens:check`, `design:check`, `harness:check`는 통과하면 한 줄만 출력하고, 실패했을 때만 위반을 출력한다. 같은 문제를 두 번 고쳐도 풀리지 않으면 멈추고 보고한다.
 - 푸시하면 CI(`.github/workflows/ci.yml`)가 같은 검증과 E2E를 다시 돌린다. 푸시한 뒤에는 그 커밋의 CI 결과를 확인하고, 실패하면 원인을 보고한다. CI가 통과하지 않은 PR은 합치지 않는다.
 - 검증 명령을 실행하지 못했으면 성공했다고 쓰지 않고, 실행하지 못한 항목과 이유를 적는다.
