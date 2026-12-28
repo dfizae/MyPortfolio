@@ -19,7 +19,7 @@ const BLOG = {
 function renderGnb(props: Partial<Parameters<typeof Gnb>[0]> = {}) {
   return render(
     <MemoryRouter>
-      <Gnb menus={['Profile', 'Contact']} blog={NO_POSTS} {...props} />
+      <Gnb blog={NO_POSTS} {...props} />
     </MemoryRouter>
   );
 }
@@ -85,9 +85,14 @@ describe('Gnb 컴포넌트 테스트', () => {
     expect(within(panel).getByRole('link', { name: MESSAGE.TITLE_CTA })).toHaveAttribute('href', '/blog');
   });
 
-  it('홈 밖에서는 창의 섹션 메뉴가 홈의 해당 위치로 간다.', () => {
-    renderGnb({ anchorPrefix: '/' });
-    expect(within(openPanel()).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/#contact');
+  it('창에는 홈 섹션으로 가는 메뉴를 두지 않는다.', () => {
+    renderGnb({ blog: BLOG });
+    const panel = openPanel();
+
+    expect(within(panel).queryByText(MESSAGE.NAV_SECTIONS)).toBeNull();
+    for (const menu of MESSAGE.MENUS) {
+      expect(within(panel).queryByRole('link', { name: menu })).toBeNull();
+    }
   });
 
   it('열린 창은 닫기 버튼과 Esc로 닫히고, 포커스가 창 버튼으로 돌아간다.', async () => {
