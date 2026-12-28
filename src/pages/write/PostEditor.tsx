@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { Form, Link, useNavigation } from 'react-router'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '../../components/ui/select'
 import { POST_CATEGORIES, POST_SLUG_PATTERN, getThumbnailUrl } from '../../constants/Posts'
@@ -80,15 +81,32 @@ function ThumbnailField({ saved, error }: { saved: string | null; error?: string
   )
 }
 
+// 쓰는 차례: 본문을 먼저 쓰고, 다음 단계에서 글 정보(제목, 주소, 날짜, 분류, 요약, 썸네일, 공개 여부)를 정한다.
+type Step = 'body' | 'info'
+const STEP_ORDER: Step[] = ['body', 'info']
+const STEP_TITLE: Record<Step, string> = { body: MESSAGE.WRITE_STEP_BODY, info: MESSAGE.WRITE_STEP_INFO }
+
 type PostEditorProps = { post: PostValues; isNew: boolean; errors: PostErrors }
 
-// 글 하나를 쓰거나 고치는 폼. 저장과 삭제는 write-post 라우트의 clientAction이 맡는다.
+// 글 하나를 쓰거나 고치는 폼. 본문 단계와 글 정보 단계로 나눠 보인다 (DESIGN.md §7 글쓰기 단계).
+// 폼은 하나다. 보이지 않는 단계의 칸도 그대로 남아 있어 저장할 때 두 단계의 값이 함께 간다.
+// 저장과 삭제는 write-post 라우트의 clientAction이 맡는다.
 // 입력값을 상태로 들고 있지 않아 저장에 실패해도 쓴 내용이 그대로 남는다.
 export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
   const navigation = useNavigation()
   const isBusy = navigation.state !== 'idle'
   const isDeleting = navigation.formData?.get('intent') === 'delete'
   const isSaving = navigation.formData !== undefined && !isDeleting
+
+  // 단계는 이 화면 안에서만 쓴다. 새로고침하면 쓰던 내용이 사라지므로 주소에 남기지 않는다 (DESIGN.md §9 2026-12-17).
+  const [step, setStep] = useState<Step>('body')
+  const stepTitleRef = useRef<HTMLHeadingElement>(null)
+  const goTo = (next: Step) => {
+    // 누른 버튼이 사라지므로 포커스를 단계 제목으로 옮긴다. 바뀐 제목을 읽어 주도록 먼저 그린 뒤에 옮긴다.
+    flushSync(() => setStep(next))
+    window.scrollTo(0, 0)
+    stepTitleRef.current?.focus({ preventScroll: true })
+  }
 
   // 저장이 막히면 잘못된 첫 칸으로 옮긴다. 저장 버튼은 화면 맨 아래라 위쪽 칸의 오류가 보이지 않는다.
   const formRef = useRef<HTMLFormElement>(null)
@@ -108,82 +126,108 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
   return (
     <div className="flex w-full flex-col gap-8 text-ink">
       <Link to="/write" className="self-start text-sm text-ink-muted">{MESSAGE.WRITE_BACK_TO_LIST}</Link>
-      <h1 className="text-3xl font-bold md:text-4xl">{isNew ? MESSAGE.WRITE_NEW : MESSAGE.WRITE_EDIT_TITLE}</h1>
+      {/* 화면 제목과 지금 단계 */}
+      <div className="flex flex-col gap-2">
+        <h1 className="text-3xl font-bold md:text-4xl">{isNew ? MESSAGE.WRITE_NEW : MESSAGE.WRITE_EDIT_TITLE}</h1>
+        <h2 ref={stepTitleRef} tabIndex={-1} className="text-xl font-bold focus:outline-none">
+          <span className="text-ink-muted tabular-nums">{STEP_ORDER.indexOf(step) + 1}/{STEP_ORDER.length}</span> {STEP_TITLE[step]}
+        </h2>
+      </div>
 
       {/* 썸네일 그림 파일을 함께 보내려고 multipart로 보낸다 */}
-      <Form id="post-form" ref={formRef} method="post" encType="multipart/form-data" className="flex flex-col gap-6">
-        <Field id="title" label={MESSAGE.WRITE_FIELD_TITLE} error={errors.title}>
-          <input {...describe('title', errors.title)} type="text" required autoComplete="off" defaultValue={post.title} className={FIELD_CLASS} />
-        </Field>
-
-        {/* 주소, 날짜, 분류 */}
-        <div className="grid gap-6 md:grid-cols-3">
-          <Field id="slug" label={MESSAGE.WRITE_FIELD_SLUG} hint={MESSAGE.WRITE_FIELD_SLUG_HINT} error={errors.slug}>
-            <input
-              {...describe('slug', errors.slug, true)}
-              type="text"
-              required
-              pattern={POST_SLUG_PATTERN}
-              title={MESSAGE.WRITE_FIELD_SLUG_HINT}
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              defaultValue={post.slug}
-              className={FIELD_CLASS}
-            />
-          </Field>
-          <Field id="date" label={MESSAGE.WRITE_FIELD_DATE} error={errors.date}>
-            <input {...describe('date', errors.date)} type="date" required defaultValue={post.date} className={FIELD_CLASS} />
-          </Field>
-          <Field id="category" label={MESSAGE.WRITE_FIELD_CATEGORY} error={errors.category}>
-            <Select name="category" defaultValue={post.category}>
-              <SelectTrigger id="category" />
-              <SelectContent>
-                {POST_CATEGORIES.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+      <Form id="post-form" ref={formRef} method="post" encType="multipart/form-data">
+        {/* 1단계: 본문 */}
+        <div hidden={step !== 'body'}>
+          <Field id="body" label={MESSAGE.WRITE_FIELD_BODY} hint={MESSAGE.WRITE_FIELD_BODY_HINT}>
+            <textarea {...describe('body', undefined, true)} rows={20} defaultValue={post.body} className={`${FIELD_CLASS} font-mono leading-normal`} />
           </Field>
         </div>
 
-        <Field id="summary" label={MESSAGE.WRITE_FIELD_SUMMARY} hint={MESSAGE.WRITE_FIELD_SUMMARY_HINT} error={errors.summary}>
-          <textarea {...describe('summary', errors.summary, true)} required rows={2} defaultValue={post.summary} className={`${FIELD_CLASS} leading-normal`} />
-        </Field>
+        {/* 2단계: 글 정보 */}
+        <div hidden={step !== 'info'} className="flex flex-col gap-6">
+          <Field id="title" label={MESSAGE.WRITE_FIELD_TITLE} error={errors.title}>
+            <input {...describe('title', errors.title)} type="text" required autoComplete="off" defaultValue={post.title} className={FIELD_CLASS} />
+          </Field>
 
-        <ThumbnailField key={post.thumbnail ?? ''} saved={post.thumbnail} error={errors.thumbnailFile} />
-
-        <Field id="body" label={MESSAGE.WRITE_FIELD_BODY} hint={MESSAGE.WRITE_FIELD_BODY_HINT}>
-          <textarea {...describe('body', undefined, true)} rows={20} defaultValue={post.body} className={`${FIELD_CLASS} font-mono leading-normal`} />
-        </Field>
-
-        {/* 공개 여부, 대표 글 */}
-        <div className="flex flex-wrap gap-6">
-          {[
-            { name: 'published', label: MESSAGE.WRITE_FIELD_PUBLISHED, checked: !post.draft },
-            { name: 'pinned', label: MESSAGE.WRITE_FIELD_PINNED, checked: post.pinned },
-          ].map(({ name, label, checked }) => (
-            <label key={name} className="flex cursor-pointer items-center gap-2">
+          {/* 주소, 날짜, 분류 */}
+          <div className="grid gap-6 md:grid-cols-3">
+            <Field id="slug" label={MESSAGE.WRITE_FIELD_SLUG} hint={MESSAGE.WRITE_FIELD_SLUG_HINT} error={errors.slug}>
               <input
-                type="checkbox"
-                name={name}
-                defaultChecked={checked}
-                className="size-5 accent-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none"
+                {...describe('slug', errors.slug, true)}
+                type="text"
+                required
+                pattern={POST_SLUG_PATTERN}
+                title={MESSAGE.WRITE_FIELD_SLUG_HINT}
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                defaultValue={post.slug}
+                className={FIELD_CLASS}
               />
-              {label}
-            </label>
-          ))}
+            </Field>
+            <Field id="date" label={MESSAGE.WRITE_FIELD_DATE} error={errors.date}>
+              <input {...describe('date', errors.date)} type="date" required defaultValue={post.date} className={FIELD_CLASS} />
+            </Field>
+            <Field id="category" label={MESSAGE.WRITE_FIELD_CATEGORY} error={errors.category}>
+              <Select name="category" defaultValue={post.category}>
+                <SelectTrigger id="category" />
+                <SelectContent>
+                  {POST_CATEGORIES.map((c) => (
+                    <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+          </div>
+
+          <Field id="summary" label={MESSAGE.WRITE_FIELD_SUMMARY} hint={MESSAGE.WRITE_FIELD_SUMMARY_HINT} error={errors.summary}>
+            <textarea {...describe('summary', errors.summary, true)} required rows={2} defaultValue={post.summary} className={`${FIELD_CLASS} leading-normal`} />
+          </Field>
+
+          <ThumbnailField key={post.thumbnail ?? ''} saved={post.thumbnail} error={errors.thumbnailFile} />
+
+          {/* 공개 여부, 대표 글 */}
+          <div className="flex flex-wrap gap-6">
+            {[
+              { name: 'published', label: MESSAGE.WRITE_FIELD_PUBLISHED, checked: !post.draft },
+              { name: 'pinned', label: MESSAGE.WRITE_FIELD_PINNED, checked: post.pinned },
+            ].map(({ name, label, checked }) => (
+              <label key={name} className="flex cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  name={name}
+                  defaultChecked={checked}
+                  className="size-5 accent-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
         </div>
       </Form>
 
       <LeaveGuard shouldBlock={hasUnsavedChanges} />
 
-      {/* 삭제는 따로 보내는 폼이라 저장 폼 밖에 둔다. 저장 버튼은 form 속성으로 이어진다. */}
-      <div className="flex justify-end gap-3">
-        {!isNew && <DeletePostButton isBusy={isBusy} isDeleting={isDeleting} />}
-        <button type="submit" form="post-form" disabled={isBusy} className={PRIMARY_BUTTON_CLASS}>
-          {isSaving ? MESSAGE.WRITE_SAVING : MESSAGE.WRITE_SAVE}
-        </button>
+      {/* 단계 이동, 삭제, 저장. 삭제는 따로 보내는 폼이라 저장 폼 밖에 둔다. 저장 버튼은 form 속성으로 이어진다. */}
+      <div className="flex flex-wrap gap-3">
+        {step === 'info' && (
+          <button type="button" onClick={() => goTo('body')} disabled={isBusy} className={PLAIN_BUTTON_CLASS}>
+            {MESSAGE.WRITE_PREV}
+          </button>
+        )}
+        <div className="ml-auto flex gap-3">
+          {!isNew && <DeletePostButton isBusy={isBusy} isDeleting={isDeleting} />}
+          {/* key로 두 버튼을 다른 요소로 둔다. 같은 요소면 "다음"을 누르는 동안 type이 submit으로 바뀌어 폼이 바로 저장된다. */}
+          {step === 'body' ? (
+            <button key="next" type="button" onClick={() => goTo('info')} disabled={isBusy} className={PRIMARY_BUTTON_CLASS}>
+              {MESSAGE.WRITE_NEXT}
+            </button>
+          ) : (
+            <button key="save" type="submit" form="post-form" disabled={isBusy} className={PRIMARY_BUTTON_CLASS}>
+              {isSaving ? MESSAGE.WRITE_SAVING : MESSAGE.WRITE_SAVE}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   )
