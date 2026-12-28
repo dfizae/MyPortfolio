@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
-import { createRoutesStub, Link, useActionData } from 'react-router'
+import { createRoutesStub, Link, useActionData, useLoaderData } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getThumbnailUrl } from '../../../constants/Posts'
 import { MESSAGE } from '../../../constants/Text'
@@ -122,6 +122,50 @@ describe('글쓰기 폼', () => {
     expect(slug).toBeVisible()
     expect(slug).toHaveFocus()
     expect(slug).toHaveAccessibleDescription(expect.stringContaining(MESSAGE.WRITE_ERROR_SLUG_TAKEN))
+  })
+
+  it('주소를 비워도 저장을 보내고, 저장한 뒤에는 날짜로 채워진 주소를 칸에 보여 준다', async () => {
+    // Given: 저장하면 비운 주소가 글의 날짜로 채워지는 라우트
+    const submitted = vi.fn()
+    let saved = POST
+    const Stub = createRoutesStub([
+      {
+        path: '/write/:id',
+        loader: () => saved,
+        Component: () => <PostEditor post={useLoaderData<PostValues>()} isNew={false} errors={NO_ERRORS} />,
+        action: async ({ request }) => {
+          submitted(Object.fromEntries(await request.formData()))
+          saved = { ...POST, slug: POST.date }
+          return null
+        },
+      },
+    ])
+    render(<Stub initialEntries={['/write/1']} />)
+    const user = userEvent.setup()
+    await goToInfo(user)
+
+    // When
+    await user.clear(screen.getByLabelText(MESSAGE.WRITE_FIELD_SLUG))
+    await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_SAVE }))
+
+    // Then
+    await waitFor(() => expect(screen.getByLabelText(MESSAGE.WRITE_FIELD_SLUG)).toHaveValue(POST.date))
+    expect(submitted).toHaveBeenCalledWith(expect.objectContaining({ slug: '' }))
+  })
+
+  it('저장이 막히면 비워 둔 주소 칸을 앞의 주소로 다시 채우지 않는다', async () => {
+    // Given
+    const { user } = setup({ errorsOnSave: { title: MESSAGE.WRITE_ERROR_REQUIRED } })
+    await goToInfo(user)
+    const slug = screen.getByLabelText(MESSAGE.WRITE_FIELD_SLUG)
+
+    // When
+    await user.clear(slug)
+    await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_SAVE }))
+
+    // Then
+    await waitFor(() => expect(screen.getByLabelText(MESSAGE.WRITE_FIELD_TITLE)).toBeInvalid())
+    expect(slug).toHaveValue('')
   })
 
   describe('나가기 확인', () => {

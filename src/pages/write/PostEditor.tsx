@@ -152,10 +152,11 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
           {/* 주소, 날짜, 분류 */}
           <div className="grid gap-6 md:grid-cols-3">
             <Field id="slug" label={MESSAGE.WRITE_FIELD_SLUG} hint={MESSAGE.WRITE_FIELD_SLUG_HINT} error={errors.slug}>
+              {/* 비워 둔 주소는 저장할 때 날짜로 채워진다(write-post 라우트). 저장된 주소가 바뀌면 칸을 새로 그려 채워진 주소를 보여 준다. */}
               <input
+                key={post.slug}
                 {...describe('slug', errors.slug, true)}
                 type="text"
-                required
                 pattern={POST_SLUG_PATTERN}
                 title={MESSAGE.WRITE_FIELD_SLUG_HINT}
                 autoComplete="off"

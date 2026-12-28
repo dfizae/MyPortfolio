@@ -55,7 +55,7 @@ export const MESSAGE = Object.freeze({
     WRITE_PREV: "이전",
     WRITE_FIELD_TITLE: "제목",
     WRITE_FIELD_SLUG: "주소",
-    WRITE_FIELD_SLUG_HINT: "영문 소문자, 숫자, 하이픈만 씁니다. 예: turn-server",
+    WRITE_FIELD_SLUG_HINT: "영문 소문자, 숫자, 하이픈만 씁니다. 비워 두면 날짜로 채웁니다.",
     WRITE_FIELD_DATE: "날짜",
     WRITE_FIELD_CATEGORY: "분류",
     WRITE_FIELD_SUMMARY: "요약",

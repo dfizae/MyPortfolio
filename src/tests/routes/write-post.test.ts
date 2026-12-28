@@ -5,6 +5,9 @@ import { MESSAGE } from '../../constants/Text'
 const db = vi.hoisted(() => ({
   result: { data: null as unknown, error: null as { code?: string } | null },
   saved: [] as unknown[],
+  // 날짜 주소를 정할 때 읽는 목록(그 날짜로 시작하는 주소)과, 그때 견주지 않은 글의 id
+  sameDay: { data: [] as { slug: string }[] | null, error: null as { message: string } | null },
+  excluded: [] as string[],
 }))
 const storage = vi.hoisted(() => ({ upload: vi.fn<(file: File) => Promise<string>>(), remove: vi.fn<(fileName: string) => Promise<void>>() }))
 
@@ -15,7 +18,11 @@ vi.mock('../../utils/supabase.client', () => {
     delete: () => query,
     eq: () => query,
     select: () => query,
+    like: () => query,
+    neq: (_column: string, id: string) => (db.excluded.push(id), query),
     single: async () => db.result,
+    // 목록을 읽는 질의는 single() 없이 그대로 기다린다.
+    then: (resolve: (value: typeof db.sameDay) => void) => resolve(db.sameDay),
   }
   return { supabase: { from: () => query } }
 })
@@ -38,6 +45,8 @@ function act(fields: Record<string, string | File>, id = 'post-1') {
 beforeEach(() => {
   db.result = { data: { id: 'post-1' }, error: null }
   db.saved.length = 0
+  db.sameDay = { data: [], error: null }
+  db.excluded.length = 0
   storage.upload.mockReset().mockResolvedValue('new-1.webp')
   storage.remove.mockReset().mockResolvedValue()
 })
@@ -92,6 +101,39 @@ describe('글 저장과 썸네일 (write-post clientAction)', () => {
     // Then
     expect(db.saved).toEqual([])
     expect(result).toEqual({ errors: { thumbnailFile: MESSAGE.WRITE_ERROR_THUMBNAIL } })
+  })
+
+  it('새 글의 주소를 비우면 글의 날짜로 채우고, 같은 날짜의 주소가 있으면 번호를 붙인다', async () => {
+    // Given
+    db.sameDay = { data: [{ slug: '2026-12-17' }], error: null }
+
+    // When
+    await act({ slug: '' }, 'new')
+
+    // Then
+    expect(db.saved).toEqual([expect.objectContaining({ slug: '2026-12-17-2' })])
+    expect(db.excluded).toEqual([])
+  })
+
+  it('고치는 글의 주소를 비우면 그 글 자신의 주소는 견주지 않고 날짜로 채운다', async () => {
+    await act({ slug: '' })
+
+    expect(db.excluded).toEqual(['post-1'])
+    expect(db.saved).toEqual([expect.objectContaining({ slug: '2026-12-17' })])
+  })
+
+  it('날짜 주소를 정하지 못하면 그림을 올리지 않고 글도 저장하지 않는다', async () => {
+    // Given
+    db.sameDay = { data: null, error: { message: '읽지 못했다' } }
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    // When
+    const result = await act({ slug: '', thumbnailFile: PICKED })
+
+    // Then
+    expect(storage.upload).not.toHaveBeenCalled()
+    expect(db.saved).toEqual([])
+    expect(result).toEqual({ errors: {} })
   })
 
   it('글을 지우면 그 글의 그림도 지운다', async () => {
