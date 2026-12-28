@@ -161,9 +161,35 @@ body {
 
   /* 인라인 코드 */
   .post-body code { @apply bg-ink/5 rounded font-mono; font-size: 0.875em; padding: 0.15em 0.35em; }
-  /* 코드 블록: 어두운 면(§2.1), 문법 색 강조 없음 */
+  /* 코드 블록: 어두운 면(§2.1). 문법 색은 아래 hljs-* 선택자 */
   .post-body pre { @apply bg-ink text-night-ink rounded-2xl font-mono text-sm; padding: 1em 1.25em; overflow-x: auto; }
   .post-body pre code { background: none; padding: 0; font-size: inherit; border-radius: 0; }
+
+  /* 코드 블록의 문법 색 (DESIGN.md §3.3): 서버의 rehype-highlight가 낱말에 붙인 hljs-* 클래스에 어두운 면 토큰 넷을 나눠 쓴다.
+     표에 없는 클래스(변수, 함수 이름, 속성 이름)는 기본 글자색 그대로다. */
+  .post-body pre .hljs-comment,
+  .post-body pre .hljs-quote,
+  .post-body pre .hljs-deletion { @apply text-night-muted; }
+  .post-body pre .hljs-keyword,
+  .post-body pre .hljs-literal,
+  .post-body pre .hljs-type,
+  .post-body pre .hljs-built_in,
+  .post-body pre .hljs-name,
+  .post-body pre .hljs-selector-tag,
+  .post-body pre .hljs-selector-class,
+  .post-body pre .hljs-selector-id,
+  .post-body pre .hljs-selector-pseudo,
+  .post-body pre .hljs-selector-attr,
+  .post-body pre .hljs-meta,
+  .post-body pre .hljs-section,
+  .post-body pre .hljs-bullet { @apply text-accent; }
+  .post-body pre .hljs-string,
+  .post-body pre .hljs-number,
+  .post-body pre .hljs-regexp,
+  .post-body pre .hljs-symbol,
+  .post-body pre .hljs-addition { @apply text-code; }
+  /* 문자열 안에 끼운 식(${...})은 문자열 색을 물려받지 않게 기본 글자색으로 되돌린다 */
+  .post-body pre .hljs-subst { @apply text-night-ink; }
 }
 
 /* Profile 도입이 시작되기 전과 타이핑하는 동안 내용을 가린다 (DESIGN.md §5 Profile 도입).
