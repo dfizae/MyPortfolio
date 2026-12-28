@@ -151,7 +151,8 @@ else if (!/^@AGENTS\.md\s*$/m.test(fs.readFileSync("CLAUDE.md", "utf8"))) fail("
 else log("  OK");
 
 // 로컬에만 두는 문서. 저장소에 없어 CI의 깨끗한 체크아웃에는 없다. 없으면 이 문서를 읽는 항목만 건너뛴다.
-const LOCAL_ONLY_DOCS = ["docs/DESIGN.md", "docs/harness.md"];
+// docs/ 에는 저장소에 올리는 파일이 하나도 없어, 깨끗한 체크아웃에는 폴더째 없다.
+const LOCAL_ONLY_DOCS = ["docs/", "docs/DESIGN.md", "docs/harness.md"];
 
 section("하네스 문서가 가리키는 경로가 있는지");
 {
