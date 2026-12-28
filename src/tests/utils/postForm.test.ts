@@ -18,6 +18,12 @@ describe('parsePostForm', () => {
     expect(file).toBeNull()
   })
 
+  it('폼을 보낼 때 \\r\\n으로 바뀐 줄바꿈을 \\n으로 되돌린다', () => {
+    const { values } = parsePostForm(form({ body: '## 제목\r\n\r\n본문\r\n', summary: '첫 줄\r\n둘째 줄' }))
+    expect(values.body).toBe('## 제목\n\n본문\n')
+    expect(values.summary).toBe('첫 줄\n둘째 줄')
+  })
+
   it('공개와 대표 글을 고르면 값에 담는다', () => {
     const { values } = parsePostForm(form({ published: 'on', pinned: 'on' }))
     expect(values.draft).toBe(false)
