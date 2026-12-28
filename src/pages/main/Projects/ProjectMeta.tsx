@@ -4,7 +4,7 @@ import { MESSAGE } from "../../../constants/Text";
 import { IMAGE_INFO } from "../../../constants/ImageInfo";
 import SkillChip from "../../../components/common/SkillChip";
 
-// 링크 아이콘 순서. 값이 있는 링크만 그린다 (DESIGN.md §9 2026-10-12).
+// 링크 아이콘 순서. 값이 있는 링크만 그린다 (DESIGN.md §7.8).
 const LINK_ICONS: { key: keyof ProjectLinks; icon: string; alt: string }[] = [
   { key: "github", icon: "/images/icons/github-mark.svg", alt: IMAGE_INFO.PROJECT_GITHUB_ALT },
   { key: "figma", icon: "/images/icons/skills/Figma.svg", alt: IMAGE_INFO.PROJECT_FIGMA_ALT },

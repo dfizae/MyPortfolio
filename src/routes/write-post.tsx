@@ -59,7 +59,7 @@ export async function clientAction({ params, request }: Route.ClientActionArgs):
   if (Object.keys(errors).length > 0) return { errors }
   const isNew = params.id === NEW
 
-  // 주소를 비워 두면 글의 날짜로 채운다 (DESIGN.md §9 2026-12-17). 그림을 올리기 전에 정해, 여기서 막히면 올린 그림이 남지 않게 한다.
+  // 주소를 비워 두면 글의 날짜로 채운다 (DESIGN.md §7.7). 그림을 올리기 전에 정해, 여기서 막히면 올린 그림이 남지 않게 한다.
   let slug = typed.slug
   if (!slug) {
     try {

@@ -42,7 +42,7 @@ const faceOpacity = (isShown: boolean) => (isShown ? "opacity-100" : "opacity-0"
 
 // 오른쪽 장: 프로젝트 한 건을 담는 칸 하나. 이름, 기간, 링크 아래에 처음에는 소개와 기술을 보여 준다.
 // 커서를 올리면 문제 해결 사례로 바뀌고 벗어나면 소개로 돌아온다. 칸을 누르면 사례를 고정한다(키보드와 터치는 누르기로 바꾼다)
-// (DESIGN.md §7 프로젝트 책, §9 2026-12-06).
+// (DESIGN.md §7 프로젝트 책, §7.6).
 function ProjectPanel({ project }: { project: Project }) {
   const [isPinned, setIsPinned] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -185,7 +185,7 @@ type ProjectBookProps = { mainProjects: Project[]; publishingProjects: Project[]
 
 // 프로젝트를 책처럼 펼쳐 보는 묶음 (lg 이상). 펼침 하나에 프로젝트 하나(왼쪽 장은 화면, 오른쪽 장은 내용 칸), 마지막 펼침에 퍼블리싱 작업을 둔다.
 // 첫 프로젝트가 펼쳐진 채로 시작한다. 책의 좌우 버튼과 좌우 화살표 키로 넘기고,
-// 책 오른쪽 위에 지금 위치를 진행 막대와 쪽수로 보여 준다. 막대의 칸을 누르면 그 펼침으로 바로 간다 (DESIGN.md §7 프로젝트 책, §9 2026-12-11).
+// 책 오른쪽 위에 지금 위치를 진행 막대와 쪽수로 보여 준다. 막대의 칸을 누르면 그 펼침으로 바로 간다 (DESIGN.md §7 프로젝트 책, §7.6).
 export default function ProjectBook({ mainProjects, publishingProjects }: ProjectBookProps) {
   const [spreadIndex, setSpreadIndex] = useState(0);
   // 한 번이라도 넘겼는지. 처음 그릴 때(빌드 때 만든 HTML 포함)는 내용이 바로 보여야 해서 넘긴 뒤에만 나타나는 효과를 건다.

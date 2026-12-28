@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 하네스 무결성 검사: 미러 동기화, JSON 유효성, 스킬 잠금, 규칙·스킬 frontmatter, 진입점 연결, 문서가 가리키는 경로, DESIGN.md §9와 §10 항목 수
+// 하네스 무결성 검사: 미러 동기화, JSON 유효성, 스킬 잠금, 규칙·스킬 frontmatter, 진입점 연결, 문서가 가리키는 경로, DESIGN.md 절 구성
 //
 //   node scripts/check-harness.cjs            통과하면 한 줄, 실패하면 실패한 항목만 출력 (에이전트 토큰 절약)
 //   node scripts/check-harness.cjs --verbose  항목별 결과를 모두 출력
@@ -178,53 +178,35 @@ section("하네스 문서가 가리키는 경로가 있는지");
   } else log(`  OK 경로 ${count}개`);
 }
 
-section("DESIGN.md §9, §10 항목 수와 형식");
+section("DESIGN.md 절 구성");
 {
-  // §9(쌓인 규칙)와 §10(미결 질문)에는 새 항목을 더하지 않는다. 새 규칙은 그 요소나 값을 다루는 절(§1~§8)에 적고,
-  // 아직 정하지 않은 것은 그 절에 빈칸으로 둔다(CLAUDE.md "작업 관례"). 따로 모으는 절은 덧붙이기만 하게 된다:
-  // §9는 96개까지 쌓여 문서의 절반이 됐었고, §10에는 닫힌 질문이 취소선으로 남아 열린 질문이 묻혔었다.
-  // 한도는 지금 항목 수와 같게 둔다. 늘면 실패하고, 줄였으면 이 숫자도 낮춰야 통과한다(다시 늘 자리를 남기지 않는다).
-  // 올리는 일은 검사를 느슨하게 하는 것이라 먼저 묻는다(AGENTS.md "작업 범위와 승인").
-  const DESIGN_RULES_MAX = 59;
-  const DESIGN_OPEN_MAX = 5;
+  // DESIGN.md는 §0~§8로 끝난다. 규칙은 그 요소나 값을 다루는 절에 이유와 함께 적고,
+  // 아직 정하지 않은 것은 그 절에 빈칸으로 둔다(CLAUDE.md "작업 관례").
+  // 맨 뒤에 따로 모으는 절은 덧붙이기만 하게 된다: "작업하며 쌓인 규칙" 절은 96개까지 쌓여 문서의 절반이 됐었고,
+  // "미결 질문" 절에는 닫힌 질문이 취소선으로 남아 열린 질문이 묻혔었다. 두 절의 항목을 해당 절로 옮기고 절을 없앴다.
+  // 절을 더하려면 이 숫자를 올려야 한다. 올리는 일은 먼저 묻는다(AGENTS.md "작업 범위와 승인").
+  const DESIGN_LAST_SECTION = 8;
   const file = "docs/DESIGN.md";
-  const text = fs.existsSync(file) ? fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") : "";
-  // n번 절의 글머리 항목. 절이 없으면 null.
-  const bulletsOf = (n) => {
-    const start = text.search(new RegExp(`^## ${n}\\. `, "m"));
-    if (start === -1) return null;
-    const rest = text.slice(start + 1);
-    const end = rest.search(/^## /m);
-    return (end === -1 ? rest : rest.slice(0, end)).split("\n").filter((l) => l.startsWith("- "));
-  };
-  const checkSection = (n, max, constant, where, checkFormat) => {
-    const bullets = bulletsOf(n);
-    if (bullets === null) {
-      // 한도가 0이면 절을 다 비우고 없앤 것이다. 그 밖에는 제목을 바꿔 검사를 비껴간 것일 수 있다.
-      if (max > 0) fail(`  FAIL: ${file} 에 "## ${n}. " 절이 없다`);
-      return 0;
-    }
-    checkFormat(bullets);
-    if (bullets.length > max) {
-      fail(`  FAIL: §${n} 항목 ${bullets.length}개 (한도 ${max}개)`);
-      log(`    §${n}에는 새 항목을 더하지 않는다. ${where}`);
-    } else if (bullets.length < max) {
-      fail(`  FAIL: §${n} 항목이 ${bullets.length}개로 줄었다 (한도 ${max}개). scripts/check-harness.cjs의 ${constant}를 ${bullets.length}로 낮춘다`);
-    }
-    return bullets.length;
-  };
   if (!fs.existsSync(file)) log(`  -- ${file} 없음 (로컬에만 두는 문서라 건너뜀)`);
   else {
-    const rules = checkSection(9, DESIGN_RULES_MAX, "DESIGN_RULES_MAX", "새 규칙은 그 요소나 값을 다루는 절(§1~§8)에 이유와 함께 적는다.", (bullets) => {
-      // 날짜 없는 글머리로 한도를 비껴가지 못하게 형식도 본다. 코드 주석이 "§9 날짜"로 항목을 가리킨다.
-      const malformed = bullets.filter((l) => !/^- \[\d{4}-\d{2}-\d{2}\] \S/.test(l));
-      for (const l of malformed.slice(0, 5)) fail(`  FAIL: §9 항목은 "- [YYYY-MM-DD] 규칙 — 왜"로 쓴다: ${l.slice(0, 60)}`);
+    const headings = fs.readFileSync(file, "utf8").split(/\r?\n/).filter((l) => l.startsWith("## "));
+    const numbers = headings.map((h) => {
+      const m = /^## (\d+)\. \S/.exec(h);
+      return m ? Number(m[1]) : NaN;
     });
-    const open = checkSection(10, DESIGN_OPEN_MAX, "DESIGN_OPEN_MAX", "아직 정하지 않은 것은 해당 절에 빈칸(___)으로 둔다.", (bullets) => {
-      // 답이 난 질문은 지운다. 취소선으로 남기면 열린 질문이 묻힌다.
-      for (const l of bullets.filter((b) => b.includes("~~")).slice(0, 5)) fail(`  FAIL: §10에 닫힌 항목(취소선)을 남기지 않는다: ${l.slice(0, 60)}`);
+    headings.forEach((h, i) => {
+      // 번호 없는 제목으로 검사를 비껴가지 못하게 한다.
+      if (Number.isNaN(numbers[i])) fail(`  FAIL: 절 제목은 "## 번호. 이름"으로 쓴다: ${h.slice(0, 60)}`);
+      else if (numbers[i] > DESIGN_LAST_SECTION) {
+        fail(`  FAIL: §${DESIGN_LAST_SECTION} 뒤에 절이 있다: ${h.slice(0, 60)}`);
+        log("    맨 뒤에 절을 덧붙이지 않는다. 규칙은 그 요소나 값을 다루는 절에, 아직 정하지 않은 것은 그 절에 빈칸(___)으로 적는다.");
+      }
     });
-    if (!current.failed) log(`  OK §9 ${rules}개, §10 ${open}개`);
+    for (let n = 0; n <= DESIGN_LAST_SECTION; n++) {
+      const count = numbers.filter((x) => x === n).length;
+      if (count !== 1) fail(`  FAIL: ${file} 에 "## ${n}. " 절이 ${count}개다 (하나여야 한다)`);
+    }
+    if (!current.failed) log(`  OK §0~§${DESIGN_LAST_SECTION}`);
   }
 }
 

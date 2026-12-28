@@ -98,7 +98,7 @@
 /* Paperlogy 글꼴 선언(@font-face)은 fonts.css에 있다. scripts/build-fonts.cjs가 만들고 root.tsx가 불러온다. */
 
 /* 기준 글자 크기로 화면 전체의 비율을 정한다. 크기와 간격이 모두 rem이라 같이 커지고 작아진다.
-   lg 이상은 100%, lg 미만은 110%다. 2026-12-01의 90% / 100%에서 모든 화면을 1.1배로 키웠다 (DESIGN.md §4, §9 2026-12-13). */
+   lg 이상은 100%, lg 미만은 110%다. 그 전의 90% / 100%에서 모든 화면을 1.1배로 키웠다 (DESIGN.md §4). */
 html {
   font-size: 110%;
   @variant lg {
@@ -111,11 +111,11 @@ body {
   font-family: 'Paperozi', sans-serif; /* 1. 기본 폰트를 body에 적용 */
   background-color: var(--color-canvas);
   color: var(--color-ink); /* 2. 기본 글자색 — 토큰 ink */
-  word-break: keep-all;     /* 3. 한글은 단어 단위로 줄바꿈 (DESIGN.md §9 2026-10-12) */
+  word-break: keep-all;     /* 3. 한글은 단어 단위로 줄바꿈 (DESIGN.md §3.2) */
   overflow-wrap: break-word; /*    한 단어가 칸보다 길 때만 단어 안에서 줄바꿈 (예: requestAnimationFrame으로) */
 }
 
-/* 블로그 글 본문 — 값은 docs/DESIGN.md §3.3. md에서 만든 HTML이라 클래스 대신 요소 선택자로 둔다 (§9 2026-11-23) */
+/* 블로그 글 본문 — 값은 docs/DESIGN.md §3.3. md에서 만든 HTML이라 클래스 대신 요소 선택자로 둔다 */
 @layer components {
   /* 형광펜 강조 (DESIGN.md §7 형광펜 강조). 바탕의 너비(background-size)는 ProfileInfo가 0%에서 100%로 바꾼다 (§5).
      줄이 바뀌면 줄마다 따로 칠하고, 양옆을 글자보다 조금 넓게 칠하되 자리는 차지하지 않게 같은 만큼 당긴다. */

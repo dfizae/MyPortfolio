@@ -1,5 +1,5 @@
 // 로고(MainLogo.svg)의 픽셀 글자 윤곽선. 로고의 좌표(1042 × 1042)를 그대로 옮겨, 첫 화면 로고 원 안에 로고와 같은 자리에 그린다.
-// 배경의 코드 화면은 public/images/pics/logo-code.webp 로 따로 둔다 (DESIGN.md §7 로고 원, §9 2026-11-30).
+// 배경의 코드 화면은 public/images/pics/logo-code.webp 로 따로 둔다 (DESIGN.md §7 로고 원, §7.2).
 export const LOGO_MARK = {
   viewBox: '0 0 1042 1042',
   // "*Dfizae*"

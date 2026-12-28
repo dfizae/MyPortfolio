@@ -9,22 +9,22 @@
     {
       "rule": "gray-on-color",
       "snippet": "text-slate-50 on bg-indigo-200",
-      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §2.2)"
     },
     {
       "rule": "gray-on-color",
       "snippet": "text-slate-100 on bg-indigo-200",
-      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §2.2)"
     },
     {
       "rule": "gray-on-color",
       "snippet": "text-slate-600 on bg-indigo-200",
-      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §2.2)"
     },
     {
       "rule": "ai-color-palette",
       "snippet": "text-indigo-900 on heading",
-      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §10)"
+      "why": "src에서 쓰지 않는 유틸리티. Tailwind가 문서의 클래스 문자열을 읽어 빌드 CSS에 만든 것이다(DESIGN.md §2.2)"
     },
     {
       "rule": "cramped-padding",

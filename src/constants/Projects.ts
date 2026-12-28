@@ -21,12 +21,12 @@ export type Project = {
   descriptions?: string[]; // 작업 포인트 (퍼블리싱 카드)
   cases?: ProjectCase[];   // 문제 → 해결 (앱·웹 프로젝트 카드)
   skill: string[];
-  links: ProjectLinks;     // 값이 있는 링크만 아이콘으로 그린다 (DESIGN.md §9 2026-10-12)
+  links: ProjectLinks;     // 값이 있는 링크만 아이콘으로 그린다 (DESIGN.md §7.8)
 };
 
 // 기술 칩의 아이콘과 바탕색. 키는 아래 skill에 적은 이름 그대로다. 여기 없는 기술은 아이콘 없이 기본 바탕으로 보인다.
-// 바탕은 그 기술의 아이콘 색을 연하게 쓴 것이다. 검정 계열 아이콘은 ink를 쓴다 (DESIGN.md §2.1 기술 칩 색, §9 2026-12-01).
-// React Native는 React, NativeWind는 Tailwind 아이콘을 같이 쓴다. WebRTC는 모니터 그림으로 대신한다 (DESIGN.md §9 2026-11-30).
+// 바탕은 그 기술의 아이콘 색을 연하게 쓴 것이다. 검정 계열 아이콘은 ink를 쓴다 (DESIGN.md §2.1 기술 칩 색).
+// React Native는 React, NativeWind는 Tailwind 아이콘을 같이 쓴다. WebRTC는 모니터 그림으로 대신한다 (DESIGN.md §7.5).
 export type SkillBadge = { icon?: string; tint: string };
 const SKILL_ICON_DIR = '/images/icons/skills';
 const SCREEN_DIR = '/images/screens';
@@ -54,8 +54,8 @@ export const SKILL_BADGES: Record<string, SkillBadge> = {
 };
 
 // 앱·웹 프로젝트 — 제출 PDF(2026-10-06) 2쪽과 같은 문장. 방방봐는 PDF 밖이라 git 기록(본인 커밋)으로 확인한 내용만
-// 여기록도 PDF 밖이다. 저장소 README와 git 기록으로 확인한 내용만 적었다 (DESIGN.md §9 2026-12-01)
-// 화면 이미지는 제출 PDF(Figma)의 캡처를 프로젝트마다 두 장씩 옮긴 것이다 (DESIGN.md §9 2026-12-11)
+// 여기록도 PDF 밖이다. 저장소 README와 git 기록으로 확인한 내용만 적었다 (DESIGN.md §7.6)
+// 화면 이미지는 제출 PDF(Figma)의 캡처를 프로젝트마다 두 장씩 옮긴 것이다 (DESIGN.md §7.6)
 export const mainProjects: Project[] = [
   {
     name: '여기록',
@@ -122,7 +122,7 @@ export const mainProjects: Project[] = [
   },
 ];
 
-// 웹 퍼블리싱 작업 — 아래 작은 묶음으로 보여 준다 (DESIGN.md §9 2026-10-12)
+// 웹 퍼블리싱 작업 — 아래 작은 묶음으로 보여 준다 (DESIGN.md §7.6)
 export const publishingProjects: Project[] = [
   {
     name: 'GLYF',

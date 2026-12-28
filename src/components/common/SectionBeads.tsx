@@ -34,7 +34,7 @@ export default function SectionBeads({ menus }: { menus: readonly string[] }) {
                 aria-current={isCurrent ? 'location' : undefined}
                 className="group relative flex h-10 w-6 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                {/* 지금 섹션의 이름은 본문과 겹치지 않는 너비(xl)에서만 늘 보인다 (DESIGN.md §9 2026-12-18) */}
+                {/* 지금 섹션의 이름은 본문과 겹치지 않는 너비(xl)에서만 늘 보인다 (DESIGN.md §7.3) */}
                 <span
                   className={`pointer-events-none absolute right-full whitespace-nowrap rounded-full bg-ink px-2 py-1 text-sm font-medium text-night-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 ${isCurrent ? 'xl:opacity-100' : ''}`}
                 >
