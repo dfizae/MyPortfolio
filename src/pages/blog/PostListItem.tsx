@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
-import { getCategory, getThumbnailUrl, type PostSummary } from '../../constants/Posts'
+import { getCategory, type PostSummary } from '../../constants/Posts'
 import useToday from '../../hooks/useToday'
 import { formatPostDate } from '../../utils/relativeDate'
+import PostThumbnail from './PostThumbnail'
 
 // 글 목록의 한 줄 (DESIGN.md §7 글 목록 행): 왼쪽에 분류, 제목, 두 줄까지의 요약, 날짜, 오른쪽에 썸네일(있는 글만).
 // 날짜는 서버가 준 HTML에는 그대로 있고, 브라우저에서 방문자의 오늘 기준으로 "3일 전"처럼 바뀐다.
@@ -23,18 +24,7 @@ export default function PostListItem({ post }: { post: PostSummary }) {
             {today ? formatPostDate(post.date, today) : post.date}
           </time>
         </span>
-        {/* 썸네일은 꾸밈이라 읽지 않게 한다. 링크의 이름은 제목이 맡는다 */}
-        {post.thumbnail && (
-          <img
-            src={getThumbnailUrl(post.thumbnail)}
-            alt=""
-            width={480}
-            height={320}
-            loading="lazy"
-            decoding="async"
-            className="aspect-3/2 w-24 shrink-0 rounded-lg border border-line bg-ink/5 object-cover md:w-40"
-          />
-        )}
+        {post.thumbnail && <PostThumbnail fileName={post.thumbnail} className="w-24 md:w-40" />}
       </Link>
     </li>
   )
