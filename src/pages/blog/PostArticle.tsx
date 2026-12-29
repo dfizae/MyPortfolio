@@ -4,6 +4,7 @@ import { MESSAGE } from '../../constants/Text'
 import { Toaster } from '../../components/ui/sonner'
 import BlogLayout from './BlogLayout'
 import CopyMarkdownButton from './CopyMarkdownButton'
+import PostBody from './PostBody'
 
 // 글 상세 화면: 홈으로 가는 링크, 분류, 날짜, 마크다운 복사 버튼, 제목, 그 아래 본문.
 export default function PostArticle({ post }: { post: Post }) {
@@ -25,8 +26,8 @@ export default function PostArticle({ post }: { post: Post }) {
           </div>
           <h1 className="text-3xl md:text-4xl font-bold leading-snug text-ink">{post.title}</h1>
         </header>
-        {/* 본문 HTML은 서버가 md에서 만든다. 스타일은 App.css의 .post-body (DESIGN.md §3.3) */}
-        <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
+        {/* 본문 HTML은 서버가 md에서 만든다 (posts.server.ts의 getPost) */}
+        <PostBody html={post.html} />
       </article>
       <Toaster />
     </BlogLayout>

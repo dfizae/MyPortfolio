@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger } from '../../componen
 import { POST_CATEGORIES, POST_SLUG_PATTERN, getThumbnailUrl } from '../../constants/Posts'
 import { MESSAGE } from '../../constants/Text'
 import { isSamePost, parsePostForm, type PostErrors, type PostValues } from '../../utils/postForm'
+import BodyTabs from './BodyTabs'
 import DeletePostButton from './DeletePostButton'
 import LeaveGuard from './LeaveGuard'
 import { FIELD_CLASS, FILE_FIELD_CLASS, LABEL_CLASS, PLAIN_BUTTON_CLASS, PRIMARY_BUTTON_CLASS } from './styles'
@@ -115,6 +116,9 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
   }, [errors])
 
   // 저장하면 post가 저장한 값으로 바뀌므로 지금 입력값과 견주면 된다.
+  // 미리보기는 본문 칸에 지금 쓰여 있는 값으로 만든다.
+  const bodyRef = useRef<HTMLTextAreaElement>(null)
+
   const hasUnsavedChanges = () => {
     const form = formRef.current
     if (form === null) return false
@@ -136,11 +140,13 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
 
       {/* 썸네일 그림 파일을 함께 보내려고 multipart로 보낸다 */}
       <Form id="post-form" ref={formRef} method="post" encType="multipart/form-data">
-        {/* 1단계: 본문 */}
+        {/* 1단계: 본문. 편집과 미리보기를 탭으로 바꿔 본다 */}
         <div hidden={step !== 'body'}>
-          <Field id="body" label={MESSAGE.WRITE_FIELD_BODY} hint={MESSAGE.WRITE_FIELD_BODY_HINT}>
-            <textarea {...describe('body', undefined, true)} rows={20} defaultValue={post.body} className={`${FIELD_CLASS} font-mono leading-normal`} />
-          </Field>
+          <BodyTabs getMarkdown={() => bodyRef.current?.value ?? ''}>
+            <Field id="body" label={MESSAGE.WRITE_FIELD_BODY} hint={MESSAGE.WRITE_FIELD_BODY_HINT}>
+              <textarea {...describe('body', undefined, true)} ref={bodyRef} rows={20} defaultValue={post.body} className={`${FIELD_CLASS} font-mono leading-normal`} />
+            </Field>
+          </BodyTabs>
         </div>
 
         {/* 2단계: 글 정보 */}
