@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { createRoutesStub, Link, useActionData, useLoaderData } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -166,6 +166,72 @@ describe('글쓰기 폼', () => {
     // Then
     await waitFor(() => expect(screen.getByLabelText(MESSAGE.WRITE_FIELD_TITLE)).toBeInvalid())
     expect(slug).toHaveValue('')
+  })
+
+  describe('본문 미리보기', () => {
+    // 변환 코드(파서, 하이라이터)를 처음 불러올 때는 기본 대기 시간 1초를 넘길 수 있다.
+    const SLOW = { timeout: 5000 }
+
+    it('미리보기 탭을 누르면 지금 쓴 본문을 글 상세와 같은 HTML로 보여 준다', async () => {
+      // Given: 저장된 본문(## 본문) 뒤에 언어를 적은 코드 블록을 더 쓴다
+      const { user } = setup()
+      const body = await screen.findByLabelText(MESSAGE.WRITE_FIELD_BODY)
+      await user.type(body, '\n\n```ts\nconst port = 3478\n```')
+
+      // When
+      await user.click(screen.getByRole('tab', { name: MESSAGE.WRITE_TAB_PREVIEW }))
+
+      // Then: 제목 단계와 문법 클래스까지 글 상세의 변환과 같다. 편집 칸은 감춰진다
+      const panel = screen.getByRole('tabpanel', { name: MESSAGE.WRITE_TAB_PREVIEW })
+      expect(await within(panel).findByRole('heading', { level: 2, name: '본문' }, SLOW)).toBeInTheDocument()
+      expect(panel.querySelector('.post-body pre .hljs-keyword')).toHaveTextContent('const')
+      expect(screen.getByRole('tab', { name: MESSAGE.WRITE_TAB_PREVIEW })).toHaveAttribute('aria-selected', 'true')
+      expect(body).not.toBeVisible()
+    })
+
+    it('편집으로 돌아오면 쓴 내용이 남아 있고, 고친 뒤 다시 열면 고친 내용으로 보여 준다', async () => {
+      // Given: 미리보기를 한 번 본다
+      const { user } = setup()
+      const body = await screen.findByLabelText(MESSAGE.WRITE_FIELD_BODY)
+      await user.click(screen.getByRole('tab', { name: MESSAGE.WRITE_TAB_PREVIEW }))
+      await screen.findByRole('heading', { level: 2, name: '본문' }, SLOW)
+
+      // When: 편집으로 돌아와 한 줄을 더 쓰고 다시 연다
+      await user.click(screen.getByRole('tab', { name: MESSAGE.WRITE_TAB_EDIT }))
+      expect(body).toBeVisible()
+      expect(body).toHaveValue('## 본문')
+      await user.type(body, '\n\n### 덧붙인 제목')
+      await user.click(screen.getByRole('tab', { name: MESSAGE.WRITE_TAB_PREVIEW }))
+
+      // Then
+      expect(await screen.findByRole('heading', { level: 3, name: '덧붙인 제목' }, SLOW)).toBeInTheDocument()
+    })
+
+    it('본문이 비어 있으면 미리보기 자리에 안내를 보인다', async () => {
+      // Given
+      const { user } = setup()
+      await user.clear(await screen.findByLabelText(MESSAGE.WRITE_FIELD_BODY))
+
+      // When
+      await user.click(screen.getByRole('tab', { name: MESSAGE.WRITE_TAB_PREVIEW }))
+
+      // Then
+      expect(screen.getByRole('status')).toHaveTextContent(MESSAGE.WRITE_PREVIEW_EMPTY)
+    })
+
+    it('미리보기를 보다가 다음으로 넘어가 저장해도 본문이 함께 간다', async () => {
+      // Given: 본문을 고치고 미리보기 탭에 머문다
+      const { submitted, user } = setup()
+      await user.type(await screen.findByLabelText(MESSAGE.WRITE_FIELD_BODY), ' 추가')
+      await user.click(screen.getByRole('tab', { name: MESSAGE.WRITE_TAB_PREVIEW }))
+
+      // When
+      await goToInfo(user)
+      await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_SAVE }))
+
+      // Then
+      await waitFor(() => expect(submitted).toHaveBeenCalledWith(expect.objectContaining({ body: '## 본문 추가' })))
+    })
   })
 
   describe('나가기 확인', () => {

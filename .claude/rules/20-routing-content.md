@@ -4,6 +4,7 @@ paths:
   - "src/routes/**"
   - "src/root.tsx"
   - "src/utils/posts.server.ts"
+  - "src/utils/markdown.ts"
   - "src/constants/Posts.ts"
   - "src/utils/supabase.client.ts"
   - "supabase/**"
@@ -33,7 +34,8 @@ paths:
 
 ## 서버에서만 도는 코드
 
-- `src/utils/posts.server.ts`(글 읽기, md 파서)는 loader(`src/routes/**`, `src/root.tsx`)와 테스트에서만 import한다. 컴포넌트나 훅에서 import하면 파서가 브라우저 번들에 들어간다.
+- `src/utils/posts.server.ts`(글 읽기)는 loader(`src/routes/**`, `src/root.tsx`)와 테스트에서만 import한다.
+- md를 글 HTML로 바꾸는 `src/utils/markdown.ts`(파서, 하이라이터)는 두 곳에서만, 쓰는 순간에 `import()`로 불러온다: `posts.server.ts`의 `getPost`, 글쓰기 화면의 미리보기(`src/pages/write/BodyTabs.tsx`). 파일 맨 위에서 import하면 서버는 다른 화면도 새로 뜰 때 파서를 읽고, 브라우저는 방문자 모두가 파서를 받는다. 글 상세와 미리보기가 같게 나오도록 변환은 이 파일 하나에만 둔다.
 - `src/utils/supabase.client.ts`(로그인 상태가 있는 연결)는 `/write` 갈래의 `clientLoader`, `clientAction`, 이벤트 핸들러에서만 import한다. 다른 화면에서 import하면 방문자 모두가 supabase-js를 받는다.
 - 컴포넌트가 쓰는 글 타입과 상수는 `src/constants/Posts.ts`에서 가져온다.
 

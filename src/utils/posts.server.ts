@@ -1,11 +1,6 @@
 // Supabase의 글을 읽는다. 서버(빌드, 요청을 받는 loader)에서만 실행되고 브라우저 번들에는 들어가지 않는다.
 // 로그인하지 않은 방문자와 같은 권한으로 읽는다. 초안은 DB의 권한 규칙이 내주지 않는다.
 import { createClient } from '@supabase/supabase-js'
-import { unified } from 'unified'
-import remarkParse from 'remark-parse'
-import remarkGfm from 'remark-gfm'
-import remarkRehype from 'remark-rehype'
-import rehypeStringify from 'rehype-stringify'
 import { PINNED_POST_COUNT, POST_CATEGORIES, RECENT_POST_COUNT, type Post, type PostCategory, type PostSummary } from '../constants/Posts'
 import { SUPABASE } from '../constants/Supabase'
 import type { Database } from '../types/database'
@@ -51,19 +46,16 @@ export function pickPosts(posts: PostSummary[]): { pinned: PostSummary[]; recent
 }
 
 // 공개한 글 하나를 본문 HTML, md 원문과 함께 돌려준다. 없거나 초안이면 null.
-// md 안의 HTML 태그는 remark-rehype가 버리므로 화면에 들어가지 않는다.
-// 언어를 적은 코드 블록은 rehype-highlight가 낱말마다 문법 클래스(hljs-*)를 붙인다. 색은 App.css의 .post-body가 정한다(DESIGN.md §3.3).
-// 서버에서 붙이므로 방문자가 받는 자바스크립트는 늘지 않는다. 모르는 언어는 오류 없이 글자 그대로 둔다.
-// 하이라이터는 글 상세에서만 쓰므로 여기서, DB를 읽는 동안 함께 불러온다. 파일 맨 위에서 불러오면 글 목록 같은 다른 화면도 서버가 새로 뜰 때 언어 문법 파일 190여 개를 읽는다(색을 넣는 언어는 그중 기본 37개).
-// 글이 없을 때도 불러오므로, 배포한 서버에 패키지가 빠졌으면 공개한 글이 없어도 없는 글 주소에서 바로 드러난다.
+// md를 HTML로 바꾸는 코드(markdown.ts)는 글 상세에서만 쓰므로 여기서, DB를 읽는 동안 함께 불러온다.
+// 글이 없을 때도 불러오므로, 배포한 서버에 파서나 하이라이터 패키지가 빠졌으면 공개한 글이 없어도 없는 글 주소에서 바로 드러난다.
 export async function getPost(slug: string): Promise<Post | null> {
-  const [{ data, error }, { default: rehypeHighlight }] = await Promise.all([
+  const [{ data, error }, { renderMarkdown }] = await Promise.all([
     supabase.from('posts').select(`${SUMMARY_COLUMNS}, body`).eq('slug', slug).eq('draft', false).maybeSingle(),
-    import('rehype-highlight'),
+    import('./markdown'),
   ])
   if (error) throw new Error(`글을 읽지 못했다: ${error.message}`)
   if (!data) return null
   const { body, ...summary } = data
-  const html = String(await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeHighlight).use(rehypeStringify).process(body))
+  const html = await renderMarkdown(body)
   return { ...toSummary(summary), html, markdown: body.trim() }
 }

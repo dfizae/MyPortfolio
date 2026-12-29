@@ -23,13 +23,13 @@ framer-motion(등장·글자 애니메이션) · lenis(스무스 스크롤) · l
 
 - `src/root.tsx`(html 뼈대) · `src/routes.ts`(경로 목록) · `src/routes/`(라우트 모듈, `meta`) — React Router 프레임워크 모드. `react-router.config.ts`의 `prerender`에 넣은 경로(지금은 `/`)만 빌드 때 HTML이 만들어지고, 나머지는 요청 때 서버(Vercel 함수)가 렌더링한다. `vercel.json`은 프레임워크를 `react-router`로 지정한다.
 - `supabase/migrations/` — 글 테이블(`posts`), 글 썸네일을 두는 Storage 버킷(`post-images`), 권한 규칙 SQL. 공개한 글과 썸네일은 누구나 읽고, 초안 읽기와 쓰기, 그림 올리기는 사이트 주인만 한다. 주소와 공개 키는 `src/constants/Supabase.ts`, 타입은 `src/types/database.ts`
-- `src/utils/posts.server.ts` — 글을 DB에서 읽어 HTML로 바꾼다(서버에서만 실행). 분류와 홈 섹션 개수는 `src/constants/Posts.ts`.
+- `src/utils/posts.server.ts` — 글을 DB에서 읽는다(서버에서만 실행). md를 HTML로 바꾸는 코드는 `src/utils/markdown.ts`이고 글 상세와 글쓰기 화면의 미리보기가 함께 쓴다. 분류와 홈 섹션 개수는 `src/constants/Posts.ts`.
 - `src/pages/write/` `src/routes/write*.tsx` `src/routes/auth-callback.tsx` — 글쓰기 화면(`/write`). 브라우저에서만 돌고 GitHub로 로그인한 본인만 쓴다. 연결은 `src/utils/supabase.client.ts`, 썸네일을 줄여 올리는 코드는 `src/utils/thumbnail.client.ts`
 - `src/pages/blog/` — 글 목록, 글 상세, 분류별 목록 화면 (`/posts/:slug`, `/study`, `/retrospect`, `/algorithm`)
 - `src/pages/error/` — 없는 주소(404)와 오류 화면. `src/root.tsx`의 `ErrorBoundary`가 그린다
 - `src/pages/main/<Section>/` — 섹션별 컴포넌트 (Title · Profile · Posts · Skills · Projects · Contact). `index.tsx`가 컨테이너, 나머지는 프레젠터.
 - `src/components/common/` — 공용 (Gnb: 모든 페이지 위에 고정된 헤더, SkipLink: Tab을 처음 누르면 나타나 본문으로 건너뛰는 링크, MenuPanel: 블로그 글로 가는 여닫는 창, SectionBeads: 홈 오른쪽의 섹션 이동, ScrollFadeIn, AnimatedLetters, LottieIcon)
-- `src/components/ui/` — shadcn/ui에서 가져와 토큰으로 바꾼 부품 (sheet: 여닫는 창, sonner: 토스트, select: 선택 상자, alert-dialog: 확인 창). 설정은 `components.json`, 별칭 `#components/*`는 `package.json`의 `imports`
+- `src/components/ui/` — shadcn/ui에서 가져와 토큰으로 바꾼 부품 (sheet: 여닫는 창, sonner: 토스트, select: 선택 상자, alert-dialog: 확인 창, tabs: 탭). 설정은 `components.json`, 별칭 `#components/*`는 `package.json`의 `imports`
 - `src/constants/` — 데이터·문구. **`Text.ts`의 `MESSAGE`가 모든 사용자 노출 문구**, 그 외 `Projects.ts` `Skills.ts` `HyperLink.ts` `ImageInfo.ts`
 - `src/styles/App.css` — 전역 CSS, `@theme` 토큰
 - `src/styles/fonts.css` `src/assets/fonts/` — 글꼴 선언(@font-face)과 사이트 문구의 글자만 담은 글꼴 파일. `scripts/build-fonts.cjs`가 만든다. 직접 고치지 않는다 (DESIGN.md §3.1)
