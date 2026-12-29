@@ -30,6 +30,9 @@ export default defineConfig({
       build: {
         rollupOptions: {
           output: {
+            // 여러 화면이 함께 쓰는 작은 모듈은 저마다 파일 하나로 나뉘어 화면마다 받는 요청이 는다(썸네일 컴포넌트 340 B가 요청 하나였다).
+            // 실행할 때 부작용이 없는 2 kB 미만의 파일은 함께 받는 다른 파일에 합친다. 값을 더 키우면 화면이 쓰지 않는 코드까지 받는다.
+            experimentalMinChunkSize: 2000,
             manualChunks: {
               react: ['react', 'react-dom'],
               'framer-motion': ['framer-motion'],
