@@ -12,5 +12,24 @@ import rehypeStringify from 'rehype-stringify'
 // 언어를 적은 코드 블록은 rehype-highlight가 낱말마다 문법 클래스(hljs-*)를 붙인다. 색은 App.css의 .post-body가 정한다(DESIGN.md §3.3).
 // 모르는 언어는 오류 없이 글자 그대로 둔다.
 export async function renderMarkdown(markdown: string): Promise<string> {
-  return String(await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeHighlight).use(rehypeStringify).process(markdown))
+  return String(
+    await unified()
+      .use(remarkParse)
+      .use(remarkGfm)
+      .use(demoteTopHeadings)
+      .use(remarkRehype)
+      .use(rehypeHighlight)
+      .use(rehypeStringify)
+      .process(markdown),
+  )
+}
+
+type MarkdownNode = { type: string; depth?: number; children?: MarkdownNode[] }
+
+// 본문에 쓴 `#`(h1)을 `##`(h2)로 그린다. 페이지의 h1은 글 제목 하나만 둔다(DESIGN.md §3.3).
+function demoteTopHeadings() {
+  return function demote(node: MarkdownNode) {
+    if (node.type === 'heading' && node.depth === 1) node.depth = 2
+    node.children?.forEach(demote)
+  }
 }
