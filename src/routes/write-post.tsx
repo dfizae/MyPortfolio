@@ -38,7 +38,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   return { post }
 }
 
-// 저장(본문 단계의 임시저장 포함)과 삭제. 권한이 없으면 바뀐 줄이 없어 single()이 오류를 돌려준다.
+// 저장(본문 단계의 임시저장 포함)과 삭제, 그 뒤의 이동. 권한이 없으면 바뀐 줄이 없어 single()이 오류를 돌려준다.
 // 썸네일 그림은 Storage에 쌓이므로 더 쓰지 않게 된 그림(지운 글의 그림, 바꾸기 전의 그림, 저장에 실패한 글의 그림)은 여기서 지운다.
 export async function clientAction({ params, request }: Route.ClientActionArgs): Promise<{ errors: PostErrors } | Response> {
   const form = await request.formData()
@@ -95,7 +95,10 @@ export async function clientAction({ params, request }: Route.ClientActionArgs):
   const previous = String(form.get('savedThumbnail') ?? '')
   if (previous && previous !== values.thumbnail) await removeThumbnail(previous)
   toast.success(values.draft ? MESSAGE.WRITE_SAVED_DRAFT : MESSAGE.WRITE_SAVED_PUBLIC, TOAST)
-  return isNew ? redirect(`/write/${saved.id}`, { status: 303 }) : { errors: {} }
+  // "임시저장"은 쓰던 화면에 머문다. 새 글은 다시 저장할 때 같은 글을 고치도록 주소만 그 글의 것으로 바꾼다.
+  if (form.get('intent') === 'draft') return isNew ? redirect(`/write/${saved.id}`, { status: 303 }) : { errors: {} }
+  // "저장"은 글을 마무리하는 동작이라 화면을 옮긴다: 초안은 글쓰기 목록으로, 공개한 글은 그 글로 (DESIGN.md §7.7).
+  return redirect(values.draft ? '/write' : `/posts/${values.slug}`)
 }
 
 export default function WritePostRoute({ loaderData, actionData, params }: Route.ComponentProps) {

@@ -43,6 +43,11 @@ function act(fields: Record<string, string | File>, id = 'post-1') {
   return clientAction(args as unknown as Parameters<typeof clientAction>[0])
 }
 
+// 저장 뒤에 옮겨 가는 주소. 옮기지 않으면 null이다.
+function location(result: Awaited<ReturnType<typeof clientAction>>) {
+  return result instanceof Response ? result.headers.get('Location') : null
+}
+
 beforeEach(() => {
   db.result = { data: { id: 'post-1' }, error: null }
   db.saved.length = 0
@@ -61,7 +66,7 @@ describe('글 저장과 썸네일 (write-post clientAction)', () => {
     expect(storage.upload).toHaveBeenCalledWith(PICKED)
     expect(db.saved).toEqual([expect.objectContaining({ thumbnail: 'new-1.webp' })])
     expect(storage.remove).toHaveBeenCalledExactlyOnceWith('old-1.webp')
-    expect(result).toEqual({ errors: {} })
+    expect(location(result)).toBe('/write')
   })
 
   it('그림을 그대로 두면 올리지도 지우지도 않는다', async () => {
@@ -145,6 +150,54 @@ describe('글 저장과 썸네일 (write-post clientAction)', () => {
     expect(db.saved).toEqual([expect.objectContaining({ title: '', summary: '', body: '본문', draft: true })])
     expect(toast.success).toHaveBeenCalledWith(MESSAGE.WRITE_SAVED_DRAFT, expect.anything())
     expect(result).toEqual({ errors: {} })
+  })
+
+  it('새 글을 임시저장하면 그 글을 고치는 주소로 옮긴다', async () => {
+    // Given
+    db.result = { data: { id: 'post-9' }, error: null }
+
+    // When
+    const result = await act({ intent: 'draft', title: '', summary: '' }, 'new')
+
+    // Then
+    expect(location(result)).toBe('/write/post-9')
+  })
+
+  it('초안을 저장하면 글쓰기 목록으로 옮긴다', async () => {
+    const result = await act({})
+
+    expect(db.saved).toEqual([expect.objectContaining({ draft: true })])
+    expect(location(result)).toBe('/write')
+  })
+
+  it('공개로 저장하면 그 글의 주소로 옮긴다', async () => {
+    const result = await act({ published: 'on' })
+
+    expect(db.saved).toEqual([expect.objectContaining({ draft: false, slug: 'turn-server' })])
+    expect(toast.success).toHaveBeenCalledWith(MESSAGE.WRITE_SAVED_PUBLIC, expect.anything())
+    expect(location(result)).toBe('/posts/turn-server')
+  })
+
+  it('주소를 비운 글을 공개로 저장하면 날짜로 채운 주소로 옮긴다', async () => {
+    // Given
+    db.sameDay = { data: [{ slug: '2026-12-17' }], error: null }
+
+    // When
+    const result = await act({ published: 'on', slug: '' })
+
+    // Then
+    expect(location(result)).toBe('/posts/2026-12-17-2')
+  })
+
+  it('저장하지 못하면 화면을 옮기지 않는다', async () => {
+    // Given
+    db.result = { data: null, error: { code: '23505' } }
+
+    // When
+    const result = await act({ published: 'on' })
+
+    // Then
+    expect(result).toEqual({ errors: { slug: MESSAGE.WRITE_ERROR_SLUG_TAKEN } })
   })
 
   it('공개하는 글은 제목이나 요약이 비어 있으면 저장하지 않고 그 칸에 알린다', async () => {
