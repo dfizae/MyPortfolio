@@ -52,9 +52,20 @@ describe('parsePostForm', () => {
     expect(values.slug).toBe('')
   })
 
-  it('비운 칸과 모르는 분류를 칸마다 알린다', () => {
-    const { errors } = parsePostForm(form({ title: ' ', summary: '', date: '', category: 'diary' }))
+  it('공개하는 글은 비운 칸과 모르는 분류를 칸마다 알린다', () => {
+    const { errors } = parsePostForm(form({ published: 'on', title: ' ', summary: '', date: '', category: 'diary' }))
     expect(Object.keys(errors).sort()).toEqual(['category', 'date', 'summary', 'title'])
+  })
+
+  it('초안은 제목과 요약을 비워도 된다. 날짜와 분류는 초안에도 있어야 한다', () => {
+    expect(parsePostForm(form({ title: ' ', summary: '' })).errors).toEqual({})
+    expect(Object.keys(parsePostForm(form({ title: '', date: '', category: 'diary' })).errors).sort()).toEqual(['category', 'date'])
+  })
+
+  it('임시저장으로 보내면 공개하기를 골라 두었어도 초안이고, 제목과 요약을 비워도 된다', () => {
+    const { values, errors } = parsePostForm(form({ intent: 'draft', published: 'on', title: '', summary: '' }))
+    expect(values.draft).toBe(true)
+    expect(errors).toEqual({})
   })
 })
 

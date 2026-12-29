@@ -38,7 +38,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   return { post }
 }
 
-// 저장과 삭제. 권한이 없으면 바뀐 줄이 없어 single()이 오류를 돌려준다.
+// 저장(본문 단계의 임시저장 포함)과 삭제. 권한이 없으면 바뀐 줄이 없어 single()이 오류를 돌려준다.
 // 썸네일 그림은 Storage에 쌓이므로 더 쓰지 않게 된 그림(지운 글의 그림, 바꾸기 전의 그림, 저장에 실패한 글의 그림)은 여기서 지운다.
 export async function clientAction({ params, request }: Route.ClientActionArgs): Promise<{ errors: PostErrors } | Response> {
   const form = await request.formData()

@@ -28,15 +28,17 @@ export function parsePostForm(form: FormData): { values: PostValues; file: File 
     summary: text('summary'),
     body: raw('body'),
     pinned: form.has('pinned'),
-    draft: !form.has('published'),
+    // "임시저장"으로 보내면 공개하기를 골라 두었어도 초안으로 저장한다.
+    draft: form.get('intent') === 'draft' || !form.has('published'),
     thumbnail: text('thumbnail') || null,
   }
   const picked = form.get('thumbnailFile')
   const file = picked instanceof File && picked.size > 0 ? picked : null
 
   const errors: PostErrors = {}
-  if (!values.title) errors.title = MESSAGE.WRITE_ERROR_REQUIRED
-  if (!values.summary) errors.summary = MESSAGE.WRITE_ERROR_REQUIRED
+  // 제목과 요약은 공개하는 글에만 꼭 있어야 한다. 초안은 비운 채 저장한다(DESIGN.md §7.7).
+  if (!values.draft && !values.title) errors.title = MESSAGE.WRITE_ERROR_REQUIRED
+  if (!values.draft && !values.summary) errors.summary = MESSAGE.WRITE_ERROR_REQUIRED
   // 주소는 비워도 된다. 비우면 저장할 때 글의 날짜로 채운다(pickDateSlug, DESIGN.md §7.7).
   if (values.slug && !SLUG.test(values.slug)) errors.slug = MESSAGE.WRITE_ERROR_SLUG
   if (!DATE.test(values.date)) errors.date = MESSAGE.WRITE_ERROR_REQUIRED

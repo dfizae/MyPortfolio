@@ -14,12 +14,12 @@ const POST: PostValues = {
 const NO_ERRORS: PostErrors = {}
 
 // 폼이 보내는 값을 받아 두는 라우트 안에서 그린다. errorsOnSave를 주면 저장이 그 오류로 막힌다.
-function setup({ isNew = false, errorsOnSave }: { isNew?: boolean; errorsOnSave?: PostErrors } = {}) {
+function setup({ isNew = false, errorsOnSave, post = POST }: { isNew?: boolean; errorsOnSave?: PostErrors; post?: PostValues } = {}) {
   const submitted = vi.fn()
   const Stub = createRoutesStub([
     {
       path: '/write/:id',
-      Component: () => <PostEditor post={POST} isNew={isNew} errors={useActionData<{ errors: PostErrors }>()?.errors ?? NO_ERRORS} />,
+      Component: () => <PostEditor post={post} isNew={isNew} errors={useActionData<{ errors: PostErrors }>()?.errors ?? NO_ERRORS} />,
       action: async ({ request }) => {
         submitted(Object.fromEntries(await request.formData()))
         return errorsOnSave ? { errors: errorsOnSave } : null
@@ -166,6 +166,67 @@ describe('글쓰기 폼', () => {
     // Then
     await waitFor(() => expect(screen.getByLabelText(MESSAGE.WRITE_FIELD_TITLE)).toBeInvalid())
     expect(slug).toHaveValue('')
+  })
+
+  describe('임시저장', () => {
+    it('초안은 본문 단계에서 제목과 요약을 비운 채 두 단계의 값을 보내고 본문 단계에 머문다', async () => {
+      // Given: 제목과 요약을 아직 정하지 않은 새 글
+      const { submitted, user } = setup({ isNew: true, post: { ...POST, title: '', summary: '', body: '' } })
+      const body = await screen.findByLabelText(MESSAGE.WRITE_FIELD_BODY)
+      await user.type(body, '쓰던 본문')
+
+      // When
+      await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_SAVE_DRAFT }))
+
+      // Then
+      await waitFor(() => expect(submitted).toHaveBeenCalledWith(expect.objectContaining({ intent: 'draft', title: '', summary: '', body: '쓰던 본문', date: POST.date })))
+      expect(body).toBeVisible()
+      expect(body).toHaveValue('쓰던 본문')
+      expect(screen.getByRole('button', { name: MESSAGE.WRITE_NEXT })).toBeInTheDocument()
+    })
+
+    it('공개한 글에는 임시저장 버튼이 없다', async () => {
+      setup({ post: { ...POST, draft: false } })
+      await screen.findByLabelText(MESSAGE.WRITE_FIELD_BODY)
+
+      expect(screen.getByRole('button', { name: MESSAGE.WRITE_NEXT })).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: MESSAGE.WRITE_SAVE_DRAFT })).toBeNull()
+    })
+
+    it('초안의 글 정보 단계에는 임시저장 버튼이 없다', async () => {
+      const { user } = setup()
+      expect(await screen.findByRole('button', { name: MESSAGE.WRITE_SAVE_DRAFT })).toBeInTheDocument()
+
+      await goToInfo(user)
+
+      expect(screen.queryByRole('button', { name: MESSAGE.WRITE_SAVE_DRAFT })).toBeNull()
+    })
+
+    it('임시저장이 막히면 글 정보 단계를 열고 오류가 난 칸으로 옮겨 이유를 알린다', async () => {
+      // Given
+      const { user } = setup({ errorsOnSave: { slug: MESSAGE.WRITE_ERROR_SLUG_TAKEN } })
+
+      // When
+      await user.click(await screen.findByRole('button', { name: MESSAGE.WRITE_SAVE_DRAFT }))
+
+      // Then
+      const slug = screen.getByLabelText(MESSAGE.WRITE_FIELD_SLUG)
+      await waitFor(() => expect(slug).toHaveFocus())
+      expect(slug).toBeVisible()
+      expect(slug).toHaveAccessibleDescription(expect.stringContaining(MESSAGE.WRITE_ERROR_SLUG_TAKEN))
+      expect(screen.getByRole('heading', { level: 2, name: new RegExp(`2/2 ${MESSAGE.WRITE_STEP_INFO}`) })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: MESSAGE.WRITE_SAVE })).toBeInTheDocument()
+    })
+
+    it('글 정보 단계의 저장은 초안이면 제목을 비워도 보낸다', async () => {
+      const { submitted, user } = setup({ post: { ...POST, title: '', summary: '' } })
+      await goToInfo(user)
+
+      await user.click(screen.getByRole('button', { name: MESSAGE.WRITE_SAVE }))
+
+      await waitFor(() => expect(submitted).toHaveBeenCalledWith(expect.objectContaining({ title: '', summary: '' })))
+      expect(submitted.mock.calls[0][0]).not.toHaveProperty('intent')
+    })
   })
 
   describe('본문 미리보기', () => {
