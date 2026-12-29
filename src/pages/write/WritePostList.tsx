@@ -37,7 +37,8 @@ export default function WritePostList({ posts, onLogout }: { posts: WritePostIte
                   <time dateTime={post.date}>{post.date}</time>
                   {post.draft && <span className="font-bold text-ink">{MESSAGE.WRITE_DRAFT_LABEL}</span>}
                 </span>
-                <span className="text-2xl font-bold">{post.title}</span>
+                {/* 임시저장한 초안은 제목이 없을 수 있다 */}
+                <span className={`text-2xl font-bold ${post.title ? '' : 'text-ink-muted'}`}>{post.title || MESSAGE.WRITE_UNTITLED}</span>
               </Link>
             </li>
           ))}

@@ -91,6 +91,7 @@ type PostEditorProps = { post: PostValues; isNew: boolean; errors: PostErrors }
 
 // 글 하나를 쓰거나 고치는 폼. 본문 단계와 글 정보 단계로 나눠 보인다 (DESIGN.md §7 글쓰기 단계).
 // 폼은 하나다. 보이지 않는 단계의 칸도 그대로 남아 있어 저장할 때 두 단계의 값이 함께 간다.
+// 초안은 본문 단계에서 "임시저장"으로도 저장한다. 제목과 요약은 공개할 때만 꼭 있어야 한다 (DESIGN.md §7.7).
 // 저장과 삭제는 write-post 라우트의 clientAction이 맡는다.
 // 입력값을 상태로 들고 있지 않아 저장에 실패해도 쓴 내용이 그대로 남는다.
 export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
@@ -107,6 +108,13 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
     flushSync(() => setStep(next))
     window.scrollTo(0, 0)
     stepTitleRef.current?.focus({ preventScroll: true })
+  }
+
+  // 오류가 나는 칸은 모두 글 정보 단계에 있다. 본문 단계에서 보낸 임시저장이 막히면 그 단계를 연다.
+  const [shownErrors, setShownErrors] = useState(errors)
+  if (errors !== shownErrors) {
+    setShownErrors(errors)
+    if (Object.keys(errors).length > 0) setStep('info')
   }
 
   // 저장이 막히면 잘못된 첫 칸으로 옮긴다. 저장 버튼은 화면 맨 아래라 위쪽 칸의 오류가 보이지 않는다.
@@ -152,7 +160,7 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
         {/* 2단계: 글 정보 */}
         <div hidden={step !== 'info'} className="flex flex-col gap-6">
           <Field id="title" label={MESSAGE.WRITE_FIELD_TITLE} error={errors.title}>
-            <input {...describe('title', errors.title)} type="text" required autoComplete="off" defaultValue={post.title} className={FIELD_CLASS} />
+            <input {...describe('title', errors.title)} type="text" autoComplete="off" defaultValue={post.title} className={FIELD_CLASS} />
           </Field>
 
           {/* 주소, 날짜, 분류 */}
@@ -188,7 +196,7 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
           </div>
 
           <Field id="summary" label={MESSAGE.WRITE_FIELD_SUMMARY} hint={MESSAGE.WRITE_FIELD_SUMMARY_HINT} error={errors.summary}>
-            <textarea {...describe('summary', errors.summary, true)} required rows={2} defaultValue={post.summary} className={`${FIELD_CLASS} leading-normal`} />
+            <textarea {...describe('summary', errors.summary, true)} rows={2} defaultValue={post.summary} className={`${FIELD_CLASS} leading-normal`} />
           </Field>
 
           <ThumbnailField key={post.thumbnail ?? ''} saved={post.thumbnail} error={errors.thumbnailFile} />
@@ -226,9 +234,17 @@ export default function PostEditor({ post, isNew, errors }: PostEditorProps) {
           {!isNew && <DeletePostButton isBusy={isBusy} isDeleting={isDeleting} />}
           {/* key로 두 버튼을 다른 요소로 둔다. 같은 요소면 "다음"을 누르는 동안 type이 submit으로 바뀌어 폼이 바로 저장된다. */}
           {step === 'body' ? (
-            <button key="next" type="button" onClick={() => goTo('info')} disabled={isBusy} className={PRIMARY_BUTTON_CLASS}>
-              {MESSAGE.WRITE_NEXT}
-            </button>
+            <>
+              {/* 공개한 글에는 두지 않는다: 초안으로 저장하면 글이 내려간다. 보이지 않는 단계의 칸은 브라우저가 검사하지 않게 하고 clientAction이 본다. */}
+              {post.draft && (
+                <button type="submit" form="post-form" name="intent" value="draft" formNoValidate disabled={isBusy} className={PLAIN_BUTTON_CLASS}>
+                  {isSaving ? MESSAGE.WRITE_SAVING : MESSAGE.WRITE_SAVE_DRAFT}
+                </button>
+              )}
+              <button key="next" type="button" onClick={() => goTo('info')} disabled={isBusy} className={PRIMARY_BUTTON_CLASS}>
+                {MESSAGE.WRITE_NEXT}
+              </button>
+            </>
           ) : (
             <button key="save" type="submit" form="post-form" disabled={isBusy} className={PRIMARY_BUTTON_CLASS}>
               {isSaving ? MESSAGE.WRITE_SAVING : MESSAGE.WRITE_SAVE}

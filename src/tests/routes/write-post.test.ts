@@ -29,6 +29,7 @@ vi.mock('../../utils/supabase.client', () => {
 vi.mock('../../utils/thumbnail.client', () => ({ uploadThumbnail: storage.upload, removeThumbnail: storage.remove }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 
+import { toast } from 'sonner'
 import { clientAction } from '../../routes/write-post'
 
 const PICKED = new File(['그림'], 'photo.png', { type: 'image/png' })
@@ -134,6 +135,23 @@ describe('글 저장과 썸네일 (write-post clientAction)', () => {
     expect(storage.upload).not.toHaveBeenCalled()
     expect(db.saved).toEqual([])
     expect(result).toEqual({ errors: {} })
+  })
+
+  it('임시저장은 제목과 요약이 비어 있어도, 공개하기를 골라 두었어도 초안으로 저장한다', async () => {
+    // When
+    const result = await act({ intent: 'draft', published: 'on', title: '', summary: '' })
+
+    // Then
+    expect(db.saved).toEqual([expect.objectContaining({ title: '', summary: '', body: '본문', draft: true })])
+    expect(toast.success).toHaveBeenCalledWith(MESSAGE.WRITE_SAVED_DRAFT, expect.anything())
+    expect(result).toEqual({ errors: {} })
+  })
+
+  it('공개하는 글은 제목이나 요약이 비어 있으면 저장하지 않고 그 칸에 알린다', async () => {
+    const result = await act({ published: 'on', title: '', summary: '' })
+
+    expect(db.saved).toEqual([])
+    expect(result).toEqual({ errors: { title: MESSAGE.WRITE_ERROR_REQUIRED, summary: MESSAGE.WRITE_ERROR_REQUIRED } })
   })
 
   it('글을 지우면 그 글의 그림도 지운다', async () => {
