@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { MemoryRouter } from 'react-router'
 import Posts from '../../../pages/main/Posts'
-import type { PostSummary } from '../../../constants/Posts'
+import { getThumbnailUrl, type PostSummary } from '../../../constants/Posts'
 import { MESSAGE } from '../../../constants/Text'
 
 const post = (slug: string, overrides: Partial<PostSummary> = {}): PostSummary => ({
@@ -43,5 +43,18 @@ describe('홈 Posts 섹션', () => {
     )
     expect(screen.queryByText(MESSAGE.POSTS_PINNED_TITLE)).not.toBeInTheDocument()
     expect(screen.getByText(MESSAGE.POSTS_RECENT_TITLE)).toBeInTheDocument()
+  })
+
+  it('대표 글 카드는 썸네일이 있는 글에만 그림을 그리고, 그림은 링크의 이름에 섞이지 않는다', () => {
+    render(
+      <MemoryRouter>
+        <Posts pinned={[post('turn-server', { pinned: true, thumbnail: 'abc-123.webp' }), post('ai-screens', { pinned: true })]} recent={[]} />
+      </MemoryRouter>,
+    )
+
+    const image = screen.getByRole('link', { name: /turn-server 제목/ }).querySelector('img')
+    expect(image).toHaveAttribute('src', getThumbnailUrl('abc-123.webp'))
+    expect(image).toHaveAttribute('alt', '')
+    expect(screen.getByRole('link', { name: /ai-screens 제목/ }).querySelector('img')).toBeNull()
   })
 })
