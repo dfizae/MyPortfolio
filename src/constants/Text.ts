@@ -12,8 +12,7 @@ export const MESSAGE = Object.freeze({
     BLOG_TITLE: "블로그", // 브라우저 탭 제목
     // 글 목록 화면의 머리말: 작은 영문 라벨, 제목, 설명 (DESIGN.md §6, §7 글 목록 머리말)
     BLOG_LABEL: "BLOG",
-    BLOG_HEADING: "문제를 풀며 남긴 기록",
-    BLOG_DESCRIPTION: "프로젝트에서 막힌 곳과 푼 방법, 그 과정에서 공부한 것을 적습니다.",
+    BLOG_HEADING: "CS 지식과 공부 기록을 남기기 위해 만든 블로그 공간입니다.",
     BLOG_TAB_ALL: "전체", // 글 목록의 분류 탭에서 모든 글을 보는 탭
     POSTS_SECTION_TITLE: "Posts",
     POSTS_PINNED_TITLE: "대표 글",

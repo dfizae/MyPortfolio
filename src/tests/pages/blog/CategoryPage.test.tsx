@@ -36,14 +36,13 @@ function renderPage(posts: PostSummary[], { path = '/blog', navCategoryIds = [] 
 }
 
 describe('글 목록 화면 (전체 목록 /blog)', () => {
-  it('글이 없으면 머리말(라벨, 제목, 설명)과 안내 문구를 보여 준다', async () => {
+  it('글이 없으면 머리말(라벨, 제목)과 안내 문구를 보여 준다', async () => {
     // Given, When
     renderPage([])
 
     // Then
     expect(await screen.findByRole('heading', { level: 1, name: MESSAGE.BLOG_HEADING })).toBeInTheDocument()
     expect(screen.getByText(MESSAGE.BLOG_LABEL)).toBeInTheDocument()
-    expect(screen.getByText(MESSAGE.BLOG_DESCRIPTION)).toBeInTheDocument()
     expect(screen.getByText(MESSAGE.POSTS_EMPTY)).toBeInTheDocument()
   })
 
