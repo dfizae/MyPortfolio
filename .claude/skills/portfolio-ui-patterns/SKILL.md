@@ -62,6 +62,7 @@ metadata:
 ### 글 목록, 글 상세 (`src/pages/blog/`)
 
 - 글 상세는 본문 칸 너비에, 글 목록은 그보다 조금 넓은 목록 칸 너비에 맞춰 가운데에 둔다(§3.3 "페이지의 틀", `BlogLayout.tsx`).
+- 글 상세는 헤더 바로 아래에 화면 너비를 다 쓰는 머리말 띠가 있고 그 아래 본문 칸이 온다(§7 글 상세 머리말, `BlogLayout.tsx`의 `hero`). 조회수와 좋아요 수는 화면이 뜬 뒤 브라우저에서 받는다(`src/hooks/usePostStats.ts`, 규칙 20).
 - 글 목록 화면은 머리말(`CategoryPage.tsx`), 분류 탭(`CategoryTabs.tsx`), 선으로 나눈 행(`PostList.tsx`, `PostListItem.tsx`) 순서다(§7 글 목록 머리말, 분류 탭, 글 목록 행). 행의 썸네일은 있는 글에만 그리고, 날짜는 브라우저에서 며칠 전인지로 바꾼다(`src/hooks/useToday.ts`). 카드는 홈의 대표 글(`src/pages/main/Posts/PostCard.tsx`)에만 쓴다.
 - 본문 스타일은 `App.css`의 `.post-body` 아래 요소 선택자로만 바꾼다. md가 만든 HTML에는 클래스를 붙일 수 없다(§3.3). 코드 블록 안 낱말의 문법 클래스(`hljs-*`)만 md 변환(`src/utils/markdown.ts`)이 붙이고, 그 색도 `.post-body` 아래에서 토큰으로 정한다. 글쓰기 화면의 미리보기도 같은 변환과 `.post-body`(`PostBody.tsx`)를 쓴다.
 - 분류에 글이 없으면 목록 대신 `MESSAGE.POSTS_EMPTY`를 보인다(`CategoryPage.tsx`). 글이 없는 분류는 탭에도 보이지 않는다.
