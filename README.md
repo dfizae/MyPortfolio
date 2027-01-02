@@ -1,186 +1,197 @@
-## 💡 우아한 테크코스 프리코스 4, 5주차 오픈 미션
+# Dfizae's blog & portfolio
 
+신입 프론트엔드 개발자 김재영의 포트폴리오 겸 블로그. 소개, 프로젝트, 문제 해결 기록을 링크 하나로 전달하는 사이트.
 
-### 🎯 미션 주제명
-**🌐 Frontend Portfolio**
+[![CI](https://img.shields.io/github/actions/workflow/status/dfizae/MyPortfolio/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/dfizae/MyPortfolio/actions/workflows/ci.yml)
+![React 19](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)
+![React Router 8](https://img.shields.io/badge/React_Router-8-ca4245?style=flat-square&logo=reactrouter&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3fcf8e?style=flat-square&logo=supabase&logoColor=white)
 
-### 🖥️ 관련 링크
-|목록|링크|비고|
-|:--|:--|:--|
-|`figma`|[피그마 작업물 링크](https://www.figma.com/design/7xNMlfJ2XTmViY1xzcIreq/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4-%EA%B9%80%EC%9E%AC%EC%98%81?node-id=3-5&t=jt0ecp2aciODJ4b5-1)||
-|`vercel`|[웹사이트 vercel 링크](https://pf-flax-mu.vercel.app/)|웹사이트 열람 시 전체화면 권장|
-|`velog`|[오픈 미션 회고록 링크](https://velog.io/@dfizae/%ED%94%84%EB%A6%AC%EC%BD%94%EC%8A%A4-4-5%EC%A3%BC%EC%B0%A8-%EC%98%A4%ED%94%88-%EB%AF%B8%EC%85%98-%ED%9A%8C%EA%B3%A0%EB%A1%9D)||
+| 구분 | 링크 |
+| :-- | :-- |
+| 배포 | [pf-flax-mu.vercel.app](https://pf-flax-mu.vercel.app/) (로그인 없이 열람) |
+| 회고 | [프리코스 오픈 미션 회고 (velog)](https://velog.io/@dfizae/%ED%94%84%EB%A6%AC%EC%BD%94%EC%8A%A4-4-5%EC%A3%BC%EC%B0%A8-%EC%98%A4%ED%94%88-%EB%AF%B8%EC%85%98-%ED%9A%8C%EA%B3%A0%EB%A1%9D) |
+| 디자인 | [Figma 작업 파일](https://www.figma.com/design/7xNMlfJ2XTmViY1xzcIreq/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4-%EA%B9%80%EC%9E%AC%EC%98%81?node-id=3-5) |
 
-## 🚀 프로젝트를 통해 기대하는 성장
-이번 미션의 목표는 단순히 포트폴리오를 **완성하는 것**에 그치지 않고,
-프리코스에서 배운 **테스트의 중요성**을 실제로 적용하고 **새로운 기술 스택**에 도전하며 `React` 개발자로서 한 단계 더 성장하는 것입니다.
+- **무엇**: 홈 한 페이지(소개, 기술, 프로젝트, 문의)와 직접 만든 블로그(글 목록, 글 상세, 글쓰기 화면)
+- **역할**: 1인 개발 (기획, 디자인, 개발, 배포)
+- **성과**
+  - [홈 LCP 추정값의 흔들림 2.5 ~ 7.1초 → 2.2 ~ 2.4초](#case-1) (10회 측정의 범위)
+  - [글 상세를 CDN 캐시에 둔 채 조회수와 좋아요를 집계하는 구조](#case-2) (JS 파일 16개 그대로, 요청 2개 추가)
+  - [한글 글꼴 파일 800 KB → 121 KB](#case-3) (약 85% 감소)
+  - 단위 테스트 171개, E2E 24개, 푸시마다 CI 7단계
 
-## 🎯 프로젝트를 시작하게 된 계기
-제가 개발자가 되고 싶은 동기는 **사람들에게 편리함과 유용함을 제공하는 웹 서비스를 만드는 것**입니다.
-제가 추구하는 개발자가 되기 위해 필요한 태도인 "끊임없는 학습"과 "지식 공유"라는 태도는, 
-**지속적으로 배우며 성장하는 개발자를 지향**하는 우테코 프리코스의 가치와 일치했습니다.
+## 스크린샷
 
-프리코스의 핵심주제는 **끊임없이 도전하고 도전 과정에 몰입하는 것** 입니다.
-그래서 이 과정에서 미션의 결과도 중요하지만, 이 코스 기간 동안 새로운 도전에 **몰입**하여, 
-제가 **더 나은 개발자로 성장하자는 과정에 주안점**을 두었습니다.
+<p>
+  <img src=".github/readme/home-1440.png" alt="1440 너비의 홈 첫 화면. 가운데에 Dfizae 로고 원, 그 아래 한 줄 소개와 블로그 가기 버튼" width="72%">
+  <img src=".github/readme/home-390.png" alt="390 너비의 홈 첫 화면. 로고 원, 두 줄 소개, 블로그 가기 버튼이 세로로 배치" width="21%">
+</p>
+<p>
+  <img src=".github/readme/projects-1440.png" alt="1440 너비의 홈 Projects 섹션. 프로젝트 카드 한 장에 앱 화면 두 장, 프로젝트 이름과 기간, 한 줄 설명, 역할, 기술 칩이 있고 좌우 버튼으로 다섯 프로젝트를 넘김" width="72%">
+</p>
 
-로또, 자동차 경주, 문자열 계산기 등 다양한 미션을 수행하며
-처음 접하는 개념에 부딪히고, 수없이 시행착오를 겪었지만
-그 도전에 몰입하는 과정 속에서 **문제를 해결하고, 함께 배우며 성장하는 즐거움** 을 알게 되었습니다.
+## 내 역할
 
-특히 **피어 리뷰**를 통해 **`JEST` 테스트 코드의 장점과 중요성**을 배운 것은 큰 수확이었습니다. 
-이는 **테스트 코드를 내 프론트엔드 분야에 어떻게 효과적으로 적용할 수 있을까?**라는 **즐거운 고민**으로 이어졌습니다.
+1인 개발. 기획부터 배포와 운영까지 전 과정 담당.
 
-그러던 중, **프리코스 경험 기반으로 미션을 설계하고 구현한다**는 마지막 오픈 미션을 만났습니다.
-이는 저의 '즐거운 고민'과 "지금까지의 성장 과정을 어떻게 증명할까?"라는 두 질문을 한 번에 해결할 기회였습니다.
+- **기획**: 화면 구성, 글 분류(공부, 회고, 알고리즘), 경로별 렌더링 방식 결정
+- **디자인**: Figma 와이어프레임, 색과 글자와 간격 토큰 정의
+- **개발**: 화면, 글 DB와 권한 규칙, 글쓰기 화면, 단위 테스트와 E2E
+- **배포**: Vercel 배포, GitHub Actions CI 구성, CI를 통과한 PR 24건을 main에 병합
 
-그래서 이번 미션의 주제를, 
-프리코스에서 배운 테스트의 중요성을 실천하는 동시에 
-저의 성장 과정을 기록하는 **테스트 프레임워크를 접목시킨 포트폴리오 웹사이트**로 정했습니다.
+## 핵심 기능
 
-이 프로젝트는 단순한 자기소개 페이지가 아닌,
-**끊임없이 배우고 시도하며 성장하는 개발자로서의 기록**이자,
-우테코 프리코스의 핵심 가치인 **도전과 몰입**을 실천하는 제 마음가짐이 담겨있습니다.
+- **홈 한 페이지**: Title, Profile, Posts, Skills, Projects, Contact 섹션. 섹션 이동 메뉴, 스크롤 등장 효과, Contact 폼(Formspree)
+- **블로그**: 글 목록과 분류 탭, 글 상세(마크다운, 코드 하이라이트, 마크다운 복사, 썸네일 바탕 머리말)
+- **글쓰기 화면**: GitHub 로그인한 주인만 사용. 초안 저장, 편집과 미리보기 탭, 썸네일을 브라우저에서 줄여 업로드. 권한은 DB 규칙(RLS)으로 제한
+- **조회수와 좋아요**: 글 상세에만 표시. 글마다 숫자 두 개만 저장하고 방문자를 알아볼 값은 저장하지 않음
+- **경로별 렌더링**: 화면의 성격에 맞춰 세 방식으로 분리
 
+| 경로 | 방식 | 캐시 |
+| :-- | :-- | :-- |
+| `/` | 빌드 때 HTML 생성 | 정적 파일 |
+| `/blog`, `/study`, `/retrospect`, `/algorithm`, `/posts/:slug` | 요청 때 서버 렌더링 | CDN 60초, 만료 뒤 600초 동안 이전 응답 제공 |
+| `/write` | 브라우저 렌더링 | 없음 |
 
-- **프리코스에서 경험한 기능 활용**: `Jest`를 위시한 테스트 라이브러리 활용 <br>
+그 밖: 없는 주소와 오류 화면, 본문으로 건너뛰는 링크, `sitemap.xml`, OG 태그, 방문 통계(Vercel Web Analytics)
 
-## 🎯 도전 목표
-스스로 도전하고 싶은 목표를 설정하고, 그에 맞는 실행 계획을 세워 미션을 진행한다.
+## 기술 스택과 선택 이유
 
-### 🎨 기술적 목표
-- `React + TypeScript`를 사용하여, 타입 안정성과 유지보수성을 갖춘 프로젝트 구조 설계
-- 컴포넌트 기반 설계를 통해 UI를 효율적으로 재사용하고 관리
-- 프리코스에서 배운 **테스트 코드(`Vitest(Jest)`, `React Testing Library`)**를 작성하여 안정적인 애플리케이션 구현
-- React의 '관심사 분리(Separation of Concerns)' 원칙 적용
--   - `SkillInfo.tsx`와 같은 **컨테이너(Controller/Model)** 컴포넌트가 상태와 로직을 관리하고, `SkillBadge.tsx` 같은 **프리젠터(View)** 컴포넌트는 UI만 그리도록 설계하여 테스트가 용이한 구조 구현
-- 반응형 디자인 & UI 완성도 향상을 통해 다양한 환경에서 일관된 사용자 경험 제공
+| 기술 | 선택 이유 |
+| :-- | :-- |
+| React 19, TypeScript 5 | 컴포넌트 단위 설계, strict 설정의 타입 검사 |
+| React Router 8 (프레임워크 모드), Vite 7 | 기존 Vite 설정과 테스트를 유지한 채 경로별 렌더링 방식 분리 |
+| Tailwind CSS 4 | 색과 간격을 `@theme` 토큰 한 곳에서 관리, 토큰 밖 값은 검사 스크립트로 차단 |
+| Supabase (Postgres, Auth, Storage) | 별도 서버 없이 글 DB, GitHub 로그인, 썸네일 저장. 권한을 DB 규칙(RLS)으로 제한 |
+| Vercel | 홈은 정적 파일, 글은 함수 렌더링과 CDN 캐시로 응답 |
+| unified (remark, rehype) | 글 상세와 글쓰기 미리보기가 같은 마크다운 변환 함수 사용 |
+| shadcn/ui (Radix) | 포커스 이동과 키보드 조작이 필요한 부품(여닫는 창, 확인 창, 탭, 선택 상자, 토스트)에만 사용 |
+| framer-motion, Lenis, Lottie | 등장 효과, 부드러운 스크롤, 섹션 아이콘 |
+| Vitest, React Testing Library, Playwright | Vite 설정을 공유하는 단위 테스트, 두 화면 너비의 E2E |
 
-### 💡 개인적 목표
-- “몰입하는 개발자”로서의 태도와 열정을 보여주는 공간 구축
-- 처음으로 프리코스에서 배운 `JEST`를 내 `React` 프로그램에 접목
-- `Tailwind CSS`, `Framer Motion`, `Lottie`, `Lenis` 처럼 처음 써보는 기술로 스타일해보기
+## 문제 해결 사례
 
-## 📁 프로젝트 구조 (와이어프레임 완성)
+### <a id="case-1"></a>1. 홈 LCP 추정값 흔들림 ([PR #5](https://github.com/dfizae/MyPortfolio/pull/5), 커밋 `c8e7cf2`)
+
+> 측정마다 2.5 ~ 7.1초로 흔들리던 홈 LCP 추정값의 원인을 측정 원본의 요청 시각으로 찾고, 첫 화면의 등장 효과 래퍼를 빼 10회 모두 2.2 ~ 2.4초로 모음
+
+- **문제**: 같은 배포의 운영 홈을 10회 재면 LCP 추정값(Lighthouse simulate)이 2,462 ~ 7,095 ms로 흔들려 다른 변경의 전후 비교가 어려움. 스크립트를 끈 브라우저에서는 첫 화면이 빈 상태
+- **원인**: 첫 화면을 감싼 등장 효과 래퍼가 HTML에 `opacity:0`으로 내려와 스크립트 실행 뒤에야 표시. 그 사이 글꼴이 받아지고, LCP 전에 끝난 글꼴 수만큼 추정 모델이 내려받기 시간을 더함
+  - 확인 방법: 측정 원본 10개에서 LCP 전에 끝난 글꼴 수(0 ~ 5개)와 추정값의 순서가 일치 (0개 2,462 ms, 5개 7,095 ms)
+- **해결**: 첫 화면의 등장 효과 래퍼 제거. 스크롤해야 보이는 섹션의 등장 효과는 유지
+- **결과**
+  - 추정 LCP 2,462 ~ 7,095 ms → 2,189 ~ 2,386 ms. 두 범위가 겹치지 않고 폭은 4,633 ms → 197 ms
+  - 스크립트를 꺼도 첫 화면의 로고 원과 버튼이 보임
+
+<details>
+<summary>측정 조건과 한계</summary>
+
+- 측정 조건: 운영 주소, Lighthouse 13.6.0 모바일(simulate), 전후 10회씩
+- 한계: 추정값의 개선. 관측 LCP는 380 ~ 579 ms → 291 ~ 796 ms로 범위가 겹쳐 개선되지 않음. 실제 휴대폰에서는 재지 않음
+
+</details>
+
+### <a id="case-2"></a>2. CDN 캐시를 유지한 채 조회수와 좋아요 집계 ([PR #24](https://github.com/dfizae/MyPortfolio/pull/24), 커밋 `25e9935` `969d509`)
+
+> CDN이 모두에게 같은 응답을 돌려주는 글 상세에서, 브라우저가 DB 함수를 `fetch`로 호출해 조회수를 세고 표는 RLS로 막아 익명 방문자가 함수로만 1씩 올리도록 제한
+
+- **문제**: 글 상세 응답은 CDN이 모두에게 같은 HTML로 전달. 서버에서 세면 CDN이 대신 응답한 방문이 빠지고, 좋아요를 눌렀는지 같은 방문자별 값을 응답에 실으면 다른 방문자에게 노출
+- **원인**: 집계를 서버 렌더링에 묶으면 캐시와 집계 중 하나를 포기해야 하는 구조. 기존 DB 연결 코드(supabase-js)가 든 파일은 229 KB라 방문자 모두에게 받게 하기 어려움
+- **해결**
+  - 숫자를 응답 HTML에서 빼고, 화면이 뜬 뒤 브라우저가 DB 함수를 `fetch`로 직접 호출
+  - 표는 RLS로 직접 접근을 막고, 함수 3개로만 읽기와 1씩 증감
+  - 조회수는 운영 주소에서 탭마다 한 번만 증가. 테스트와 로컬 실행은 DB에 쓰지 않음
+- **결과**
+  - 캐시 유지: 운영 글 상세의 첫 요청 `x-vercel-cache: MISS`, 다음 요청 `HIT`. 응답 HTML에 조회수 없음
+  - 집계 경로: 익명, 로그인한 타인, 주인 세 권한 모두 표 직접 접근 거부, 함수 호출로만 1씩 증감
+  - 비용: 요청 29 → 31개, JS 파일 16 → 16개, JS 전송량 192 KB → 194 KB
+
+<details>
+<summary>측정 조건과 한계</summary>
+
+- 측정 조건: 로컬 미리보기 서버, Lighthouse 13.6.0 모바일, 전후 5회씩 모두 같은 값
+- 한계: 함수를 반복 호출하면 숫자를 부풀릴 수 있음
+
+</details>
+
+### <a id="case-3"></a>3. 한글 글꼴 파일 85% 줄이기 ([PR #6](https://github.com/dfizae/MyPortfolio/pull/6), 커밋 `41b782b` `d214e50`)
+
+> 파일마다 한글 11,172자가 든 글꼴로 홈이 803 KB를 받던 것을, 사이트 문구의 글자만 담은 파일을 `unicode-range`로 먼저 쓰게 해 121 KB로 줄임
+
+- **문제**: 홈이 글꼴만 굵기 5개로 803 KB를 받아 홈 전체 전송량의 3분의 2를 차지
+- **원인**: 굵기마다 전체 파일을 통째로 선언. 파일당 한글 11,172자가 들어 있으나 홈이 쓰는 글자는 391자
+- **해결**
+  - 빌드 스크립트가 문구 상수 파일의 글자만 남긴 글꼴 파일을 굵기마다 생성
+  - `unicode-range`로 작은 파일이 문구의 글자를 맡고, 그 밖의 글자가 화면에 나올 때만 전체 파일 요청
+  - 문구를 바꾸고 글꼴 파일을 다시 만들지 않으면 단위 테스트와 E2E 실패
+  - 버린 시도: CDN의 기성 분할본(굵기당 120조각). 홈이 46개 파일 402 KB를 받고 선언 CSS가 약 430 KB 늘어 제외
+- **결과**
+  - 글꼴 파일 5개 합계 800 KB → 121 KB (약 85% 감소). 운영 홈 측정에서는 글꼴 전송량 803 KB → 121 KB, 홈 전체 전송량 1,190 KB → 509 KB
+  - 추정 LCP(simulate)는 사례 1의 수정 뒤 값인 2,189 ~ 2,386 ms에서 2,280 ~ 3,072 ms로 상승. 네트워크를 실제로 늦춘 측정에서는 LCP 1,925 ~ 1,946 ms → 1,936 ~ 1,947 ms로 같아 추정 모델의 특성으로 구분
+  - 마지막 글꼴이 받아지는 시점은 7,066 ~ 7,213 ms → 3,062 ~ 3,077 ms (네트워크를 실제로 늦춘 측정)
+
+<details>
+<summary>측정 조건과 한계</summary>
+
+- 측정 조건: 전송량과 추정 LCP는 운영 주소, Lighthouse 13.6.0 모바일, 전후 10회씩(전송량의 회차 간 차이 1 KB 미만). 실제로 늦춘 측정은 로컬 미리보기 서버, 전후 5회씩
+- 한계: 글 제목처럼 문구 밖의 글자가 있는 화면은 그 굵기의 전체 파일을 추가로 받음. 공개 글이 있는 홈의 글꼴 전송량은 285 KB (로컬 미리보기 서버, Lighthouse 13.6.0 모바일, 5회)
+
+</details>
+
+## 품질 관리
+
+| 검사 | 도구와 범위 | 결과 |
+| :-- | :-- | :-- |
+| 단위 테스트 | Vitest, React Testing Library | 30개 파일, 171개 통과 |
+| E2E | Playwright. 1440과 390 너비에서 페이지 이동, 키보드 포커스, 없는 주소 | 24개 통과 |
+| 정적 검사 | ESLint, TypeScript(빌드에 포함) | 통과 |
+| 디자인 토큰 검사 | 토큰 밖의 색과 임의 크기 값 차단 | 통과 |
+| 디자인 검사 | 빌드된 페이지의 겹친 카드, 좁은 여백, 낮은 대비 탐지 | 통과 |
+| 문서·규칙 정합성 검사 | 작업 규칙 문서와 저장소 구성의 일치 확인 | 통과 |
+
+- **CI**: GitHub Actions가 푸시마다 7단계 실행 (lint → 단위 테스트 → 디자인 토큰 검사 → 문서·규칙 정합성 검사 → 빌드 → 디자인 검사 → E2E)
+- **병합 절차**: 작업 브랜치에서 PR 생성, CI 통과 뒤 병합 커밋으로 main에 병합
+- **테스트 원칙**: 테스트와 측정은 운영 DB에 쓰지 않음
+
+## 실행 방법
+
+요구 사항: Node.js 22.22 이상, pnpm 11. 환경 변수 없이 실행 가능(공개 글은 저장소에 있는 공개 키로 읽음).
+
+```bash
+pnpm install
+pnpm run dev            # 개발 서버
+pnpm run build          # 타입 검사와 빌드 (build/client, build/server)
+pnpm run preview        # 빌드 결과를 서버 렌더링까지 확인
+pnpm exec vitest run    # 단위 테스트
+pnpm run e2e            # E2E (build 뒤에 실행)
 ```
-portfolio/
-├── node_modules/
-│   └──  /...
-├── public/
-│   ├── images/
-│   │   ├── icons/ #아이콘 이미지 모음
-│   │   │   └── /...
-│   │   └── pics/  #기타 이미지 모음
-│   │       └── /...
-├── src/
-│   ├── App.tsx
-│   ├── Main.tsx
-│   ├── assets/ # lottie 아이콘 json 파일 모음
-│   │   ├──lottie/
-│   │       └── /...
-│   │
-│   ├── components/ # View: 재사용 UI
-│   │   ├── common/ #공통 컴포넌트 관리
-│   │   │   ├── Gnb.tsx: gnb 컴포넌트 
-│   │   │   ├── Quickmenu.tsx: 퀵메뉴 컴포넌트
-│   │   │   ├── SideText.tsx: 사이드 라인, 문구 컴포넌트
-│   │   │   ├── AnimatedLetters.tsx: 한 글자씩 차례로 나오는 애니메이션 기능
-│   │   │   ├── ScrollFadeIn.tsx: 스크롤을 내릴 때 컴포넌트가 등장하는 애니메이션 기능
-│   │   │   └── ScrollPinAnimation.tsx: 프로필 컴포넌트 애니메이션 기능
-│   │   └── layout/ #공통 틀 관리
-│   │
-│   ├── constants/ #메시지, 데이터, 타입 폴더
-│   │   ├── HyperLink.ts: 링크 관련 상수 메시지
-│   │   ├── ImageInfo.ts: 이미지 관련 상수 메시지
-│   │   ├── Projects.ts: 프로젝트 데이터, 타입 
-│   │   ├── Skills.ts: 스킬 데이터, 타입
-│   │   ├── Experience.ts: 프로필 카드 뒷면 경험, 교육 정보 데이터, 타입
-│   │   └── Text.ts: 문장, 단어 등 상수 메시지
-│   │
-│   ├── pages/  # View: 페이지 단위
-│   │   ├──main/ # 메인페이지 컴포넌트 관리
-│   │   │   ├── Title.tsx: 타이틀 컴포넌트
-│   │   │   ├── ScrollFixedComponents.tsx: 스크롤 시 고정되는 공통컴포넌트들의 상위 컴포넌트
-│   │   │   ├── Profile/ # Profile 페이지
-│   │   │   │   ├──index.tsx: Profile 컴포넌트들의 최상위 컴포넌트
-│   │   │   │   └──.../
-│   │   │   ├── Skills/ # Skills 페이지
-│   │   │   │   ├──index.tsx: Skills 컴포넌트들의 최상위 컴포넌트
-│   │   │   │   └──.../
-│   │   │   ├── Projects/ # Projects 페이지
-│   │   │   │   ├──index.tsx: Project 컴포넌트들의 최상위 컴포넌트
-│   │   │   │   └──.../
-│   │   │   ├── Contact/ # Contact 폼 제출 페이지
-│   │   │   │   ├──index.tsx: Contact 컴포넌트의 최상위 컴포넌트
-│   │   │   │   └──.../
-│   │   └──sub/ # 서브페이지 컴포넌트 관리
-│   │
-│   ├── styles/ # View: 전역 스타일, Tailwind 설정
-│   │   └── App.css: 공통 스타일 파일
-│   │
-│   ├── hooks/  # Controller: 로직/이벤트 제어
-│   │   └── useSmoothScroll.ts: lenis 훅 관리
-│   │
-│   ├── utils/  # Model: 공용 로직, 데이터 가공
-│   │   └── staggerContainer.ts: text 모션 이벤트 타입 관리
-│   │
-│   ├── store/  # Model: 전역 상태
-│   └── tests/  # 테스트 코드 
-│       ├── setup.ts: Vitest가 'jest-dom'의 편리한 기능들을 사용할 수 있도록 설정하는 파일  
-│       ├── pages/skills # skill 페이지 테스트 폴더   
-│       ├── pages/projects # project 페이지 테스트 폴더
-│       ├── pages/profile # ProfileBack 컴포넌트 페이지 테스트 폴더
-│       ├── pages/contact # contact 폼 작동 테스트 폴더
-│       └── components/gnb # gnb 작동 테스트
-├── .gitignore
-├── eslint.config.js
-├── index.html
-├── package-lock.json
-├── package.json
-├── postcss.config.js
-├── tailwind.config.js
-├── tsconfig.app.json
-├── tsconfig.json
-├── tsconfig.node.json
-├── vite.config.ts
-└── README.md
+
+<details>
+<summary>폴더 구조</summary>
+
+```
+src/
+├── routes.ts, routes/   경로 목록과 라우트 모듈(loader, meta)
+├── pages/               main(홈 섹션), blog, write, error
+├── components/          common(헤더, 메뉴), ui(shadcn/ui 부품)
+├── constants/           문구와 데이터
+├── hooks/, utils/       훅, DB 읽기와 마크다운 변환
+├── styles/              전역 CSS와 @theme 토큰, 글꼴 선언
+└── tests/               단위 테스트
+e2e/                     Playwright E2E
+supabase/migrations/     표, 함수, 권한 규칙 SQL
+scripts/                 토큰, 디자인, 정합성 검사와 글꼴 생성
+.github/workflows/       CI
 ```
 
-## 🧩 개발 환경
-|분야|기술|
-|:---|:---|
-|Frontend|`React`, `Typescript`, `Vite`|
-|Library|`Lenis`, `Lottie`, `formspree`|
-|Styling| `CSS3`, `Tailwind CSS`, `Framer Motion`|
-|Test|`Jest(Vitest)`, `React Testing Library`|
-|Version Control|`Git`, `GitHub`|
-|Deployment|`Vercel`|
-|Design Tool|`Figma`|
-<br>
+</details>
 
-## 🗓️ 개발 과정
+## 프로젝트 배경
 
-- **2025-11-05 ~ 2025-11-07**
-- [x] 자료조사 및 와이어프레임 작성 (Figma 활용)
-
-- **2025-11-08 ~ 2025-11-13 (와이어프레임, 반응형 설계, 스타일 다듬기)**
-- **1. 컴포넌트 코딩**
-  - [x] 헤더 컴포넌트(타이틀) 코딩
-  - [x] 자기소개 컴포넌트 코딩
-  - [x] 스킬소개 컴포넌트 코딩
-  - [x] 프로젝트소개 컴포넌트 코딩
-  - [x] contact 컴포넌트 코딩 및 `formspree` 폼 제출 서비스 구독
-- **2. 스타일 다듬기 (tailwindCss 첫 사용)**
-  - [x] 폰트, 색상 등의 디자인 설계 및 반응형 설계
-  - [x] vercel 배포 및 연동
-
-- **2025-11-14 ~ 2025-11-18**
-- **1. 사용자 경험(UX) 고도화:**
-  - [x] `Lenis`: 부드러운 스크롤(Smooth Scroll) 기능 적용
-  - [x] `Framer Motion`: 스크롤에 반응하는 섹션 등장 애니메이션 적용
-  - [x] `Lottie`: 헤더 타이틀 등 주요 영역에 인터랙티브 Lottie 아이콘 적용
-  - [x] `Gnb.tsx`: 앵커 기능 추가 (skills 버튼을 누르면 skills 페이지로 넘어가는 기능)
-- **2. 컴포넌트 추가:**
-  - [x] `components/common/ScrollPinAnimation.tsx`: `Framer Motion`, `CSS`를 활용하여 Profile 컴포넌트의 성장 배경 설명 강화
-- **3. 테스트:**
-  - [x] `React Testing Library` / `Vitest`: Vite에서는 `Jest` 대신 `Vitest`를 사용 (`JEST`랑 문법이 99% 똑같다.)
+- 기간: 2025.11 ~ 진행 중
+- 우아한테크코스 프리코스 오픈 미션에서 "테스트 프레임워크를 접목시킨 포트폴리오 웹사이트"를 주제로 시작
+- 미션 뒤 블로그, 서버 렌더링, 글쓰기 화면, E2E와 CI를 더해 포트폴리오 겸 블로그로 확장
+- 시작 당시의 목표와 과정: [프리코스 오픈 미션 회고 (velog)](https://velog.io/@dfizae/%ED%94%84%EB%A6%AC%EC%BD%94%EC%8A%A4-4-5%EC%A3%BC%EC%B0%A8-%EC%98%A4%ED%94%88-%EB%AF%B8%EC%85%98-%ED%9A%8C%EA%B3%A0%EB%A1%9D)
