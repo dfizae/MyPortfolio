@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react'
 import { MESSAGE } from '../../constants/Text'
+import { formatCount } from '../../utils/formatCount'
 
 // 글 상세의 좋아요 버튼 (DESIGN.md §7 좋아요 버튼). 숫자를 받기 전(likes가 undefined)과 보내는 동안은 누르지 못한다.
 export default function LikeButton({
@@ -23,7 +24,7 @@ export default function LikeButton({
     >
       <Heart aria-hidden="true" className={`size-5 ${liked ? 'fill-current text-brand' : ''}`} />
       {MESSAGE.POST_LIKE}
-      {likes !== undefined && <span className="tabular-nums">{likes}</span>}
+      {likes !== undefined && <span className="tabular-nums">{formatCount(likes)}</span>}
     </button>
   )
 }

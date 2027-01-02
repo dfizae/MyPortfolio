@@ -99,6 +99,14 @@ describe('글 상세 화면', () => {
     expect(button).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('천이 넘는 조회수와 좋아요 수는 세 자리마다 쉼표로 끊어 보인다', async () => {
+    statsApi.openPostStats.mockResolvedValue({ views: 1234, likes: 5678 })
+    renderArticle(post())
+
+    await waitFor(() => expect(screen.getByText(MESSAGE.POST_VIEWS).parentElement).toHaveTextContent('1,234'))
+    expect(await likeButton()).toHaveTextContent(`${MESSAGE.POST_LIKE}5,678`)
+  })
+
   it('이 브라우저에서 이미 누른 글은 누른 상태로 보이고, 다시 누르면 좋아요를 거둔다', async () => {
     statsApi.hasLikedPost.mockReturnValue(true)
     statsApi.likePost.mockResolvedValue({ views: 12, likes: 2 })

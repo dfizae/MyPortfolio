@@ -4,6 +4,7 @@ import { getCategory, getThumbnailUrl, type Post } from '../../constants/Posts'
 import { MESSAGE } from '../../constants/Text'
 import { Toaster } from '../../components/ui/sonner'
 import usePostStats from '../../hooks/usePostStats'
+import { formatCount } from '../../utils/formatCount'
 import BlogLayout from './BlogLayout'
 import CopyMarkdownButton from './CopyMarkdownButton'
 import LikeButton from './LikeButton'
@@ -45,7 +46,7 @@ export default function PostArticle({ post }: { post: Post }) {
             <span className="flex items-center gap-1.5">
               <Eye aria-hidden="true" className="size-5" />
               <span className="sr-only">{MESSAGE.POST_VIEWS}</span>
-              {stats.views}
+              {formatCount(stats.views)}
             </span>
           )}
         </div>
