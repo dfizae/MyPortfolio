@@ -25,6 +25,10 @@ export const MESSAGE = Object.freeze({
     POST_COPY: "마크다운 복사",
     POST_COPY_DONE: "마크다운을 복사했습니다.",
     POST_COPY_FAILED: "복사하지 못했습니다. 다시 눌러 주세요.",
+    POST_EDIT: "수정", // 글 상세에서 주인에게만 보이는 링크
+    POST_VIEWS: "조회수", // 눈 아이콘 옆 숫자를 읽어 주는 이름
+    POST_LIKE: "좋아요",
+    POST_LIKE_FAILED: "좋아요를 반영하지 못했습니다. 다시 눌러 주세요.",
     TOAST_LABEL: "알림",
 
     // 없는 주소와 오류 화면 (src/pages/error). 홈과 블로그로 가는 링크는 POSTS_BACK_HOME, TITLE_CTA를 쓴다
